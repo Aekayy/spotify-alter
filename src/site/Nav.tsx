@@ -1,55 +1,49 @@
 import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
-import { Button } from '@/components/ui/Button'
-import { Sparkle } from '@/components/Icons'
 import { cn } from '@/lib/cn'
 
-const LINKS = [
-  ['#try', 'Try it'],
-  ['#how', 'How it works'],
-  ['#artists', 'For artists'],
-] as const
+/** Waveform mark, per the reference's wordmark + waveform pairing. */
+function Waveform() {
+  const bars = [7, 13, 20, 11, 17, 9, 14]
+  return (
+    <span className="flex h-5 items-center gap-[2px]" aria-hidden="true">
+      {bars.map((h, i) => (
+        <span key={i} className="w-[2px] rounded-[1px] bg-white" style={{ height: h }} />
+      ))}
+    </span>
+  )
+}
 
-/** Transparent over the hero, solidifies to the page black on scroll. */
+/** Transparent over the hero, solid #121212 on scroll. */
 export function Nav() {
   const [solid, setSolid] = useState(false)
-
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 24)
+    const onScroll = () => setSolid(window.scrollY > 32)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+
   return (
     <header className={cn(
       'fixed inset-x-0 top-0 z-40 transition-colors duration-300',
-      solid ? 'bg-(--color-black-900)/95 backdrop-blur-md' : 'bg-transparent',
+      solid ? 'bg-[#121212]' : 'bg-transparent',
     )}>
       <div className="shell flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-(--color-accent) text-black">
-            <Sparkle size={16} />
-          </span>
-          <span className="text-[17px] font-bold tracking-[-0.01em]">
-            {BRAND.host}<span className="text-(--color-accent)"> {BRAND.feature}</span>
+          <Waveform />
+          <span className="text-[17px] font-semibold tracking-[-0.01em] text-white">
+            {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
           </span>
         </a>
 
-        <nav className="flex items-center gap-1 sm:gap-6">
-          {LINKS.map(([href, label]) => (
-            <a key={href} href={href}
-              className="hidden text-[14px] text-(--color-text-secondary) transition-colors hover:text-white sm:block">
-              {label}
-            </a>
-          ))}
-          <Button
-            kind="primary" size="sm" className="ml-2"
-            onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Try it now
-          </Button>
-        </nav>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <button onClick={() => go('how')} className="btn btn-ghost hidden sm:inline-flex">How it works</button>
+          <button onClick={() => go('try')} className="btn btn-primary">Try it free</button>
+          <button onClick={() => go('artists')} className="btn btn-ghost hidden sm:inline-flex">For artists</button>
+        </div>
       </div>
     </header>
   )
@@ -57,16 +51,14 @@ export function Nav() {
 
 export function Banner({ onDismiss }: { onDismiss: () => void }) {
   return (
-    <div className="relative z-50 bg-(--color-black-800) px-4 py-1.5 text-center">
-      <p className="text-[13px] text-white">
-        <span className="mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-(--color-accent) align-middle" />
+    <div className="relative z-50 bg-[#121212] px-4 py-1 text-center">
+      <p className="t-body-sm text-white">
+        <span className="mr-2 inline-block h-[7px] w-[7px] -translate-y-px rounded-full bg-[#1ed760] align-middle" />
         Rolling out to Premium listeners this year.{' '}
-        <a href="#try" className="underline decoration-(--color-text-disabled) underline-offset-2 hover:decoration-white">
-          Hear it first
-        </a>
+        <a href="#try" className="link-signal">Hear it first</a>
       </p>
-      <button onClick={onDismiss} aria-label="Dismiss"
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-(--color-text-secondary) transition-colors hover:text-white">
+      <button onClick={onDismiss} aria-label="Close"
+        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#a7a7a7] transition-colors hover:text-white">
         ✕
       </button>
     </div>

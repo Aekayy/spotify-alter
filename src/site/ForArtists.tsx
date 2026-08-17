@@ -9,25 +9,23 @@ const FACTS = [
 
 export function ForArtists() {
   return (
-    <section id="artists" className="scroll-mt-24 border-t border-(--color-border-hairline) py-16 md:py-20">
-      <div className="shell grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+    <section id="artists" className="scroll-mt-20 py-16 md:py-[64px]">
+      <div className="shell grid gap-12 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <p className="eyebrow mb-4 text-(--color-accent)">For artists and rights holders</p>
-          <h2 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[36px]">
-            This is an equaliser, not a remix tool
+          <h2 className="t-heading max-w-[18ch] text-white">
+            An equaliser, not a remix tool
           </h2>
-          <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.55] text-(--color-text-secondary)">
+          <p className="t-body mt-6 max-w-[44ch] text-[#a7a7a7]">
             Listeners have adjusted playback for forty years — tone controls, speed on a
             turntable, the equaliser already in this app. {BRAND.full} makes that adjustment
             precise and repeatable. It does not make it distributable.
           </p>
         </div>
-
-        <dl className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+        <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
           {FACTS.map(([h, b]) => (
-            <div key={h} className="border-t border-(--color-black-400) pt-4">
-              <dt className="mb-1.5 text-[15px] font-bold">{h}</dt>
-              <dd className="text-[14px] leading-[1.6] text-(--color-text-secondary)">{b}</dd>
+            <div key={h} className="border-t border-[#282828] pt-5">
+              <dt className="t-body mb-2 font-semibold text-white">{h}</dt>
+              <dd className="t-body-sm text-[#a7a7a7]">{b}</dd>
             </div>
           ))}
         </dl>
