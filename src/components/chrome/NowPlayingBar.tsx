@@ -23,12 +23,12 @@ export function NowPlayingBar({ onOpenVibe, onOpenFull }: { onOpenVibe: () => vo
             {altered ? `${track.artist} · altered by you` : track.artist}
           </div>
         </div>
-        <IconButton label="Save to your library" className="ml-1 h-8 w-8"><Heart size={18} /></IconButton>
+        <IconButton label="Save to your library" className="ml-1 h-11 w-11"><Heart size={18} /></IconButton>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col items-center gap-1">
         <div className="flex items-center gap-5">
-          <IconButton label="Previous" onClick={prev} className="h-8 w-8"><SkipBack size={20} /></IconButton>
+          <IconButton label="Previous" onClick={prev} className="h-11 w-11"><SkipBack size={20} /></IconButton>
           <button
             onClick={toggle}
             aria-label={playing ? 'Pause' : 'Play'}
@@ -36,7 +36,7 @@ export function NowPlayingBar({ onOpenVibe, onOpenFull }: { onOpenVibe: () => vo
           >
             {playing ? <Pause size={15} /> : <Play size={15} className="ml-[1px]" />}
           </button>
-          <IconButton label="Next" onClick={next} className="h-8 w-8"><SkipFwd size={20} /></IconButton>
+          <IconButton label="Next" onClick={next} className="h-11 w-11"><SkipFwd size={20} /></IconButton>
         </div>
         <div className="w-full max-w-[520px]">
           <Scrubber time={time} duration={duration} onSeek={seek} />

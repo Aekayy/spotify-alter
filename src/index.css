@@ -120,8 +120,13 @@
 
   --color-bone: #f2f2f2;
 
-  /* motion — Spotify's transitions are short and eased-out */
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* motion. Built-in CSS easings are too weak for UI, so these are the
+     stronger curves: entrances and exits ease out, on-screen movement eases
+     in and out, sheets use the iOS drawer curve. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ── base ─────────────────────────────────────────────────── */
@@ -169,12 +174,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .animate-fade { animation: fade 0.2s ease-out both; }
 .animate-sheet { animation: sheet-up 0.34s var(--ease-out-soft) both; }
 
+/* Reduced motion means fewer and gentler, not none. Opacity and colour still
+   transition because they carry meaning; movement, scaling and looping stop. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 160ms !important;
+    scroll-behavior: auto !important;
   }
+  .animate-pulse-ring { display: none; }
 }
 
 /* ── site ─────────────────────────────────────────────────── */
@@ -214,7 +224,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn-white:hover { background: #e6e6e6; }
 .btn-outline { border: 1px solid var(--site-mid); color: #fff; }
 .btn-outline:hover { border-color: #fff; }
-.btn-ghost { color: var(--site-fog); font-weight: 400; padding: 0 4px; }
+.btn-ghost { color: var(--color-grey-300); font-weight: 400; padding: 0 4px; }
 .btn-ghost:hover { color: #fff; }
 .btn-lg { height: 48px; padding: 0 24px; font-size: var(--text-body); }
 

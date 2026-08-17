@@ -35,8 +35,8 @@ export function Scrubber({ time, duration, onSeek }: Props) {
       >
         <div className="h-1 w-full overflow-hidden rounded-full bg-(--color-surface-track)">
           <div
-            className="h-full rounded-full bg-white transition-[width] duration-75 group-hover:bg-(--color-accent)"
-            style={{ width: `${pct * 100}%` }}
+            className="h-full w-full origin-left rounded-full bg-white will-change-transform group-hover:bg-(--color-accent)"
+            style={{ transform: `scaleX(${pct})` }}
           />
         </div>
         <div

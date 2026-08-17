@@ -62,7 +62,7 @@ export function Banner({ onDismiss }: { onDismiss: () => void }) {
         <a href="#try" className="link-signal">Hear it first</a>
       </p>
       <button onClick={onDismiss} aria-label="Close"
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#a7a7a7] transition-colors hover:text-white">
+        className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-[#a7a7a7] transition-colors hover:text-white">
         ✕
       </button>
     </div>

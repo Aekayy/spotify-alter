@@ -1,62 +1,104 @@
 import type { ReactNode } from 'react'
 
-/** The product's real canvas. Screens are authored at this size, then scaled. */
+/**
+ * iPhone 17 Pro, at its real logical geometry.
+ *
+ *   display        402 x 874 pt
+ *   screen radius  58pt
+ *   bezel          10pt, uniform
+ *   Dynamic Island 125 x 37pt, 12pt from the top
+ *
+ * Everything is expressed in those points and multiplied by `scale`, so the
+ * proportions hold at any size rather than drifting the way hand-tuned pixel
+ * values do. The screen inside is authored at the product's real 402 x 874 and
+ * scaled, so the mockup shows the actual interface.
+ */
 export const SCREEN_W = 402
 export const SCREEN_H = 874
+const RADIUS = 58
+const BEZEL = 10
+const ISLAND_W = 125
+const ISLAND_H = 37
+const ISLAND_TOP = 12
 
-interface Props {
-  children: ReactNode
-  /** how much to shrink the 402x874 screen to fit the page */
-  scale?: number
-  className?: string
-}
+interface Props { children: ReactNode; scale?: number; className?: string }
 
-/**
- * Phone frame taken from the reference's hero mockup: a black rounded body
- * with a small notch and no cast shadow. Side buttons and a thin edge
- * highlight keep it from reading as a flat rectangle, which is how the
- * reference's own mockup is drawn.
- *
- * The frame holds a true 40px radius at whatever size it renders, while the
- * screen inside is authored at the product's real 402x874 and scaled down, so
- * the mockup shows the actual interface rather than a redrawn miniature.
- */
 export function PhoneFrame({ children, scale = 0.62, className = '' }: Props) {
-  const w = Math.round(SCREEN_W * scale)
-  const h = Math.round(SCREEN_H * scale)
-  const pad = Math.max(9, Math.round(15 * scale))
+  const px = (v: number) => Math.round(v * scale)
+  const w = px(SCREEN_W), h = px(SCREEN_H), bez = px(BEZEL)
+  const bodyW = w + bez * 2, bodyH = h + bez * 2
+  const bodyR = px(RADIUS + BEZEL)
+
+  // side controls, positioned as they sit on the device
+  const btn = (top: number, len: number, side: 'l' | 'r') => (
+    <span
+      key={`${side}${top}`}
+      aria-hidden="true"
+      className="absolute"
+      style={{
+        [side === 'l' ? 'left' : 'right']: -px(2),
+        top: px(top),
+        width: px(3),
+        height: px(len),
+        borderRadius: px(2),
+        background: 'linear-gradient(180deg,#5b5b60,#8e8e96 30%,#6d6d74 70%,#4a4a4f)',
+      } as React.CSSProperties}
+    />
+  )
 
   return (
-    <div className={`relative shrink-0 ${className}`} style={{ width: w + pad * 2, height: h + pad * 2 }}>
-      {/* side buttons */}
-      <span className="absolute -left-[2px] rounded-l-[2px] bg-[#2a2a2a]"
-        style={{ top: h * 0.20, width: 3, height: h * 0.05 }} />
-      <span className="absolute -left-[2px] rounded-l-[2px] bg-[#2a2a2a]"
-        style={{ top: h * 0.28, width: 3, height: h * 0.09 }} />
-      <span className="absolute -left-[2px] rounded-l-[2px] bg-[#2a2a2a]"
-        style={{ top: h * 0.39, width: 3, height: h * 0.09 }} />
-      <span className="absolute -right-[2px] rounded-r-[2px] bg-[#2a2a2a]"
-        style={{ top: h * 0.31, width: 3, height: h * 0.14 }} />
+    <div className={`relative shrink-0 ${className}`} style={{ width: bodyW, height: bodyH }}>
+      {btn(168, 34, 'l')}   {/* action button */}
+      {btn(228, 62, 'l')}   {/* volume up */}
+      {btn(304, 62, 'l')}   {/* volume down */}
+      {btn(250, 96, 'r')}   {/* side button */}
+      {btn(388, 44, 'r')}   {/* camera control */}
 
+      {/* titanium band, then the black body inside it */}
       <div
-        className="relative h-full w-full bg-black ring-1 ring-white/[0.16]"
-        style={{ borderRadius: 40, padding: pad }}
+        style={{
+          width: bodyW, height: bodyH, borderRadius: bodyR,
+          padding: Math.max(1, px(2.5)),
+          background: 'linear-gradient(150deg,#9a9aa2 0%,#5d5d64 18%,#c9c9d1 38%,#6a6a71 58%,#43434a 78%,#8a8a92 100%)',
+        }}
       >
-        <div className="relative h-full w-full overflow-hidden bg-[#121212]" style={{ borderRadius: 40 - pad }}>
+        <div
+          className="relative h-full w-full"
+          style={{ borderRadius: bodyR - px(2.5), background: '#08080a', padding: bez - Math.max(1, px(2.5)) }}
+        >
           <div
-            className="absolute left-1/2 z-30 -translate-x-1/2 bg-black"
-            style={{
-              width: Math.round(118 * scale),
-              height: Math.round(32 * scale),
-              top: Math.round(11 * scale),
-              borderRadius: 100,
-            }}
-          />
-          <div
-            className="relative"
-            style={{ width: SCREEN_W, height: SCREEN_H, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+            className="relative overflow-hidden"
+            style={{ width: w, height: h, borderRadius: px(RADIUS), background: '#121212' }}
           >
-            {children}
+            <div
+              className="relative"
+              style={{ width: SCREEN_W, height: SCREEN_H, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+            >
+              {children}
+            </div>
+
+            {/* Dynamic Island sits above the interface, as it does on the device */}
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 z-40 -translate-x-1/2 bg-black"
+              style={{ width: px(ISLAND_W), height: px(ISLAND_H), top: px(ISLAND_TOP), borderRadius: px(ISLAND_H / 2) }}
+            >
+              <span
+                className="absolute rounded-full"
+                style={{
+                  right: px(11), top: '50%', transform: 'translateY(-50%)',
+                  width: px(10), height: px(10),
+                  background: 'radial-gradient(circle at 35% 35%,#2b3b52,#0b0f16 70%)',
+                }}
+              />
+            </div>
+
+            {/* home indicator */}
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 z-40 -translate-x-1/2 rounded-full bg-white/40"
+              style={{ bottom: px(9), width: px(140), height: px(5) }}
+            />
           </div>
         </div>
       </div>

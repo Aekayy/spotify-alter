@@ -133,10 +133,14 @@ export function Onboarding({ onDone }: Props) {
 
       <div className="relative flex items-center justify-between px-5 pt-5">
         <div className="flex gap-1.5">
+          {/* Width is animated here rather than transform. scaleX on a 4px pill
+              deforms its rounded caps, and there is no transform equivalent that
+              keeps them circular. Five elements, on a step change only, so the
+              layout cost is negligible. */}
           {steps.map((_, i) => (
             <span
               key={i}
-              className={cn('h-1 rounded-full transition-all duration-300',
+              className={cn('h-1 rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]',
                 i === step ? 'w-6 bg-white' : 'w-1.5 bg-white/25')}
             />
           ))}

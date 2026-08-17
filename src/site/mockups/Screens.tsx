@@ -106,8 +106,9 @@ export function PlayerScreen() {
 /** Beats 2 to 4: the customisation sheet. */
 export function SheetScreen() {
   return (
-    <div className="relative h-full w-full bg-[#121212]">
-      <div className="absolute inset-x-0 bottom-0 top-[92px] rounded-t-[16px] bg-[#1a1a1a]">
+    <div className="relative h-full w-full">
+      <div className="absolute inset-0 bg-black/55" />
+      <div className="absolute inset-x-0 bottom-0 top-[92px] rounded-t-[16px] bg-[#1a1a1a] shadow-[0_-12px_40px_rgba(0,0,0,0.5)]">
         <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-[#3e3e3e]" />
 
         <div className="px-5 pt-4">
@@ -128,11 +129,14 @@ export function SheetScreen() {
               {[25, 50, 75].map((p) => <div key={`v${p}`} className="absolute top-0 h-full w-px bg-white/[0.13]" style={{ left: `${p}%` }} />)}
               {[25, 50, 75].map((p) => <div key={`h${p}`} className="absolute left-0 h-px w-full bg-white/[0.13]" style={{ top: `${p}%` }} />)}
               <div className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/25" />
-              <span className="absolute left-2.5 top-2 text-[10px] font-semibold uppercase tracking-wide text-[#6a6a6a]">Higher</span>
-              <span className="absolute bottom-2 left-2.5 text-[10px] font-semibold uppercase tracking-wide text-[#6a6a6a]">Lower</span>
-              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold uppercase tracking-wide text-[#6a6a6a]">Faster</span>
-              <div data-anim="puck" className="absolute h-6 w-6 rounded-full bg-[#1ed760]"
-                style={{ left: '50%', top: '50%', transform: 'translate(-50%,-50%)' }} />
+              <span className="absolute left-2.5 top-2 text-[10px] font-semibold uppercase tracking-wide text-[#a7a7a7]">Higher</span>
+              <span className="absolute bottom-2 left-2.5 text-[10px] font-semibold uppercase tracking-wide text-[#a7a7a7]">Lower</span>
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold uppercase tracking-wide text-[#a7a7a7]">Faster</span>
+              <div
+                data-anim="puck"
+                className="absolute left-0 top-0 h-[26px] w-[26px] rounded-full bg-[#1ed760] will-change-transform"
+                style={{ transform: 'translate3d(168px,111px,0)' }}
+              />
             </div>
           </div>
 
@@ -144,7 +148,7 @@ export function SheetScreen() {
             <div className="flex items-end justify-between gap-2 rounded-[12px] border border-[#282828] bg-[#1a1a1a] px-3 py-3">
               {EQ_BANDS.map((band, i) => (
                 <div key={band.id} className="flex flex-1 flex-col items-center gap-2">
-                  <span data-anim={`eq-${i}-readout`} className="text-[11px] font-semibold tabular-nums text-[#6a6a6a]">0</span>
+                  <span data-anim={`eq-${i}-readout`} className="text-[11px] font-semibold tabular-nums text-[#a7a7a7]">0</span>
                   <div className="relative h-24 w-full">
                     <div className="absolute left-1/2 top-0 h-full w-1 -translate-x-1/2 rounded-full bg-[#333333]" />
                     <div data-anim={`eq-${i}-fill`} className="absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-[#1ed760]"
@@ -161,7 +165,7 @@ export function SheetScreen() {
           <div data-anim="save-btn" className="mt-6 grid h-12 place-items-center rounded-full bg-[#1ed760] text-[15px] font-bold text-black">
             Save version
           </div>
-          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#6a6a6a]">
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#a7a7a7]">
             Your settings are saved, never the audio. {T.artist} still gets the stream.
           </p>
         </div>
@@ -196,7 +200,7 @@ export function SavedScreen() {
 
         <div className="mt-5 flex h-12 items-center rounded-[8px] border border-[#1ed760] bg-[#1a1a1a] px-4">
           <span className="flex-1 truncate text-[15px] font-semibold text-white">Midnight Drive · 2am</span>
-          <span className="text-[11px] tabular-nums text-[#6a6a6a]">19/48</span>
+          <span className="text-[11px] tabular-nums text-[#a7a7a7]">19/48</span>
         </div>
 
         <dl className="mt-5 divide-y divide-[#282828] rounded-[8px] bg-[#1a1a1a] px-4">
@@ -220,7 +224,7 @@ export function SavedScreen() {
         <div data-anim="confirm" className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full bg-[#1ed760] text-[15px] font-bold text-black">
           <Check size={18} /> Saved to your library
         </div>
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-[#6a6a6a]">
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-[#a7a7a7]">
           Private versions are yours alone. Sharing publishes the settings only, never the audio.
         </p>
       </div>

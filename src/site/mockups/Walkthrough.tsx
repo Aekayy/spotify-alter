@@ -56,20 +56,20 @@ export function Walkthrough() {
                   >
                     <span className={cn(
                       't-caption mt-1 w-6 shrink-0 font-bold tabular-nums transition-colors',
-                      active ? 'text-[#1ed760]' : 'text-[#6a6a6a]',
+                      active ? 'text-[#1ed760]' : 'text-[#a7a7a7]',
                     )}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className={cn(
                         't-sub block transition-colors',
-                        active ? 'text-white' : 'text-[#6a6a6a] group-hover:text-[#a7a7a7]',
+                        active ? 'text-white' : 'text-[#a7a7a7] group-hover:text-[#a7a7a7]',
                       )}>
                         {b.title}
                       </span>
                       <span className={cn(
                         't-body-sm mt-1.5 block max-w-[52ch] transition-colors',
-                        active ? 'text-[#a7a7a7]' : 'text-[#6a6a6a]',
+                        active ? 'text-[#a7a7a7]' : 'text-[#a7a7a7]',
                       )}>
                         {b.body}
                       </span>

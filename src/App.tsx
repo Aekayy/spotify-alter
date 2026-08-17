@@ -40,7 +40,7 @@ function MiniPlayer({ onOpen, onOpenVibe }: { onOpen: () => void; onOpenVibe: ()
           </button>
         </div>
         <div className="mx-2 mb-1 h-[2px] overflow-hidden rounded-full bg-white/20">
-          <div className="h-full bg-white transition-[width] duration-150" style={{ width: `${pct}%` }} />
+          <div className="h-full w-full origin-left bg-white will-change-transform" style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
       </div>
     </div>

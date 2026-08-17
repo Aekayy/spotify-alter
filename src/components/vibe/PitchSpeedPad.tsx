@@ -60,7 +60,7 @@ export function PitchSpeedPad({ pitch, speed, onChange }: Props) {
           const m = map[e.key]
           if (m) { e.preventDefault(); nudge(m[0], m[1]) }
         }}
-        className="relative aspect-[16/11] w-full cursor-crosshair touch-none overflow-hidden rounded-(--radius-md) border border-(--color-border-hairline) bg-(--color-black-700)"
+        className="relative aspect-[16/11] w-full cursor-crosshair touch-none overflow-hidden rounded-(--radius-md) border border-(--color-border-hairline) bg-(--color-black-700) [container-type:size]"
         {...handlers}
       >
         {/* grid */}
@@ -80,8 +80,8 @@ export function PitchSpeedPad({ pitch, speed, onChange }: Props) {
         <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold uppercase tracking-wide text-(--color-text-disabled)">Faster</span>
 
         <div
-          className="pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--color-accent) shadow-[0_0_14px_rgba(30,215,96,0.45)] transition-[left,top] duration-75"
-          style={{ left: `${left}%`, top: `${top}%` }}
+          className="pointer-events-none absolute left-0 top-0 h-6 w-6 rounded-full bg-(--color-accent) shadow-[0_0_14px_rgba(30,215,96,0.45)] will-change-transform"
+          style={{ transform: `translate3d(calc(${left}cqw - 12px), calc(${top}cqh - 12px), 0)` }}
         />
       </div>
     </div>

@@ -21,7 +21,7 @@ export function Footer() {
               ['Legal', ['Licensing', 'Privacy', 'Trademarks']],
             ].map(([h, items]) => (
               <div key={h as string}>
-                <h3 className="t-caption mb-3 font-semibold uppercase tracking-[0.12em] text-[#6a6a6a]">{h}</h3>
+                <h3 className="t-caption mb-3 font-semibold uppercase tracking-[0.12em] text-[#a7a7a7]">{h}</h3>
                 <ul className="grid gap-2">
                   {(items as string[]).map((i) => (
                     <li key={i} className="t-body-sm text-[#a7a7a7] transition-colors hover:text-white">{i}</li>
@@ -32,10 +32,10 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#282828] pt-6">
-          <p className="t-caption text-[#6a6a6a]">
+          <p className="t-caption text-[#a7a7a7]">
             Sample audio is original and free to reuse. Your files never leave your device.
           </p>
-          <p className="t-caption text-[#6a6a6a]">Design concept · 2026</p>
+          <p className="t-caption text-[#a7a7a7]">Design concept · 2026</p>
         </div>
       </div>
     </footer>

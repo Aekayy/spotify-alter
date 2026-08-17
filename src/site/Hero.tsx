@@ -40,22 +40,44 @@ function Waveform() {
  */
 export function Hero() {
   const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(false)
+
   useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduced(mq.matches)
+    const on = () => setReduced(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+
+  // WCAG 2.2.2: anything that moves for more than five seconds needs a way to
+  // stop it. Hover and keyboard focus also pause, so reading is never a race.
+  useEffect(() => {
+    if (paused || reduced) return
     const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 7500)
     return () => clearInterval(t)
-  }, [])
+  }, [paused, reduced])
+
   const s = SLIDES[i]
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
     <section id="top" className="pt-3">
       <div className="shell">
-        <div className="relative isolate overflow-hidden rounded-[8px]" style={{ minHeight: 560 }}>
+        <div
+          className="relative isolate overflow-hidden rounded-[8px]"
+          style={{ minHeight: 560 }}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+        >
           {SLIDES.map((sl, k) => (
             <div
               key={sl.img}
               aria-hidden={k !== i}
-              className="absolute inset-0 bg-cover bg-center transition-opacity duration-[900ms]"
+              className="absolute inset-0 bg-cover bg-center transition-opacity duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
               style={{ backgroundImage: `url(${sl.img})`, opacity: k === i ? 1 : 0 }}
             />
           ))}
@@ -103,17 +125,30 @@ export function Hero() {
             {/* dots centred, credit right */}
             <div className="mt-auto flex items-end justify-between pt-12">
               <span className="w-40" aria-hidden="true" />
-              <div className="flex items-center gap-2">
-                {SLIDES.map((_, k) => (
+              <div className="flex items-center gap-1">
+                {SLIDES.map((sl, k) => (
                   <button
                     key={k}
                     onClick={() => setI(k)}
-                    aria-label={`Slide ${k + 1}`}
+                    aria-label={`Show slide ${k + 1}: ${sl.head.join(' ')}`}
                     aria-current={k === i}
-                    className="h-2 w-2 rounded-full transition-colors"
-                    style={{ background: k === i ? '#ffffff' : 'rgba(255,255,255,0.42)' }}
-                  />
+                    className="grid h-11 w-6 place-items-center"
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full transition-[background-color] duration-200"
+                      style={{ background: k === i ? '#ffffff' : 'rgba(255,255,255,0.42)' }}
+                    />
+                  </button>
                 ))}
+                <button
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? 'Resume the slideshow' : 'Pause the slideshow'}
+                  className="ml-1 grid h-11 w-11 place-items-center text-white/70 transition-colors hover:text-white"
+                >
+                  {paused
+                    ? <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor" /></svg>
+                    : <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="1" width="3.4" height="12" fill="currentColor" /><rect x="7.6" y="1" width="3.4" height="12" fill="currentColor" /></svg>}
+                </button>
               </div>
               <div className="w-40 text-right">
                 <div className="t-body-sm font-semibold text-white">{s.credit.title}</div>

@@ -92,7 +92,7 @@ export function TryIt() {
           </button>
         </div>
 
-        <p className="t-caption mx-auto mt-3 max-w-[760px] text-center text-[#6a6a6a]">
+        <p className="t-caption mx-auto mt-3 max-w-[760px] text-center text-[#a7a7a7]">
           Your file never leaves this device. It is read straight into the audio graph,
           and there is no upload endpoint on this site.
         </p>
@@ -191,12 +191,12 @@ export function TryIt() {
               <div className="mb-6 flex flex-wrap gap-2">
                 {PRESETS.slice(0, 4).map((p) => (
                   <button key={p.id} onClick={() => d.applyPreset(p.settings)}
-                    className="btn h-8 bg-[#282828] px-3 text-white hover:bg-[#333333]">
+                    className="btn h-11 bg-[#282828] px-4 text-white hover:bg-[#333333]">
                     {p.name}
                   </button>
                 ))}
                 {d.touched && (
-                  <button onClick={d.reset} className="btn btn-ghost h-8">
+                  <button onClick={d.reset} className="btn btn-ghost h-11">
                     <Undo size={14} /> Reset
                   </button>
                 )}
@@ -211,7 +211,7 @@ export function TryIt() {
                   format={(v) => `${Math.round(v * 100)}%`} onChange={(reverb) => d.setSettings({ reverb })} />
               </div>
 
-              <p className="t-caption mt-5 text-[#6a6a6a]">
+              <p className="t-caption mt-5 text-[#a7a7a7]">
                 Pitch and speed move independently. Full tone control and saved versions live in the app.
               </p>
             </div>

@@ -18,7 +18,7 @@ export function HowItWorks() {
             <div key={n} className="border-t border-[#282828] pt-5">
               <div className="mb-4 flex items-baseline justify-between">
                 <span className="t-body-sm font-semibold tabular-nums text-[#1ed760]">{n}</span>
-                <span className="t-caption tabular-nums text-[#6a6a6a]">{meta}</span>
+                <span className="t-caption tabular-nums text-[#a7a7a7]">{meta}</span>
               </div>
               <h3 className="t-body mb-2 font-semibold text-white">{h}</h3>
               <p className="t-body-sm text-[#a7a7a7]">{b}</p>
