@@ -57,7 +57,7 @@ export function Sidebar({ active, onChange }: Props) {
                 onClick={() => playVersion(v)}
                 className="flex w-full items-center gap-3 rounded-[4px] p-2 text-left transition-colors hover:bg-white/[0.07]"
               >
-                <Cover from={t.cover[0]} to={t.cover[1]} rounded="xs" className="h-11 w-11 shrink-0" />
+                <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} rounded="xs" className="h-11 w-11 shrink-0" />
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-semibold text-white">{v.name}</span>
                   <span className="block truncate text-[12px] text-(--color-text-secondary)">

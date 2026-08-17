@@ -15,7 +15,7 @@ export function YourVersions() {
         style={{ backgroundImage: `linear-gradient(180deg, ${track.cover[0]}55, transparent 92%)` }}
       >
         <div className="mx-auto mb-6 w-[148px] md:mx-0">
-          <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" shadow className="aspect-square w-full" />
+          <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="xs" shadow className="aspect-square w-full" />
         </div>
         <h1 className="text-[32px] font-extrabold leading-none tracking-[-0.02em]">Your versions</h1>
         <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-(--color-text-secondary)">

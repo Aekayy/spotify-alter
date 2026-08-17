@@ -46,8 +46,7 @@ export function NowPlaying({ onClose, onOpenVibe }: Props) {
 
       <div className="scroll-y relative z-10 flex flex-1 flex-col justify-end gap-6 px-6 pb-8 pt-6">
         <div className="mx-auto w-full max-w-[360px]">
-          <Cover
-            from={track.cover[0]} to={track.cover[1]} rounded="sm" shadow
+          <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="sm" shadow
             className="aspect-square w-full"
           >
             {altered && (

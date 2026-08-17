@@ -149,7 +149,7 @@ export function Onboarding({ onDone }: Props) {
       <div className="scroll-y relative flex flex-1 flex-col items-center justify-center gap-6 px-6 py-8 text-center">
         <div className="w-full max-w-[420px]">
           {s.art && (
-            <Cover from={track.cover[0]} to={track.cover[1]} rounded="sm" shadow className="mx-auto mb-7 h-[176px] w-[176px]">
+            <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="sm" shadow className="mx-auto mb-7 h-[176px] w-[176px]">
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-black/55 py-2 backdrop-blur-sm">
                 <Sparkle size={12} className="text-(--color-accent)" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.08em]">Altered</span>

@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useDemo } from './useDemo'
 import { Spectrum } from '@/components/vibe/Spectrum'
+import { Cover } from '@/components/ui/Cover'
 import { PRESETS } from '@/audio/presets'
 import { Close, Pause, Play, Search, Undo } from '@/components/Icons'
 import { mmss, signed } from '@/lib/format'
@@ -111,10 +112,8 @@ export function TryIt() {
             const on = d.track.id === t.id
             return (
               <button key={t.id} onClick={() => d.pickSample(t.id)} className="group text-left">
-                <div
-                  className="mb-4 aspect-square w-full rounded-[4px]"
-                  style={{ backgroundImage: `linear-gradient(145deg, ${t.cover[0]}, ${t.cover[1]})` }}
-                />
+                <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} alt={`${t.title} by ${t.artist}`}
+                  rounded="xs" className="mb-4 aspect-square w-full" />
                 <div className={cn('t-body-sm truncate font-semibold', on ? 'text-[#1ed760]' : 'text-white')}>
                   {t.title}
                 </div>
@@ -134,8 +133,8 @@ export function TryIt() {
           <div className="grid lg:grid-cols-[1fr_1px_1fr]">
             <div className="p-6">
               <div className="mb-5 flex items-center gap-4">
-                <div className="h-16 w-16 shrink-0 rounded-[4px]"
-                  style={{ backgroundImage: `linear-gradient(145deg, ${d.track.cover[0]}, ${d.track.cover[1]})` }} />
+                <Cover from={d.track.cover[0]} to={d.track.cover[1]} src={d.track.art}
+                  alt={`${d.track.title} by ${d.track.artist}`} rounded="xs" className="h-16 w-16 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="t-body truncate font-semibold text-white">{d.track.title}</div>
                   <div className="t-body-sm truncate text-[#a7a7a7]">{d.track.artist}</div>

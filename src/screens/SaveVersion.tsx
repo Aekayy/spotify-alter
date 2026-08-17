@@ -28,7 +28,7 @@ export function SaveVersion({ open, onClose, onSaved }: Props) {
     <Sheet open={open} onClose={onClose} title="Name your version">
       <div className="px-5 pb-7 pt-5 md:px-7">
         <div className="mb-5 flex flex-col items-center text-center">
-          <Cover from={track.cover[0]} to={track.cover[1]} rounded="sm" shadow className="mb-3 h-[104px] w-[104px]" />
+          <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="sm" shadow className="mb-3 h-[104px] w-[104px]" />
           <span className="mb-3 inline-flex items-center gap-1.5 rounded-(--radius-pill) bg-(--color-accent-tint) px-2.5 py-1">
             <Sparkle size={12} className="text-(--color-accent)" />
             <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-(--color-accent)">Your version</span>

@@ -33,7 +33,7 @@ export function PhoneMockup({
               <div className="mt-0.5 text-[12px] font-semibold">{track.album}</div>
             </div>
 
-            <Cover from={track.cover[0]} to={track.cover[1]} rounded="sm" shadow className="mb-9 aspect-square w-full">
+            <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="sm" shadow className="mb-9 aspect-square w-full">
               {altered && (
                 <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1">
                   <Sparkle size={12} className="text-(--color-accent)" />

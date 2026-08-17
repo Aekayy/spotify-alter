@@ -13,7 +13,7 @@ export function VersionCard({ version, onPlay }: Props) {
       onClick={() => onPlay(version)}
       className="group w-full rounded-(--radius-sm) p-3 text-left transition-colors duration-200 hover:bg-(--color-surface-hover)"
     >
-      <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" className="mb-3 aspect-square w-full">
+      <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="xs" className="mb-3 aspect-square w-full">
         <div className="absolute left-2 top-2">
           <Tag className="bg-black/60 text-white backdrop-blur-sm">
             {describe(version.settings).split(' · ')[0]}

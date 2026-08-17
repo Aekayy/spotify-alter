@@ -15,7 +15,7 @@ export function NowPlayingBar({ onOpenVibe, onOpenFull }: { onOpenVibe: () => vo
     <footer className="hidden h-[72px] shrink-0 items-center gap-4 border-t border-(--color-border-hairline) bg-(--color-black-900) px-4 md:flex">
       <div className="flex w-[30%] min-w-0 items-center gap-3">
         <button onClick={onOpenFull} aria-label="Open now playing">
-          <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" className="h-14 w-14 shrink-0" />
+          <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="xs" className="h-14 w-14 shrink-0" />
         </button>
         <div className="min-w-0">
           <div className="truncate text-[14px] font-semibold text-white">{track.title}</div>

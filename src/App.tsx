@@ -24,7 +24,7 @@ function MiniPlayer({ onOpen, onOpenVibe }: { onOpen: () => void; onOpenVibe: ()
       <div className="overflow-hidden rounded-[6px] bg-[#2a2a2a] shadow-[0_6px_20px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-3 px-2 py-2">
           <button onClick={onOpen} className="shrink-0" aria-label="Open now playing">
-            <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" className="h-10 w-10" />
+            <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="xs" className="h-10 w-10" />
           </button>
           <button onClick={onOpen} className="min-w-0 flex-1 text-left">
             <div className="truncate text-[13px] font-semibold text-white">{track.title}</div>
