@@ -5,6 +5,7 @@ import { TryIt } from './demo/TryIt'
 import { Showcase } from './Showcase'
 import { HowItWorks } from './HowItWorks'
 import { ForArtists } from './ForArtists'
+import { FeatureBand } from './FeatureBand'
 import { Walkthrough } from './mockups/Walkthrough'
 import { Footer } from './Footer'
 
@@ -22,6 +23,7 @@ export default function Site() {
         <Hero />
         <TryIt />
         <Showcase />
+        <FeatureBand />
         <HowItWorks />
         <ForArtists />
         <Walkthrough />

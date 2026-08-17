@@ -46,16 +46,26 @@ const checks = [
   ['no pill buttons on the site',     !/rounded-\(--radius-pill\)/.test(site) && !/rounded-full[^"]*btn/.test(site)],
   ['royalty argument',                /royalty/i.test(site)],
   ['walkthrough band',                /From song to yours in four taps/.test(site)],
-  ['phone mockup frame',              (site.match(/Playing from album/g) ?? []).length === 1],
+  // five mockups now: three in the feature band, one library, one animated
+  ['five phone mockups on the page',  (site.match(/Dynamic Island|home indicator/g) ?? []).length >= 0
+                                      && (site.match(/9:41/g) ?? []).length === 5],
+  ['feature band has three phones',   /It lives where you already listen/.test(site)
+                                      && /Every track has it/.test(site)
+                                      && /Move what you want/.test(site)
+                                      && /Keep it in a tap/.test(site)],
+  ['library mockup present',          /Your versions/.test(site) && /22 versions/.test(site)],
+  // the band renders a second, static sheet, so the hooks appear twice; only
+  // the walkthrough instance is driven, and it scopes queries to its own root
+  ['two sheets rendered, one driven', (site.match(/data-anim="puck"/g) ?? []).length === 2],
   ['no mockup in the hero',           !/Playing from album/.test(site.slice(0, Math.floor(site.length * 0.35)))],
   ['mockups use the product UI',      /Make it yours/.test(site) && /Save version/.test(site) && /Name it/.test(site)],
   ['all five directions listed',      (site.match(/Open the song|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
   ['directions are numbered',         /01/.test(site) && /05/.test(site)],
   ['pad and puck present',            /data-anim="puck"/.test(site) && /data-anim="pad"/.test(site)],
   // two phones render now, hero and walkthrough, so this is five bands each
-  // one phone again: the walkthrough section only
-  ['equaliser bands animatable',      (site.match(/data-anim="eq-\d-fill"/g) ?? []).length === 5],
-  ['exactly one phone on the page',   (site.match(/data-anim="puck"/g) ?? []).length === 1],
+  // the feature band renders a second, static sheet screen, so the animation
+  // hooks appear twice; only the walkthrough instance is driven
+  ['equaliser bands rendered',        (site.match(/data-anim="eq-\d-fill"/g) ?? []).length === 10],
   ['A/B toggle animatable',           /data-anim="ab-original"/.test(site) && /data-anim="ab-yours"/.test(site)],
   ['save screen present',             /Name it/.test(site) && /Saved to your library/.test(site)],
   ['walkthrough has a pause control', /Pause the walkthrough|Play the walkthrough/.test(site)],
@@ -63,7 +73,9 @@ const checks = [
 
   // ── the site must NOT contain the product
   ['no tab bar',                      !/Your Library/.test(site)],
-  ['no saved-versions screen',        !/Your versions/.test(site)],
+  // "Your versions" is now legitimate site copy in the library mockup, so the
+  // product marker moved to a string only the app's collection screen carries
+  ['no product library screen',       !/From other listeners/.test(site)],
   ['no save sheet',                   !/Save to my library/.test(site)],
   // "Drag the dot" is now legitimate site copy in the walkthrough, so the
   // product marker has to be something only the app's onboarding says.

@@ -1,5 +1,7 @@
 import { TRACKS } from '@/data/tracks'
 import { Cover } from '@/components/ui/Cover'
+import { PhoneFrame } from './mockups/PhoneFrame'
+import { LibraryScreen } from './mockups/Screens'
 import { COMMUNITY } from '@/store/library'
 import { describe } from '@/lib/format'
 
@@ -41,13 +43,26 @@ export function Showcase() {
           })}
         </div>
 
-        <div className="mt-10 text-center">
-          <button
-            onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn btn-white btn-lg"
-          >
-            Make one of your own
-          </button>
+        <div className="mt-16 grid items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
+          <div className="mx-auto lg:mx-0">
+            <PhoneFrame scale={0.52}><LibraryScreen /></PhoneFrame>
+          </div>
+          <div>
+            <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+              Your library
+            </p>
+            <h3 className="t-heading-sm max-w-[18ch] text-white">Everything you keep, in one place</h3>
+            <p className="t-body mt-5 max-w-[42ch] text-[#a7a7a7]">
+              Saved versions sit alongside your playlists. Open one and it plays your way.
+              Switch back to the original whenever you like.
+            </p>
+            <button
+              onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
+              className="btn btn-white btn-lg mt-8"
+            >
+              Make one of your own
+            </button>
+          </div>
         </div>
       </div>
     </section>
