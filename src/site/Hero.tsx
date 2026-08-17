@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
+import { PhoneFrame } from './mockups/PhoneFrame'
+import { PlayerScreen } from './mockups/Screens'
 
 const SLIDES = [
   {
     img: 'img/hero-1.jpg',
     head: ['Make a song', 'yours.'],
-    sub: 'Change the pitch, the speed, the room it sits in. Your version plays that way every time — and the artist keeps the stream.',
+    sub: 'Change the pitch, the speed, the room it sits in. Your version plays that way every time, and the artist keeps the stream.',
   },
   {
     img: 'img/hero-2.jpg',
@@ -15,14 +17,15 @@ const SLIDES = [
   {
     img: 'img/hero-3.jpg',
     head: ['Nothing is copied.', 'Nothing is taken.'],
-    sub: 'A version is four numbers, not a file. Playback changes on your device; the play still counts for the artist.',
+    sub: 'A version is four numbers rather than a file. Playback changes on your device, and the play still counts for the artist.',
   },
 ]
 
 /**
- * Split hero, per the reference: full-bleed editorial image filling the right
- * two thirds, headline / subhead / CTA stacked left, pagination dots lower
- * right. Display type at 60px light weight so it whispers rather than shouts.
+ * Split hero, per the website reference: full-bleed editorial image filling the
+ * right two thirds, headline and subhead stacked left, pagination dots lower
+ * right. The phone mockup sits on the right, as the mockup reference places it,
+ * showing the real Now Playing screen.
  */
 export function Hero() {
   const [i, setI] = useState(0)
@@ -33,7 +36,7 @@ export function Hero() {
   const s = SLIDES[i]
 
   return (
-    <section id="top" className="relative min-h-[600px] overflow-hidden md:min-h-[680px]">
+    <section id="top" className="relative min-h-[640px] overflow-hidden md:min-h-[720px]">
       {SLIDES.map((sl, k) => (
         <div
           key={sl.img}
@@ -44,32 +47,40 @@ export function Hero() {
       ))}
       <div
         className="absolute inset-0"
-        style={{ backgroundImage: 'linear-gradient(90deg, #121212 0%, rgba(18,18,18,0.92) 26%, rgba(18,18,18,0.45) 54%, rgba(18,18,18,0.15) 100%)' }}
+        style={{ backgroundImage: 'linear-gradient(90deg, #121212 0%, rgba(18,18,18,0.93) 30%, rgba(18,18,18,0.55) 58%, rgba(18,18,18,0.25) 100%)' }}
       />
 
-      <div className="shell relative flex min-h-[600px] items-center py-28 md:min-h-[680px]">
-        <div className="max-w-[520px]">
-          <p className="t-caption mb-6 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
-            A {BRAND.host} feature
-          </p>
-          <h1 className="display text-white">
-            {s.head[0]}<br />{s.head[1]}
-          </h1>
-          <p className="t-body mt-6 max-w-[44ch] text-white/85">{s.sub}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn btn-white btn-lg">
-              Get started
-            </button>
-            <button onClick={() => document.getElementById('how')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn btn-outline btn-lg">
-              How it works
-            </button>
+      <div className="shell relative flex min-h-[640px] items-center py-28 md:min-h-[720px]">
+        <div className="grid w-full items-center gap-12 lg:grid-cols-[1fr_auto]">
+          <div className="max-w-[520px]">
+            <p className="t-caption mb-6 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+              A {BRAND.host} feature
+            </p>
+            <h1 className="display text-white">
+              {s.head[0]}<br />{s.head[1]}
+            </h1>
+            <p className="t-body mt-6 max-w-[44ch] text-white/85">{s.sub}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
+                className="btn btn-white btn-lg">
+                Get started
+              </button>
+              <button onClick={() => document.getElementById('walkthrough')?.scrollIntoView({ behavior: 'smooth' })}
+                className="btn btn-outline btn-lg">
+                Watch it work
+              </button>
+            </div>
+          </div>
+
+          <div className="hidden lg:block">
+            <PhoneFrame scale={0.52}>
+              <PlayerScreen />
+            </PhoneFrame>
           </div>
         </div>
       </div>
 
-      <div className="absolute bottom-8 right-6 z-10 flex items-center gap-2 md:right-[max(24px,calc((100vw-1200px)/2+24px))]">
+      <div className="absolute bottom-8 left-6 z-10 flex items-center gap-2 md:left-[max(24px,calc((100vw-1200px)/2+24px))]">
         {SLIDES.map((_, k) => (
           <button
             key={k}

@@ -1,7 +1,7 @@
 const STEPS = [
   ['01', 'Pitch moves on its own', 'A granular shifter transposes the signal without touching tempo. Two delay taps sweep in opposite directions and crossfade, so the seam never lands where you can hear it.', '−12 to +12 semitones'],
-  ['02', 'Speed moves separately', 'Time-stretching runs on the media element, not in the graph — the browser already ships a good one. Drag speed and the key stays put.', '0.5× to 1.5×'],
-  ['03', 'Tone and space last', 'Five filters and a generated convolution reverb sit at the end of the chain. Bass, low, mid, presence, air — then how big the room is.', '±12 dB per band'],
+  ['02', 'Speed moves separately', 'Stretching happens on the media element rather than in the graph, because the browser already ships a good one. Drag speed and the key stays put.', '0.5× to 1.5×'],
+  ['03', 'Tone and space last', 'Five filters and a generated convolution reverb sit at the end of the chain. Bass, low, mid, presence, air, then how big the room is.', '±12 dB per band'],
   ['04', 'Save the recipe, not the song', 'A saved version is four numbers, about 40 bytes. Share it and the other player applies those numbers to their own licensed copy.', '~40 bytes per version'],
 ]
 

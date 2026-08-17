@@ -16,7 +16,7 @@ export function ForArtists() {
             An equaliser, not a remix tool
           </h2>
           <p className="t-body mt-6 max-w-[44ch] text-[#a7a7a7]">
-            Listeners have adjusted playback for forty years — tone controls, speed on a
+            Listeners have adjusted playback for forty years. Tone controls, speed on a
             turntable, the equaliser already in this app. {BRAND.full} makes that adjustment
             precise and repeatable. It does not make it distributable.
           </p>

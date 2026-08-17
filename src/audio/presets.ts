@@ -22,7 +22,7 @@ export const PRESETS: Preset[] = [
   {
     id: 'slowed',
     name: 'Slowed',
-    blurb: 'Half a step down, long tail',
+    blurb: 'A step down with a long tail',
     settings: { pitch: -2, speed: 0.86, eq: [3, 1, -1, -1, 0], reverb: 0.42 },
   },
   {
@@ -34,7 +34,7 @@ export const PRESETS: Preset[] = [
   {
     id: 'night',
     name: 'Night drive',
-    blurb: 'Warm, wide, slightly behind the beat',
+    blurb: 'Warm and wide, just behind the beat',
     settings: { pitch: -1, speed: 0.94, eq: [5, 2, -2, -1, 1], reverb: 0.3 },
   },
   {

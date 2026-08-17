@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { PhoneFrame, SCREEN_H, SCREEN_W } from './PhoneFrame'
 import { PlayerScreen, SheetScreen, SavedScreen } from './Screens'
 import {
-  BEATS, PAD_X, PAD_Y, TOUCH, TOTAL, beatAt, clamp01, easeOut, lerp, startOf, track,
+  BEATS, PAD, PAD_X, PAD_Y, TOUCH, TOTAL, beatAt, clamp01, easeOut, lerp, startOf, track,
 } from './timeline'
 import { cn } from '@/lib/cn'
 
@@ -17,11 +17,13 @@ function stateAt(index: number, local: number) {
   if (id === 'drag') { padX = track(PAD_X, local); padY = track(PAD_Y, local) }
   else if (done('drag')) { padX = 0.28; padY = 0.60 }
 
-  let bass = 0, air = 0
+  // five bands, matching the product. Only the outer two move.
+  let eq = [0, 0, 0, 0, 0]
   if (id === 'tone') {
-    bass = lerp(0, 5, clamp01(easeOut(clamp01((local - 0.12) / 0.38))))
-    air = lerp(0, 3, clamp01(easeOut(clamp01((local - 0.55) / 0.35))))
-  } else if (done('tone')) { bass = 5; air = 3 }
+    const bass = lerp(0, 5, clamp01(easeOut(clamp01((local - 0.14) / 0.36))))
+    const air = lerp(0, 3, clamp01(easeOut(clamp01((local - 0.66) / 0.28))))
+    eq = [bass, 0, 0, 0, air]
+  } else if (done('tone')) { eq = [5, 0, 0, 0, 3] }
 
   let yours = done('drag')
   if (id === 'compare') {
@@ -31,7 +33,7 @@ function stateAt(index: number, local: number) {
 
   const pitch = Math.round((0.5 - padY) * 24)
   const speed = 0.5 + padX
-  return { padX, padY, bass, air, yours, pitch, speed }
+  return { padX, padY, eq, yours, pitch, speed }
 }
 
 function screenFor(index: number, local: number): Screen {
@@ -81,15 +83,21 @@ export function Walkthrough() {
       readout.textContent = `${p} · ${s.speed.toFixed(2)}×`
     }
 
-    for (const [key, val, max] of [['bass', s.bass, 12], ['air', s.air, 12]] as const) {
-      const fill = q(`slider-${key}-fill`)
-      const thumb = q(`slider-${key}-thumb`)
-      const out = q(`slider-${key}-readout`)
-      const pct = (val / max) * 50
-      if (fill) fill.style.width = `${pct}%`
-      if (thumb) thumb.style.left = `${50 + pct}%`
-      if (out) out.textContent = val === 0 ? '0' : `+${val.toFixed(0)}`
-    }
+    s.eq.forEach((val, i) => {
+      const fill = q(`eq-${i}-fill`)
+      const thumb = q(`eq-${i}-thumb`)
+      const out = q(`eq-${i}-readout`)
+      const pct = (Math.abs(val) / 24) * 100
+      if (fill) {
+        fill.style.height = `${pct}%`
+        fill.style.bottom = val >= 0 ? '50%' : `${50 - pct}%`
+      }
+      if (thumb) thumb.style.bottom = `${50 + (val / 24) * 100}%`
+      if (out) {
+        out.textContent = val === 0 ? '0' : `+${val.toFixed(0)}`
+        out.style.color = val === 0 ? '#6a6a6a' : '#ffffff'
+      }
+    })
 
     const orig = q('ab-original')
     const yrs = q('ab-yours')
@@ -114,11 +122,10 @@ export function Walkthrough() {
         dot.style.opacity = '0'
       } else if (id === 'drag') {
         dot.style.opacity = '1'
-        // ride the puck: pad sits at a known offset inside the screen
-        const padLeft = 20, padTop = 232, padW = SCREEN_W - 40, padH = 112
-        dot.style.left = `${padLeft + s.padX * padW}px`
-        dot.style.top = `${padTop + s.padY * padH}px`
-        dot.style.transform = 'translate(-50%,-50%) scale(1)'
+        dot.style.left = `${PAD.left + s.padX * PAD.w}px`
+        dot.style.top = `${PAD.top + s.padY * PAD.h}px`
+        dot.style.transform = 'translate(-50%,-50%) scale(0.8)'
+        dot.style.background = 'rgba(255,255,255,0.4)'
       } else {
         dot.style.opacity = '1'
         dot.style.left = `${track(t.x, local) * SCREEN_W}px`
@@ -167,16 +174,16 @@ export function Walkthrough() {
   }
 
   return (
-    <section id="walkthrough" ref={rootRef} className="scroll-mt-20 bg-white py-16 text-black md:py-20">
+    <section id="walkthrough" ref={rootRef} className="scroll-mt-20 border-y border-[#282828] bg-[#181818] py-16 md:py-[64px]">
       <div className="shell">
-        <div className="mb-12 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
-          <h2 className="dice-display">
-            FOUR<br />TAPS<br />TO YOURS
-          </h2>
-          <p className="dice-body max-w-[42ch] text-[#333333]">
-            The whole thing happens on one screen, without leaving the song. Here it is
-            end to end — dragging the pad, shaping the tone, checking it against the
-            original, and keeping it.
+        <div className="mb-12 max-w-[58ch]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+            The whole thing, end to end
+          </p>
+          <h2 className="t-heading text-white">Four taps and it is yours</h2>
+          <p className="t-body mt-5 max-w-[46ch] text-[#a7a7a7]">
+            It all happens on one screen without leaving the song. Watch it through, or
+            pick any step to jump straight there.
           </p>
         </div>
 
@@ -212,14 +219,14 @@ export function Walkthrough() {
 
               <button
                 onClick={() => setPlaying((p) => !p)}
-                className="dice-pill dice-pill-outline mt-6 w-full"
+                className="btn btn-outline mt-6 w-full"
                 aria-label={playing ? 'Pause the walkthrough' : 'Play the walkthrough'}
               >
-                {playing ? 'PAUSE' : 'PLAY'}
+                {playing ? 'Pause' : 'Play'}
               </button>
               {reduced && (
-                <p className="dice-caption mt-3 text-center text-[#808080]">
-                  Motion is reduced in your system settings — step through it instead.
+                <p className="t-caption mt-3 text-center text-[#6a6a6a]">
+                  Motion is reduced in your system settings, so step through it instead.
                 </p>
               )}
             </div>
@@ -235,32 +242,32 @@ export function Walkthrough() {
                     onClick={() => jump(i)}
                     aria-current={active ? 'step' : undefined}
                     className={cn(
-                      'group flex w-full gap-5 border-t border-[#d9d9d9] py-5 text-left transition-colors',
+                      'group flex w-full gap-5 border-t border-[#282828] py-5 text-left transition-colors',
                       i === BEATS.length - 1 && 'border-b',
                     )}
                   >
                     <span className={cn(
-                      'dice-caption mt-1 w-6 shrink-0 font-bold tabular-nums transition-colors',
-                      active ? 'text-black' : 'text-[#808080]',
+                      't-caption mt-1 w-6 shrink-0 font-bold tabular-nums transition-colors',
+                      active ? 'text-[#1ed760]' : 'text-[#6a6a6a]',
                     )}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className={cn(
-                        'dice-subheading block font-bold transition-colors',
-                        active ? 'text-black' : 'text-[#808080] group-hover:text-[#333333]',
+                        't-sub block transition-colors',
+                        active ? 'text-white' : 'text-[#6a6a6a] group-hover:text-[#a7a7a7]',
                       )}>
                         {b.title}
                       </span>
                       <span className={cn(
-                        'dice-body mt-1 block max-w-[52ch] transition-colors',
-                        active ? 'text-[#333333]' : 'text-[#808080]',
+                        't-body-sm mt-1.5 block max-w-[52ch] transition-colors',
+                        active ? 'text-[#a7a7a7]' : 'text-[#6a6a6a]',
                       )}>
                         {b.body}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="mt-3 block h-[2px] w-full origin-left bg-black transition-transform duration-200"
+                        className="mt-4 block h-[2px] w-full origin-left bg-[#1ed760] transition-transform duration-200"
                         style={{ transform: `scaleX(${active ? 1 : 0})` }}
                       />
                     </span>

@@ -33,14 +33,16 @@ const checks = [
   ['for-artists section',             /equaliser, not a remix tool/.test(site)],
   ['no pill buttons on the site',     !/rounded-\(--radius-pill\)/.test(site) && !/rounded-full[^"]*btn/.test(site)],
   ['royalty argument',                /royalty/i.test(site)],
-  ['walkthrough band',                /FOUR/.test(site) && /TAPS/.test(site)],
-  ['phone mockup frame',              /Playing from album/.test(site)],
+  ['walkthrough band',                /Four taps and it is yours/.test(site)],
+  ['phone mockup frame',              (site.match(/Playing from album/g) ?? []).length >= 2],
+  ['hero carries a phone mockup',     /Playing from album/.test(site.slice(0, Math.floor(site.length * 0.45)))],
+  ['mockups use the product UI',      /Make it yours/.test(site) && /Save version/.test(site) && /Name it/.test(site)],
   ['all five directions listed',      (site.match(/Open anything you are listening to|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
   ['directions are numbered',         /01/.test(site) && /05/.test(site)],
   ['pad and puck present',            /data-anim="puck"/.test(site) && /data-anim="pad"/.test(site)],
-  ['sliders are animatable',          /data-anim="slider-bass-fill"/.test(site) && /data-anim="slider-air-thumb"/.test(site)],
+  ['equaliser bands animatable',      (site.match(/data-anim="eq-\d-fill"/g) ?? []).length === 5],
   ['A/B toggle animatable',           /data-anim="ab-original"/.test(site) && /data-anim="ab-yours"/.test(site)],
-  ['confirmation screen present',     /That one is/.test(site) && /yours now/.test(site)],
+  ['save screen present',             /Name it/.test(site) && /Saved to your library/.test(site)],
   ['walkthrough has a pause control', /Pause the walkthrough|Play the walkthrough/.test(site)],
   ['footer disclaimer',               /Not affiliated/.test(site)],
 
@@ -61,6 +63,9 @@ const checks = [
   ['app has no marketing nav',        !/For artists/.test(app)],
 
   // ── hygiene
+  // The brief was explicit: no dashes in the website's copy. Strip tags and
+  // entities, then look for em or en dashes in what is left.
+  ['no dashes in site copy',          !/[\u2013\u2014]/.test(site.replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' '))],
   ['no undefined leaked',             !/>undefined</.test(site) && !/>undefined</.test(app)],
   ['no NaN leaked',                   !/>NaN</.test(site) && !/>NaN</.test(app)],
 ]

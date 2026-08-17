@@ -93,8 +93,8 @@ export function TryIt() {
         </div>
 
         <p className="t-caption mx-auto mt-3 max-w-[760px] text-center text-[#6a6a6a]">
-          Your file never leaves this device — it is read straight into the audio graph.
-          There is no upload endpoint on this site.
+          Your file never leaves this device. It is read straight into the audio graph,
+          and there is no upload endpoint on this site.
         </p>
 
         {d.error && (

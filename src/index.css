@@ -236,38 +236,3 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes pulse-ring { 0% { opacity: .5; transform: scale(.94);} 70% { opacity: 0; transform: scale(1.16);} 100% { opacity: 0; } }
 .animate-pulse-ring { animation: pulse-ring 2.4s var(--ease-out-soft) infinite; }
 
-/* ── mockup walkthrough, per mockupspot.md (DICE) ──────────────
-   A paper-white full-bleed band breaking the dark page, black phone
-   frames with no cast shadow, 40px pill buttons, and one colour moment
-   reserved for the confirmation screen — which is where Spotify green
-   lands, exactly as the reference reserves its neon green.
-
-   Type: Favorit is substituted by Figtree at the reference's 0.06em
-   tracking. Foggy is substituted by Antonio, the closest freely
-   available condensed display face, and appears only here at display
-   scale — the reference is explicit that it must not be used elsewhere. */
-.dice-display {
-  font-family: 'Antonio', 'Figtree', sans-serif;
-  font-weight: 700;
-  font-size: clamp(64px, 9vw, 106px);
-  line-height: 0.83;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  color: #000;
-}
-.dice-subheading { font-size: 18px; line-height: 1.4;  letter-spacing: 0.06em; }
-.dice-body       { font-size: 16px; line-height: 1.4;  letter-spacing: 0.06em; }
-.dice-caption    { font-size: 12px; line-height: 1.21; letter-spacing: 0.06em; }
-
-.dice-pill {
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 40px;
-  padding: 12px 22px;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-}
-.dice-pill-filled  { background: #000; color: #fff; }
-.dice-pill-filled:hover { background: #333; }
-.dice-pill-outline { border: 1px solid #000; color: #000; }
-.dice-pill-outline:hover { background: #000; color: #fff; }
