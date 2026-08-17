@@ -11,4 +11,3 @@ coverage
 *.log
 dist-test
 tools/shots
-*.tsbuildinfo

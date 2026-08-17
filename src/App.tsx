@@ -13,6 +13,8 @@ import { Onboarding, hasOnboarded } from '@/components/onboarding/Onboarding'
 import { Cover } from '@/components/ui/Cover'
 import { Pause, Play, Sliders } from '@/components/Icons'
 import { isNeutral } from '@/audio/types'
+import { Landing } from '@/site/Landing'
+import { ArrowLeft } from '@/components/Icons'
 
 function MiniPlayer({ onOpen, onOpenVibe }: { onOpen: () => void; onOpenVibe: () => void }) {
   const { track, playing, toggle, settings, rendering, time, duration } = usePlayer()
@@ -47,7 +49,7 @@ function MiniPlayer({ onOpen, onOpenVibe }: { onOpen: () => void; onOpenVibe: ()
   )
 }
 
-function Shell() {
+function Shell({ onExit }: { onExit: () => void }) {
   const [tab, setTab] = useState<Tab>('home')
   const [full, setFull] = useState(false)
   const [vibe, setVibe] = useState(false)
@@ -63,6 +65,12 @@ function Shell() {
         <Sidebar active={tab} onChange={setTab} />
 
         <main className="scroll-y min-w-0 flex-1 rounded-none bg-[--color-surface-base] pb-[calc(var(--tabbar-h)+64px)] md:rounded-[--radius-sm] md:pb-0">
+          <button
+            onClick={onExit}
+            className="sticky top-0 z-20 flex w-full items-center gap-2 bg-[--color-surface-base]/95 px-4 py-3 text-[13px] font-semibold text-[--color-text-secondary] backdrop-blur transition-colors hover:text-white md:px-6"
+          >
+            <ArrowLeft size={16} /> Back to site
+          </button>
           {screen}
         </main>
 
@@ -108,10 +116,17 @@ function Shell() {
   )
 }
 
+function Root() {
+  const [view, setView] = useState<'site' | 'app'>('site')
+  return view === 'site'
+    ? <Landing onOpenPlayer={() => { window.scrollTo(0, 0); setView('app') }} />
+    : <Shell onExit={() => setView('site')} />
+}
+
 export default function App() {
   return (
     <PlayerProvider>
-      <Shell />
+      <Root />
     </PlayerProvider>
   )
 }

@@ -72,6 +72,29 @@
   /* type */
   --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  /* ── structural layer, from the SoundCloud reference ─────────────
+     Layout rhythm, density and the whisper-weight display scale come from
+     musicweb.md. Colour and CTA shape do not — where the reference and
+     Spotify's brand disagree, Spotify wins, because this ships as a Spotify
+     feature. Documented in docs/HANDOFF.md. */
+  --text-caption: 12px;
+  --text-body-sm: 14px;
+  --text-body: 17px;
+  --text-subheading: 22px;
+  --text-heading-sm: 28px;
+  --text-heading: 36px;
+  --text-display: 60px;
+
+  --page-max-width: 1200px;
+  --section-gap: 64px;
+  --card-padding: 16px;
+
+  /* the reference's inset hairline — definition without elevation */
+  --shadow-subtle: rgba(255, 255, 255, 0.07) 0 0 0 1px inset;
+
+  /* the single light band that breaks the dark page */
+  --color-bone: #f2f2f2;
+
   /* motion — Spotify's transitions are short and eased-out */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -128,3 +151,33 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── site ─────────────────────────────────────────────────── */
+.shell { max-width: var(--page-max-width); margin-inline: auto; padding-inline: 24px; }
+
+@media (max-width: 640px) {
+  .shell { padding-inline: 16px; }
+}
+
+/* The reference calls for a 100-weight display face. Figtree bottoms out at
+   300, so display headlines use 300 with negative tracking to keep the airy,
+   editorial read the reference is after. */
+.display {
+  font-size: clamp(38px, 6.4vw, var(--text-display));
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hairline { box-shadow: var(--shadow-subtle); }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse-ring { 0% { opacity: 0.55; transform: scale(0.94); } 70% { opacity: 0; transform: scale(1.18); } 100% { opacity: 0; } }
+.animate-pulse-ring { animation: pulse-ring 2.4s var(--ease-out-soft) infinite; }

@@ -130,3 +130,55 @@ Three destinations: Home, Search, Your Library. Mobile tab bar is scrimmed with 
 - **No backend.** Versions live in `localStorage`. Sharing is UI-only.
 - **No auth.** There is no account model.
 - **Queue, lyrics, device switching** are out of scope — they belong to the host app.
+
+
+---
+
+## Site components
+
+### `Nav` / `Banner`
+Nav is transparent over the hero and switches to `--color-black-900` at 95% with a
+backdrop blur past 24px of scroll. Banner is a dismissible strip stating the
+no-upload guarantee — it is the first thing a sceptical visitor needs.
+
+### `Hero`
+The hero visual is the **live player**, not a photograph. A pitch shifter cannot be
+demonstrated in a still image, so the fastest possible proof is a working one above
+the fold. Preset chips switch the rendering in place; the play button carries a pulse
+ring while paused to draw the first click.
+
+### `SourcePicker`
+Two panels of equal weight — sample library and local files. The local panel is a drop
+target across its whole area, not just the dashed box. Rejected files surface by name
+with a reason (`not an audio file`, `over 120 MB`, `already added`) rather than failing
+silently.
+
+### `Trending`
+Six-column tile grid at `xl`, degrading to 4 / 3 / 2. Cards are bare containers per the
+reference — no background, border or shadow. Play affordance appears on hover only.
+
+### `PhoneMockup`
+An iPhone 17 Pro shell (402 × 874, 54px outer radius, Dynamic Island) containing a real
+miniature of the mobile Now Playing layout — not a screenshot. It cannot drift out of
+sync with the app because it is built from the same tokens and icons.
+
+> Ready to be restyled against the incoming mobile design file. Everything inside the
+> frame is a normal component tree; only `DeviceMockup.tsx` needs to change.
+
+### `SiteBar`
+Persistent transport docked to the bottom of the marketing page, sharing one
+`PlayerProvider` with the full player. Navigating between the site and the app does not
+interrupt playback.
+
+---
+
+## Local file handling
+
+| Concern | Handling |
+|---|---|
+| Accepted formats | `audio/*` plus explicit extension allowlist for browsers that report an empty MIME type |
+| Size cap | 120 MB per file, checked before an object URL is created |
+| Duplicates | Keyed on `name + size`; a repeat is rejected and its URL revoked immediately |
+| Memory | Every object URL is tracked in a ref and revoked on removal and on unmount |
+| Metadata | `Artist - Title` is parsed from the filename when present, otherwise the whole stem becomes the title |
+| Privacy | No upload endpoint exists in the codebase |

@@ -1,16 +1,16 @@
 {
-  "name": "altered",
+  "name": "spotify-vibed",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Altered \u2014 a listener-customisation feature concept for Spotify. Real-time pitch, speed, EQ and reverb in the browser.",
+  "description": "Spotify Vibed \u2014 real-time pitch, speed and tone customisation in the browser. Cleared sample library plus local file playback.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "test": "npm run test:build && node tools/logic-test.mjs && node tools/dsp-test.mjs",
-    "test:build": "esbuild src/lib/format.ts src/audio/types.ts src/audio/presets.ts src/audio/PitchShifter.ts --bundle --format=esm --outdir=dist-test --log-level=error",
+    "test": "npm run test:build && node tools/logic-test.mjs && node tools/dsp-test.mjs && node tools/render-test.mjs",
+    "test:build": "esbuild src/lib/format.ts src/audio/types.ts src/audio/presets.ts src/audio/PitchShifter.ts --bundle --format=esm --outdir=dist-test --log-level=error && esbuild src/App.tsx --bundle --format=esm --platform=node --outfile=dist-ssr/App.js --alias:@=./src --external:react --external:react-dom --external:react/jsx-runtime --loader:.css=empty --log-level=error",
     "tracks": "python3 tools/gen_tracks.py public/audio"
   },
   "dependencies": {

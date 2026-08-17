@@ -1,10 +1,26 @@
-# Altered
+# Spotify Vibed
 
 A listener-customisation feature concept for Spotify. Change a song's pitch, speed and tone in real time, save the result to your library, and flip back to the original whenever you want.
 
 The premise: if you pay a subscription every month, the listening should feel like yours. Nothing here takes anything from the artist — every play is still their recording, still their stream, still their royalty. What changes is only how it sounds to you.
 
 Built as a design-engineering piece: real Web Audio DSP, not a mocked UI.
+
+> **Name is provisional.** It lives in `src/brand.ts` as a single constant. Changing
+> `feature: 'Vibed'` renames the site, the document title and every piece of copy
+> that references it.
+
+## Two ways to hear it
+
+**The sample library** is eight original instrumentals synthesised for this project
+(`tools/gen_tracks.py`). They carry no third-party rights, so the site can be shared,
+deployed and demoed without a copyright claim. Regenerate with `npm run tracks`.
+
+**Your own files** load straight from the device. A `File` becomes an object URL and
+goes directly into the audio graph — there is no upload endpoint anywhere in this
+project, and the network tab will confirm it. Accepts MP3, M4A, AAC, WAV, FLAC, OGG
+and Opus up to 120 MB, by picker or drag-and-drop. Object URLs are revoked on removal
+and on unmount, so nothing is pinned in memory.
 
 ---
 
@@ -33,6 +49,7 @@ npm run typecheck  # strict tsc, no emit
 | **Persistence** | `localStorage`. Saved versions survive a reload. |
 | **Bundle** | ~207 kB raw, ~63 kB gzipped |
 | **Layouts** | Mobile below 768 px, desktop web app above |
+| **Surfaces** | Marketing site + full player, one bundle, one shared transport |
 
 ---
 
@@ -64,7 +81,7 @@ MediaElementSource
 
 ### Verifying the DSP
 
-`npm test` renders a 440 Hz sine through the shifter offline at five intervals and measures the dominant output frequency by Goertzel probe:
+`npm test` runs three suites: 45 logic assertions, a server-render of the full tree (16 checks — catches runtime errors that typechecking cannot), and an offline DSP verification that renders a 440 Hz sine through the shifter at five intervals and measures the dominant output frequency by Goertzel probe:
 
 | semitones | expected | measured | error |
 |---:|---:|---:|---:|
@@ -81,6 +98,28 @@ This test earned its keep. The first implementation derived the sweep depth from
 ## The design system
 
 Tokens live in `src/index.css` under `@theme`, in three layers that mirror the Figma file exactly: primitives → semantic roles → scale. Nothing in a component references a raw hex.
+
+### Where the site style came from
+
+The marketing site follows a supplied SoundCloud style reference (`musicweb.md`) for
+**structure**, and Spotify for **brand**. Two of the reference's rules contradict
+Spotify directly, and Spotify won both:
+
+| | Reference says | Shipped | Why |
+|---|---|---|---|
+| Button shape | 4px radius, never pill | **Pill** | The green pill is Spotify's most recognisable component |
+| CTA colour | No CTA colour; buttons are white | **Green, black ink** | Same reason |
+| Link accent | `#699fff` | **`#1ED760`** | One accent per system; a second hue reads as foreign inside Spotify |
+
+Everything else is the reference: near-black canvas, flat with no drop shadows,
+inset hairlines instead of elevation, 4px on artwork and inputs, the six-column tile
+grid, 64px section rhythm, one light `#f2f2f2` band breaking the dark page, and the
+whisper-weight display headline. That last one is the strongest idea in the document —
+a 60px headline at light weight reads as editorial restraint where 700 would shout.
+
+One deviation worth naming: the reference specifies weight 100 at display scale.
+Figtree bottoms out at 300, so `.display` uses 300 with tightened tracking to hold the
+same airy read.
 
 Values are Spotify's published ramp:
 
@@ -157,7 +196,9 @@ Every control is keyboard operable. The pitch/speed pad takes arrow keys, the sc
 
 - Granular pitch shifting warbles on sustained material past roughly ±7 semitones. Presets stay inside ±5 for that reason; the pad still allows ±12 as a deliberate choice.
 - Figtree stands in for Circular.
-- Not tested on Safari — the sandbox this was built in has no browser. Chrome and Firefox paths are handled, including the prefixed `preservesPitch` variants WebKit still needs.
+- **Not opened in a browser.** The sandbox this was built in has no Chrome and no way to install one. Types, build, logic, DSP and a full server-render all pass, but no human or headless browser has looked at it. Run `npm run dev` before demoing.
+- Local files are session-scoped. Object URLs cannot be persisted, so a reload clears the list — by design, not a bug.
+- DRM-protected files (purchased M4P, some FLAC containers) will fail to decode. The engine surfaces those as rejected rather than failing silently.
 
 ## Licence
 
