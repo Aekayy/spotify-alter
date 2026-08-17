@@ -1,0 +1,31 @@
+{
+  "name": "altered",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Altered \u2014 a listener-customisation feature concept for Spotify. Real-time pitch, speed, EQ and reverb in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "npm run test:build && node tools/logic-test.mjs && node tools/dsp-test.mjs",
+    "test:build": "esbuild src/lib/format.ts src/audio/types.ts src/audio/presets.ts src/audio/PitchShifter.ts --bundle --format=esm --outdir=dist-test --log-level=error",
+    "tracks": "python3 tools/gen_tracks.py public/audio"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.24.2",
+    "node-web-audio-api": "^2.2.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.5"
+  }
+}

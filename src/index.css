@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Altered — token layer
+   Mirrors the Figma collections 1:1:
+     Altered · Primitives  →  --color-*  raw values
+     Altered · Semantic    →  --color-*  role aliases
+     Altered · Scale       →  --radius-* --space-* --z-*
+   Values are Spotify's published surface/text/accent ramp.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* primitives ── surfaces */
+  --color-black-pure: #000000;
+  --color-black-900: #121212;
+  --color-black-800: #181818;
+  --color-black-700: #1a1a1a;
+  --color-black-600: #242424;
+  --color-black-500: #282828;
+  --color-black-400: #333333;
+  --color-black-300: #3e3e3e;
+
+  /* primitives ── greys */
+  --color-grey-500: #6a6a6a;
+  --color-grey-400: #7c7c7c;
+  --color-grey-300: #a7a7a7;
+  --color-grey-200: #b3b3b3;
+  --color-grey-100: #e0e0e0;
+  --color-white-pure: #ffffff;
+
+  /* primitives ── accent */
+  --color-green-500: #1ed760;
+  --color-green-600: #1fdf64;
+  --color-green-700: #169c46;
+  --color-green-100: #1db954;
+  --color-green-tint: #0d3a1e;
+
+  /* primitives ── status */
+  --color-amber-500: #ffa42b;
+  --color-red-500: #e91429;
+
+  /* semantic ── surface roles */
+  --color-surface-base: var(--color-black-900);
+  --color-surface-raised: var(--color-black-800);
+  --color-surface-sheet: var(--color-black-700);
+  --color-surface-card: var(--color-black-800);
+  --color-surface-control: var(--color-black-500);
+  --color-surface-track: var(--color-black-400);
+  --color-surface-hover: var(--color-black-600);
+
+  /* semantic ── text roles */
+  --color-text-primary: var(--color-white-pure);
+  --color-text-secondary: var(--color-grey-300);
+  --color-text-tertiary: var(--color-grey-200);
+  --color-text-disabled: var(--color-grey-500);
+  --color-text-onbrand: var(--color-black-pure);
+
+  /* semantic ── borders + accent */
+  --color-border-hairline: var(--color-black-500);
+  --color-border-strong: var(--color-grey-400);
+  --color-accent: var(--color-green-500);
+  --color-accent-hover: var(--color-green-600);
+  --color-accent-tint: var(--color-green-tint);
+
+  /* scale ── radii (Spotify: 4 on art, 8 on cards, 500 on pills) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 500px;
+
+  /* type */
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* motion — Spotify's transitions are short and eased-out */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── base ─────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --tabbar-h: 68px;
+  --nowplaying-h: 60px;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-black-900);
+  color: var(--color-white-pure);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* Scrollbars — Spotify keeps them subtle and only on hover */
+.scroll-y { overflow-y: auto; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.scroll-y:hover { scrollbar-color: var(--color-black-300) transparent; }
+.scroll-y::-webkit-scrollbar { width: 10px; }
+.scroll-y::-webkit-scrollbar-thumb { background: transparent; border-radius: 500px; border: 3px solid transparent; background-clip: content-box; }
+.scroll-y:hover::-webkit-scrollbar-thumb { background: var(--color-black-300); background-clip: content-box; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Focus ring — visible for keyboard, absent for pointer */
+:focus-visible { outline: 2px solid var(--color-white-pure); outline-offset: 2px; border-radius: 4px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes eq-bounce { 0%,100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+
+.animate-rise { animation: rise 0.32s var(--ease-out-soft) both; }
+.animate-fade { animation: fade 0.2s ease-out both; }
+.animate-sheet { animation: sheet-up 0.34s var(--ease-out-soft) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
