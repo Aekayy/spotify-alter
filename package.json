@@ -11,8 +11,7 @@
     "typecheck": "tsc -b --noEmit",
     "test": "npm run test:build && node tools/logic-test.mjs && node tools/dsp-test.mjs && node tools/render-test.mjs",
     "test:build": "esbuild src/lib/format.ts src/audio/types.ts src/audio/presets.ts src/audio/PitchShifter.ts --bundle --format=esm --outdir=dist-test --log-level=error && esbuild src/site/Site.tsx src/App.tsx --bundle --format=esm --platform=node --outdir=dist-ssr --alias:@=./src --external:react --external:react-dom --external:react/jsx-runtime --loader:.css=empty --log-level=error",
-    "tracks": "python3 tools/gen_tracks.py public/audio",
-    "art": "python3 tools/gen_art.py public/img && python3 tools/gen_hero.py public/img"
+    "tracks": "python3 tools/gen_tracks.py public/audio"
   },
   "dependencies": {
     "react": "^18.3.1",

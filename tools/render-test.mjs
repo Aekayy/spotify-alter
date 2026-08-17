@@ -33,15 +33,24 @@ const checks = [
   ['for-artists section',             /equaliser, not a remix tool/.test(site)],
   ['no pill buttons on the site',     !/rounded-\(--radius-pill\)/.test(site) && !/rounded-full[^"]*btn/.test(site)],
   ['royalty argument',                /royalty/i.test(site)],
-  ['mobile band',                     /Never stop listening/.test(site)],
-  ['phone mockup',                    /Playing your version/.test(site)],
+  ['walkthrough band',                /FOUR/.test(site) && /TAPS/.test(site)],
+  ['phone mockup frame',              /Playing from album/.test(site)],
+  ['all five directions listed',      (site.match(/Open anything you are listening to|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
+  ['directions are numbered',         /01/.test(site) && /05/.test(site)],
+  ['pad and puck present',            /data-anim="puck"/.test(site) && /data-anim="pad"/.test(site)],
+  ['sliders are animatable',          /data-anim="slider-bass-fill"/.test(site) && /data-anim="slider-air-thumb"/.test(site)],
+  ['A/B toggle animatable',           /data-anim="ab-original"/.test(site) && /data-anim="ab-yours"/.test(site)],
+  ['confirmation screen present',     /That one is/.test(site) && /yours now/.test(site)],
+  ['walkthrough has a pause control', /Pause the walkthrough|Play the walkthrough/.test(site)],
   ['footer disclaimer',               /Not affiliated/.test(site)],
 
   // ── the site must NOT contain the product
   ['no tab bar',                      !/Your Library/.test(site)],
   ['no saved-versions screen',        !/Your versions/.test(site)],
   ['no save sheet',                   !/Save to my library/.test(site)],
-  ['no onboarding',                   !/Drag the dot/.test(site)],
+  // "Drag the dot" is now legitimate site copy in the walkthrough, so the
+  // product marker has to be something only the app's onboarding says.
+  ['no onboarding',                   !/Save and finish/.test(site)],
   ['no search screen',                !/Versions, artists, or moods/.test(site)],
   ['no in-product vibe sheet',        !/Move something first/.test(site)],
 

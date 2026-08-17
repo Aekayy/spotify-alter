@@ -5,7 +5,7 @@ import { TryIt } from './demo/TryIt'
 import { Showcase } from './Showcase'
 import { HowItWorks } from './HowItWorks'
 import { ForArtists } from './ForArtists'
-import { MobileBand } from './MobileBand'
+import { Walkthrough } from './mockups/Walkthrough'
 import { Footer } from './Footer'
 
 /**
@@ -24,7 +24,7 @@ export default function Site() {
         <Showcase />
         <HowItWorks />
         <ForArtists />
-        <MobileBand />
+        <Walkthrough />
       </main>
       <Footer />
     </div>
