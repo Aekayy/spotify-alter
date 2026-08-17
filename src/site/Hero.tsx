@@ -1,92 +1,125 @@
 import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
-import { AnimatedPhone } from './mockups/AnimatedPhone'
+import { TRACKS } from '@/data/tracks'
 
 const SLIDES = [
   {
     img: 'img/hero-1.jpg',
-    head: ['Make a song', 'yours.'],
-    sub: 'Change the pitch, the speed, the room it sits in. Your version plays that way every time, and the artist keeps the stream.',
+    head: ['It all starts with', 'one dial.'],
+    sub: ['Spotify Vibed is where a song stops being fixed.', 'Just move something.'],
+    credit: TRACKS[0],
   },
   {
     img: 'img/hero-2.jpg',
     head: ['The same record.', 'A different night.'],
-    sub: 'Slow it down for the drive home. Lift it for the gym. One recording, however you need it to sound.',
+    sub: ['Slow it for the drive home. Lift it for the gym.', 'One recording, however you need it.'],
+    credit: TRACKS[1],
   },
   {
     img: 'img/hero-3.jpg',
     head: ['Nothing is copied.', 'Nothing is taken.'],
-    sub: 'A version is four numbers rather than a file. Playback changes on your device, and the play still counts for the artist.',
+    sub: ['A version is four numbers rather than a file.', 'The play still counts for the artist.'],
+    credit: TRACKS[3],
   },
 ]
 
+function Waveform() {
+  const bars = [7, 13, 20, 11, 17, 9, 14]
+  return (
+    <span className="flex h-5 items-center gap-[2px]" aria-hidden="true">
+      {bars.map((h, i) => <span key={i} className="w-[2px] rounded-[1px] bg-white" style={{ height: h }} />)}
+    </span>
+  )
+}
+
 /**
- * Split hero. The left column carries the display headline and CTAs; the right
- * holds the phone mockup inside a dark panel, as the mockup reference stages
- * it. The phone runs the walkthrough rather than sitting still, because the
- * product is a thing you do, not a thing you look at.
+ * Contained hero card, following the reference layout: the whole hero is a
+ * rounded panel inset from the page rather than a full bleed band, with the
+ * navigation sitting inside it, a full frame photograph behind, the headline
+ * stacked left, pagination dots centred at the foot and a credit bottom right.
  */
 export function Hero() {
   const [i, setI] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 8000)
+    const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 7500)
     return () => clearInterval(t)
   }, [])
   const s = SLIDES[i]
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <section id="top" className="relative overflow-hidden">
-      {SLIDES.map((sl, k) => (
-        <div
-          key={sl.img}
-          aria-hidden={k !== i}
-          className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
-          style={{ backgroundImage: `url(${sl.img})`, opacity: k === i ? 1 : 0 }}
-        />
-      ))}
-      <div
-        className="absolute inset-0"
-        style={{ backgroundImage: 'linear-gradient(90deg, #121212 0%, rgba(18,18,18,0.94) 32%, rgba(18,18,18,0.62) 60%, rgba(18,18,18,0.3) 100%)' }}
-      />
+    <section id="top" className="pt-3">
+      <div className="shell">
+        <div className="relative isolate overflow-hidden rounded-[8px]" style={{ minHeight: 560 }}>
+          {SLIDES.map((sl, k) => (
+            <div
+              key={sl.img}
+              aria-hidden={k !== i}
+              className="absolute inset-0 bg-cover bg-center transition-opacity duration-[900ms]"
+              style={{ backgroundImage: `url(${sl.img})`, opacity: k === i ? 1 : 0 }}
+            />
+          ))}
+          <div
+            className="absolute inset-0"
+            style={{ backgroundImage: 'linear-gradient(96deg, rgba(10,10,12,0.92) 0%, rgba(10,10,12,0.78) 34%, rgba(10,10,12,0.34) 62%, rgba(10,10,12,0.12) 100%)' }}
+          />
 
-      <div className="shell relative py-24 md:py-28">
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_auto]">
-          <div className="max-w-[520px]">
-            <p className="t-caption mb-6 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
-              A {BRAND.host} feature
-            </p>
-            <h1 className="display text-white">
-              {s.head[0]}<br />{s.head[1]}
-            </h1>
-            <p className="t-body mt-6 max-w-[44ch] text-white/85">{s.sub}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn btn-white btn-lg">
-                Get started
-              </button>
-              <button onClick={() => document.getElementById('walkthrough')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn btn-outline btn-lg">
-                Watch it work
-              </button>
+          <div className="relative flex min-h-[560px] flex-col p-6 md:p-9">
+            {/* navigation, inside the card */}
+            <div className="flex items-center justify-between">
+              <a href="#top" className="flex items-center gap-2.5">
+                <Waveform />
+                <span className="t-body font-semibold tracking-[-0.01em] text-white">
+                  {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
+                </span>
+              </a>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <button onClick={() => go('how')} className="btn btn-ghost hidden text-white/80 hover:text-white sm:inline-flex">
+                  How it works
+                </button>
+                <button onClick={() => go('try')} className="btn btn-white">Try it free</button>
+                <button onClick={() => go('artists')} className="btn btn-ghost hidden text-white/80 hover:text-white sm:inline-flex">
+                  For artists
+                </button>
+              </div>
             </div>
 
-            <div className="mt-12 flex items-center gap-2">
-              {SLIDES.map((_, k) => (
-                <button
-                  key={k}
-                  onClick={() => setI(k)}
-                  aria-label={`Slide ${k + 1}`}
-                  aria-current={k === i}
-                  className="h-2 w-2 rounded-full transition-colors"
-                  style={{ background: k === i ? '#ffffff' : 'rgba(167,167,167,0.4)' }}
-                />
-              ))}
+            {/* headline block */}
+            <div className="mt-16 max-w-[640px] md:mt-20">
+              <h1 className="hero-head text-white">
+                {s.head[0]}<br />{s.head[1]}
+              </h1>
+              <p className="t-body mt-6 max-w-[46ch] text-white/85">
+                {s.sub[0]}<br />{s.sub[1]}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <button onClick={() => go('try')} className="btn btn-white btn-lg">Try it now</button>
+                <button onClick={() => go('walkthrough')} className="btn btn-ghost text-white hover:text-white/70">
+                  See how it works
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* the mockup, staged in a panel as the reference does */}
-          <div className="hidden justify-self-end rounded-[4px] bg-[#101010] p-10 ring-1 ring-white/[0.08] lg:block">
-            <AnimatedPhone scale={0.7} />
+            {/* dots centred, credit right */}
+            <div className="mt-auto flex items-end justify-between pt-12">
+              <span className="w-40" aria-hidden="true" />
+              <div className="flex items-center gap-2">
+                {SLIDES.map((_, k) => (
+                  <button
+                    key={k}
+                    onClick={() => setI(k)}
+                    aria-label={`Slide ${k + 1}`}
+                    aria-current={k === i}
+                    className="h-2 w-2 rounded-full transition-colors"
+                    style={{ background: k === i ? '#ffffff' : 'rgba(255,255,255,0.42)' }}
+                  />
+                ))}
+              </div>
+              <div className="w-40 text-right">
+                <div className="t-body-sm font-semibold text-white">{s.credit.title}</div>
+                <div className="t-body-sm text-white/70">{s.credit.artist}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

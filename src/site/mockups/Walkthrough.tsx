@@ -26,14 +26,12 @@ export function Walkthrough() {
 
         <div className="grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
           <div className="mx-auto lg:mx-0">
-            <div className="flex items-center justify-center rounded-[4px] bg-[#101010] p-8 hairline">
-              <AnimatedPhone
-                scale={0.66}
-                playing={playing}
-                seek={seek}
-                onBeatChange={onBeatChange}
-              />
-            </div>
+            <AnimatedPhone
+              scale={0.66}
+              playing={playing}
+              seek={seek}
+              onBeatChange={onBeatChange}
+            />
             <button
               onClick={() => setPlaying((p) => !p)}
               className="btn btn-outline mt-6 w-full"
