@@ -5,20 +5,20 @@ import { TRACKS } from '@/data/tracks'
 const SLIDES = [
   {
     img: 'img/hero-1.jpg',
-    head: ['It all starts with', 'one dial.'],
-    sub: ['Spotify Vibed is where a song stops being fixed.', 'Just move something.'],
+    head: ['Make it sound', 'like yours.'],
+    sub: ['Move the pitch. Change the speed. Open up the room.', 'Then keep it that way.'],
     credit: TRACKS[0],
   },
   {
     img: 'img/hero-2.jpg',
-    head: ['The same record.', 'A different night.'],
-    sub: ['Slow it for the drive home. Lift it for the gym.', 'One recording, however you need it.'],
+    head: ['Slowed. Sped up.', 'Kept.'],
+    sub: ['The versions people already make by hand,', 'built into the player.'],
     credit: TRACKS[1],
   },
   {
     img: 'img/hero-3.jpg',
-    head: ['Nothing is copied.', 'Nothing is taken.'],
-    sub: ['A version is four numbers rather than a file.', 'The play still counts for the artist.'],
+    head: ['Yours to change.', 'Theirs to keep.'],
+    sub: ['Nothing is copied. The play still counts,', 'and the artist is still paid.'],
     credit: TRACKS[3],
   },
 ]
@@ -115,9 +115,9 @@ export function Hero() {
                 {s.sub[0]}<br />{s.sub[1]}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <button onClick={() => go('try')} className="btn btn-white btn-lg">Try it now</button>
+                <button onClick={() => go('try')} className="btn btn-white btn-lg">Try it on a track</button>
                 <button onClick={() => go('walkthrough')} className="btn btn-ghost text-white hover:text-white/70">
-                  See how it works
+                  Watch the four steps
                 </button>
               </div>
             </div>

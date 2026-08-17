@@ -11,13 +11,21 @@ import Site from '../dist-ssr/site/Site.js'
 import App from '../dist-ssr/App.js'
 
 const site = renderToString(createElement(Site))
+
+/** Visible text only: tags and entities stripped. */
+const copy = (html) => html.replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ')
+/** Every h1/h2/h3 as plain text. */
+const headings = (html) =>
+  [...html.matchAll(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/g)]
+    .map((m) => m[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
 const app = renderToString(createElement(App))
 
 const checks = [
   // ── the site renders its marketing content
   ['site renders',                    site.length > 4000],
   ['brand lockup',                    /Spotify/.test(site) && /Vibed/.test(site)],
-  ['hero headline',                   /It all starts with/.test(site)],
+  ['hero headline',                   /Make it sound/.test(site)],
   ['hero is a contained card',        /rounded-\[8px\]/.test(site)],
   ['hero carries its own nav',        (site.match(/Try it free/g) ?? []).length >= 2],
   ['hero shows a track credit',       /Midnight Drive/.test(site) && /Halvo/.test(site)],
@@ -27,21 +35,21 @@ const checks = [
   ['artwork has alt text',            /alt="Midnight Drive by Halvo"/.test(site)],
   ['hero pagination dots',            /Show slide 1/.test(site) && /Show slide 3/.test(site)],
   ['carousel can be paused',          /Pause the slideshow/.test(site)],
-  ['search + upload row',             /Search sample tracks/.test(site) && /Upload your own/.test(site)],
+  ['search + upload row',             /Search by title/.test(site) && /Upload your own/.test(site)],
   ['the reference\'s "or" divider',    />or</.test(site)],
-  ['trending grid heading centred',   /Hear what listeners are making/.test(site)],
+  ['trending grid heading centred',   /Versions, not files/.test(site)],
   ['all 8 samples listed',            (site.match(/Midnight Drive|Neon Rush|Static Bloom|Low Ember|Paper Lanterns|Cross Signal|Tide Glass|Iron Window/g) ?? []).length >= 8],
   ['pitch control',                   /Pitch/.test(site)],
   ['speed control',                   /Speed/.test(site)],
   ['how-it-works',                    /How it works/.test(site)],
-  ['for-artists section',             /equaliser, not a remix tool/.test(site)],
+  ['for-artists section',             /Every play still pays/.test(site)],
   ['no pill buttons on the site',     !/rounded-\(--radius-pill\)/.test(site) && !/rounded-full[^"]*btn/.test(site)],
   ['royalty argument',                /royalty/i.test(site)],
-  ['walkthrough band',                /Four taps and it is yours/.test(site)],
+  ['walkthrough band',                /From song to yours in four taps/.test(site)],
   ['phone mockup frame',              (site.match(/Playing from album/g) ?? []).length === 1],
   ['no mockup in the hero',           !/Playing from album/.test(site.slice(0, Math.floor(site.length * 0.35)))],
   ['mockups use the product UI',      /Make it yours/.test(site) && /Save version/.test(site) && /Name it/.test(site)],
-  ['all five directions listed',      (site.match(/Open anything you are listening to|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
+  ['all five directions listed',      (site.match(/Open the song|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
   ['directions are numbered',         /01/.test(site) && /05/.test(site)],
   ['pad and puck present',            /data-anim="puck"/.test(site) && /data-anim="pad"/.test(site)],
   // two phones render now, hero and walkthrough, so this is five bands each
@@ -73,6 +81,13 @@ const checks = [
   // The brief was explicit: no dashes in the website's copy. Strip tags and
   // entities, then look for em or en dashes in what is left.
   ['no dashes in site copy',          !/[\u2013\u2014]/.test(site.replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' '))],
+  // ── voice, per docs/BRAND.md ───────────────────────────────
+  ['no corporate filler',             !/\b(leverage|seamless|unlock|empower|streamline|robust|cutting.edge)\b/i.test(copy(site))],
+  ['no hedging',                      !/\b(allows you to|helps you to|designed to help|aims to|in most cases)\b/i.test(copy(site))],
+  ['no exclamation marks',            !/!/.test(copy(site))],
+  ['no headings over nine words',     headings(site).every((h) => h.split(/\s+/).length <= 9)],
+  ['calls to action name the action', !/>\s*(Learn more|Read more|Click here|Get started now)\s*</i.test(site)],
+
   ['no undefined leaked',             !/>undefined</.test(site) && !/>undefined</.test(app)],
   ['no NaN leaked',                   !/>NaN</.test(site) && !/>NaN</.test(app)],
 ]

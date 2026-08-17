@@ -10,8 +10,8 @@ export function Footer() {
               {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
             </div>
             <p className="t-body-sm text-[#a7a7a7]">
-              A design concept exploring listener customisation. Not affiliated with,
-              endorsed by, or connected to Spotify AB.
+              A design concept about listener customisation. Not affiliated with, endorsed
+              by, or connected to Spotify AB.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3">
@@ -33,7 +33,7 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#282828] pt-6">
           <p className="t-caption text-[#a7a7a7]">
-            Sample audio is original and free to reuse. Your files never leave your device.
+            Sample audio is original and free to reuse. Your files stay on your device.
           </p>
           <p className="t-caption text-[#a7a7a7]">Design concept · 2026</p>
         </div>

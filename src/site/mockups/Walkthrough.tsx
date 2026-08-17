@@ -15,12 +15,11 @@ export function Walkthrough() {
       <div className="shell">
         <div className="mb-12 max-w-[58ch]">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
-            The whole thing, end to end
+            Start to finish
           </p>
-          <h2 className="t-heading text-white">Four taps and it is yours</h2>
-          <p className="t-body mt-5 max-w-[46ch] text-[#a7a7a7]">
-            It all happens on one screen without leaving the song. Watch it through, or
-            pick any step to jump straight there.
+          <h2 className="t-heading text-white">From song to yours in four taps</h2>
+          <p className="t-body mt-5 max-w-[44ch] text-[#a7a7a7]">
+            One screen, no menus. Pick any step to jump to it.
           </p>
         </div>
 

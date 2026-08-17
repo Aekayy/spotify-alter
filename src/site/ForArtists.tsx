@@ -1,10 +1,10 @@
 import { BRAND } from '@/brand'
 
 const FACTS = [
-  ['The stream still counts', 'A customised play is a play. It reports identically to any other.'],
-  ['The royalty is unchanged', 'Payout is calculated from the same stream, at the same rate.'],
-  ['No derivative work is created', 'Nothing is re-encoded or stored. Playback is altered in the moment, on the listener’s device.'],
-  ['Nothing is redistributable', 'A shared version carries settings only. It cannot play without the recipient’s own licensed access.'],
+  ['The stream counts', 'A customised play reports exactly like any other.'],
+  ['The royalty is unchanged', 'Same stream, same rate, same payout.'],
+  ['No new recording exists', 'Nothing is re-encoded, stored or uploaded. Playback changes on the device, in the moment.'],
+  ['Nothing can be passed on', 'A shared version is settings. It needs the listener’s own licence to play.'],
 ]
 
 export function ForArtists() {
@@ -12,13 +12,14 @@ export function ForArtists() {
     <section id="artists" className="scroll-mt-20 py-16 md:py-[64px]">
       <div className="shell grid gap-12 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <h2 className="t-heading max-w-[18ch] text-white">
-            An equaliser, not a remix tool
-          </h2>
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+            For artists and rights holders
+          </p>
+          <h2 className="t-heading max-w-[16ch] text-white">Every play still pays</h2>
           <p className="t-body mt-6 max-w-[44ch] text-[#a7a7a7]">
-            Listeners have adjusted playback for forty years. Tone controls, speed on a
-            turntable, the equaliser already in this app. {BRAND.full} makes that adjustment
-            precise and repeatable. It does not make it distributable.
+            Listeners have shaped playback for forty years. Tone controls, turntable speed,
+            the equaliser already in this app. {BRAND.full} makes that precise. It does not
+            make it shareable as audio.
           </p>
         </div>
         <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2">

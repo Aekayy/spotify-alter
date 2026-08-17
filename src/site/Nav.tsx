@@ -58,7 +58,7 @@ export function Banner({ onDismiss }: { onDismiss: () => void }) {
     <div className="relative bg-[#121212] px-4 py-1 text-center">
       <p className="t-body-sm text-white">
         <span className="mr-2 inline-block h-[7px] w-[7px] -translate-y-px rounded-full bg-[#1ed760] align-middle" />
-        Rolling out to Premium listeners this year.{' '}
+        Coming to Premium this year.{' '}
         <a href="#try" className="link-signal">Hear it first</a>
       </p>
       <button onClick={onDismiss} aria-label="Close"

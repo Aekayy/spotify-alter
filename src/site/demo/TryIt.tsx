@@ -55,9 +55,15 @@ export function TryIt() {
   return (
     <section id="try" className="scroll-mt-20 py-16 md:py-[64px]">
       <div className="shell">
-        <h2 className="t-sub mx-auto mb-8 max-w-[46ch] text-center text-white">
-          Try it on one of ours, or on something of your own
+        <p className="t-caption mb-4 text-center font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+          Try it
+        </p>
+        <h2 className="t-heading-sm mx-auto mb-3 max-w-[24ch] text-center text-white">
+          Hear it for yourself
         </h2>
+        <p className="t-body mx-auto mb-9 max-w-[46ch] text-center text-[#a7a7a7]">
+          Eight tracks to play with. Or bring your own. No account, nothing to install.
+        </p>
 
         {/* ── search + upload row ── */}
         <div
@@ -76,7 +82,7 @@ export function TryIt() {
             <label htmlFor="try-search" className="sr-only">Search the sample library</label>
             <input
               id="try-search" value={q} onChange={(e) => setQ(e.target.value)}
-              placeholder="Search sample tracks by title, artist or mood"
+              placeholder="Search by title, artist or mood"
               className="field"
             />
             <Search size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white" />
@@ -93,8 +99,7 @@ export function TryIt() {
         </div>
 
         <p className="t-caption mx-auto mt-3 max-w-[760px] text-center text-[#a7a7a7]">
-          Your file never leaves this device. It is read straight into the audio graph,
-          and there is no upload endpoint on this site.
+          Your file stays on your device. Nothing is uploaded.
         </p>
 
         {d.error && (
@@ -123,7 +128,7 @@ export function TryIt() {
           })}
           {results.length === 0 && (
             <p className="t-body-sm col-span-full py-6 text-center text-[#a7a7a7]">
-              Nothing matches “{q}”. Upload your own instead.
+              Nothing matches “{q}”. Try one of your own.
             </p>
           )}
         </div>
@@ -212,7 +217,7 @@ export function TryIt() {
               </div>
 
               <p className="t-caption mt-5 text-[#a7a7a7]">
-                Pitch and speed move independently. Full tone control and saved versions live in the app.
+                Pitch and speed move independently. The full equaliser lives in the app.
               </p>
             </div>
           </div>

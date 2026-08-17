@@ -1,4 +1,3 @@
-import { BRAND } from '@/brand'
 import { TRACKS } from '@/data/tracks'
 import { Cover } from '@/components/ui/Cover'
 import { COMMUNITY } from '@/store/library'
@@ -13,9 +12,16 @@ export function Showcase() {
   return (
     <section className="py-16 md:py-[64px]">
       <div className="shell">
-        <h2 className="t-sub mx-auto mb-8 max-w-[52ch] text-center text-white">
-          Hear what listeners are making in the {BRAND.feature} community
+        <p className="t-caption mb-4 text-center font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+          Made by listeners
+        </p>
+        <h2 className="t-heading-sm mx-auto mb-3 max-w-[24ch] text-center text-white">
+          Versions, not files
         </h2>
+        <p className="t-body mx-auto mb-9 max-w-[50ch] text-center text-[#a7a7a7]">
+          Every one of these is four numbers. Play one and it applies to your own copy
+          of the track.
+        </p>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {cards.map((v, i) => {
@@ -40,7 +46,7 @@ export function Showcase() {
             onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
             className="btn btn-white btn-lg"
           >
-            Make your own version
+            Make one of your own
           </button>
         </div>
       </div>
