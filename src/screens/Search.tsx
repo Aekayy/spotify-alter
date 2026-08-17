@@ -47,7 +47,7 @@ export function Search() {
                 />
                 <span className="min-w-0">
                   <span className="block truncate text-[15px] font-semibold">{t.title}</span>
-                  <span className="block truncate text-[13px] text-[--color-text-secondary]">{t.artist}</span>
+                  <span className="block truncate text-[13px] text-(--color-text-secondary)">{t.artist}</span>
                 </span>
               </button>
             ))}
@@ -58,7 +58,7 @@ export function Search() {
       <section>
         <h2 className="mb-2 text-[18px] font-extrabold tracking-[-0.01em]">Versions</h2>
         {versions.length === 0
-          ? <p className="px-2 py-6 text-[13px] text-[--color-text-secondary]">Nothing matches “{q}”.</p>
+          ? <p className="px-2 py-6 text-[13px] text-(--color-text-secondary)">Nothing matches “{q}”.</p>
           : versions.map((v) => <VersionRow key={v.id} version={v} onPlay={playVersion} />)}
       </section>
     </div>

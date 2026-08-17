@@ -29,10 +29,10 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="scroll-mt-24 border-y border-[--color-border-hairline] bg-[--color-black-800]/40 py-16 md:py-20">
+    <section id="how" className="scroll-mt-24 border-y border-(--color-border-hairline) bg-(--color-black-800)/40 py-16 md:py-20">
       <div className="shell">
         <div className="mb-12 max-w-[60ch]">
-          <p className="eyebrow mb-4 text-[--color-accent]">How it works</p>
+          <p className="eyebrow mb-4 text-(--color-accent)">How it works</p>
           <h2 className="text-[28px] font-bold leading-tight tracking-[-0.02em] md:text-[36px]">
             Four things happen between the file and your ears
           </h2>
@@ -40,22 +40,22 @@ export function HowItWorks() {
 
         <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
           {STEPS.map((s) => (
-            <div key={s.n} className="border-t border-[--color-black-400] pt-5">
+            <div key={s.n} className="border-t border-(--color-black-400) pt-5">
               <div className="mb-3 flex items-baseline justify-between">
-                <span className="text-[13px] font-bold tabular-nums text-[--color-accent]">{s.n}</span>
-                <span className="text-[12px] tabular-nums text-[--color-text-disabled]">{s.detail}</span>
+                <span className="text-[13px] font-bold tabular-nums text-(--color-accent)">{s.n}</span>
+                <span className="text-[12px] tabular-nums text-(--color-text-disabled)">{s.detail}</span>
               </div>
               <h3 className="mb-2 text-[22px] font-bold tracking-[-0.01em]">{s.h}</h3>
-              <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[--color-text-secondary]">{s.b}</p>
+              <p className="max-w-[46ch] text-[15px] leading-[1.6] text-(--color-text-secondary)">{s.b}</p>
             </div>
           ))}
         </div>
 
-        <div id="privacy" className="hairline mt-12 scroll-mt-24 rounded-[4px] bg-[--color-black-900] p-6 md:p-8">
+        <div id="privacy" className="hairline mt-12 scroll-mt-24 rounded-[4px] bg-(--color-black-900) p-6 md:p-8">
           <h3 className="mb-3 text-[22px] font-bold tracking-[-0.01em]">
             Why this doesn&rsquo;t take anything from the artist
           </h3>
-          <p className="max-w-[70ch] text-[15px] leading-[1.65] text-[--color-text-secondary]">
+          <p className="max-w-[70ch] text-[15px] leading-[1.65] text-(--color-text-secondary)">
             {BRAND.full} never produces a new recording. It changes how an existing one is
             played back, in the moment, on your device — the same way a graphic equaliser
             has for forty years. The stream still counts. The royalty still pays. The

@@ -13,13 +13,13 @@ export function SiteBar({ onOpenVibe, onOpenPlayer }: { onOpenVibe: () => void; 
   const altered = rendering === 'yours' && !isNeutral(settings)
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[--color-border-hairline] bg-[--color-black-900]/97 backdrop-blur-md">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--color-border-hairline) bg-(--color-black-900)/97 backdrop-blur-md">
       <div className="shell flex h-[68px] items-center gap-3 sm:gap-5">
         <button onClick={onOpenPlayer} className="flex min-w-0 items-center gap-3 sm:w-[26%]">
           <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" className="h-11 w-11 shrink-0" />
           <span className="min-w-0 text-left">
             <span className="block truncate text-[13px] font-semibold">{track.title}</span>
-            <span className="block truncate text-[11px] text-[--color-text-secondary]">
+            <span className="block truncate text-[11px] text-(--color-text-secondary)">
               {isLocal(track) ? 'From your device' : track.artist}
               {altered && ' · yours'}
             </span>
@@ -45,7 +45,7 @@ export function SiteBar({ onOpenVibe, onOpenPlayer }: { onOpenVibe: () => void; 
 
         <div className="flex items-center justify-end gap-3 sm:w-[26%]">
           {altered && (
-            <span className="hidden truncate text-[11px] font-medium text-[--color-accent] lg:block">
+            <span className="hidden truncate text-[11px] font-medium text-(--color-accent) lg:block">
               {describe(settings)}
             </span>
           )}

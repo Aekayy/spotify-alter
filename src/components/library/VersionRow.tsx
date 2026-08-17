@@ -23,19 +23,19 @@ export function VersionRow({ version, onPlay, playing, showAuthor = true }: Prop
 
       <button onClick={() => onPlay(version)} className="min-w-0 flex-1 text-left">
         <div className="flex items-center gap-2">
-          <span className={`truncate text-[15px] font-semibold ${playing ? 'text-[--color-accent]' : 'text-white'}`}>
+          <span className={`truncate text-[15px] font-semibold ${playing ? 'text-(--color-accent)' : 'text-white'}`}>
             {version.name}
           </span>
           {version.settings.pitch !== 0 && <Tag>{signed(version.settings.pitch)}</Tag>}
         </div>
-        <div className="mt-0.5 truncate text-[13px] text-[--color-text-secondary]">
+        <div className="mt-0.5 truncate text-[13px] text-(--color-text-secondary)">
           {showAuthor ? `${version.author} · ` : ''}{describe(version.settings)}
         </div>
       </button>
 
       <button
         aria-label="More options"
-        className="shrink-0 p-1.5 text-[--color-text-secondary] opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+        className="shrink-0 p-1.5 text-(--color-text-secondary) opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
       >
         <DotsV size={18} />
       </button>

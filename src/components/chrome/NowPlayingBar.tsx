@@ -12,14 +12,14 @@ export function NowPlayingBar({ onOpenVibe, onOpenFull }: { onOpenVibe: () => vo
   const altered = rendering === 'yours' && !isNeutral(settings)
 
   return (
-    <footer className="hidden h-[72px] shrink-0 items-center gap-4 border-t border-[--color-border-hairline] bg-[--color-black-900] px-4 md:flex">
+    <footer className="hidden h-[72px] shrink-0 items-center gap-4 border-t border-(--color-border-hairline) bg-(--color-black-900) px-4 md:flex">
       <div className="flex w-[30%] min-w-0 items-center gap-3">
         <button onClick={onOpenFull} aria-label="Open now playing">
           <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" className="h-14 w-14 shrink-0" />
         </button>
         <div className="min-w-0">
           <div className="truncate text-[14px] font-semibold text-white">{track.title}</div>
-          <div className="truncate text-[12px] text-[--color-text-secondary]">
+          <div className="truncate text-[12px] text-(--color-text-secondary)">
             {altered ? `${track.artist} · altered by you` : track.artist}
           </div>
         </div>
@@ -45,7 +45,7 @@ export function NowPlayingBar({ onOpenVibe, onOpenFull }: { onOpenVibe: () => vo
 
       <div className="flex w-[30%] items-center justify-end gap-3">
         {altered && (
-          <span className="hidden truncate text-[11px] font-medium text-[--color-accent] lg:block">
+          <span className="hidden truncate text-[11px] font-medium text-(--color-accent) lg:block">
             {describe(settings)}
           </span>
         )}

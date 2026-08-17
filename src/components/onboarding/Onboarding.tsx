@@ -51,7 +51,7 @@ export function Onboarding({ onDone }: Props) {
       slot: (
         <div className="grid gap-4">
           <OriginalOrYours value={rendering} onChange={(r) => { setRendering(r); if (!playing) play() }} />
-          <p className="text-center text-[12px] text-[--color-text-secondary]">
+          <p className="text-center text-[12px] text-(--color-text-secondary)">
             {rendering === 'original'
               ? 'Original — exactly as released'
               : 'Slowed two semitones, longer tail'}
@@ -87,7 +87,7 @@ export function Onboarding({ onDone }: Props) {
       cta: 'Sounds good',
       action: next,
       slot: (
-        <div className="rounded-[--radius-md] bg-[--color-black-800] p-3">
+        <div className="rounded-(--radius-md) bg-(--color-black-800) p-3">
           <PitchSpeedPad
             pitch={settings.pitch}
             speed={settings.speed}
@@ -103,17 +103,17 @@ export function Onboarding({ onDone }: Props) {
       cta: 'Save and finish',
       action: () => { saveVersion(`${track.title} · my first`, 'private'); finish() },
       slot: (
-        <ul className="grid gap-2.5 rounded-[--radius-sm] bg-[--color-black-800] p-4 text-left">
+        <ul className="grid gap-2.5 rounded-(--radius-sm) bg-(--color-black-800) p-4 text-left">
           {[
             ['Flip any time', 'One tap on the player switches between the original and yours.'],
             ['The artist still gets paid', 'It plays the real recording. Streams and royalties are untouched.'],
             ['Share the recipe, not the file', 'If you publish it, people get your settings applied to their own copy.'],
           ].map(([h, b]) => (
             <li key={h} className="flex gap-3">
-              <Check size={16} className="mt-0.5 shrink-0 text-[--color-accent]" />
+              <Check size={16} className="mt-0.5 shrink-0 text-(--color-accent)" />
               <span>
                 <span className="block text-[13px] font-bold">{h}</span>
-                <span className="block text-[12px] leading-relaxed text-[--color-text-secondary]">{b}</span>
+                <span className="block text-[12px] leading-relaxed text-(--color-text-secondary)">{b}</span>
               </span>
             </li>
           ))}
@@ -125,7 +125,7 @@ export function Onboarding({ onDone }: Props) {
   const s = steps[step]
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-[--color-black-900]">
+    <div className="fixed inset-0 z-[60] flex flex-col bg-(--color-black-900)">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[45%] opacity-70"
         style={{ backgroundImage: `linear-gradient(180deg, ${track.cover[0]}66, transparent)` }}
@@ -141,7 +141,7 @@ export function Onboarding({ onDone }: Props) {
             />
           ))}
         </div>
-        <button onClick={finish} className="text-[13px] font-semibold text-[--color-text-secondary] hover:text-white">
+        <button onClick={finish} className="text-[13px] font-semibold text-(--color-text-secondary) hover:text-white">
           Skip
         </button>
       </div>
@@ -151,14 +151,14 @@ export function Onboarding({ onDone }: Props) {
           {s.art && (
             <Cover from={track.cover[0]} to={track.cover[1]} rounded="sm" shadow className="mx-auto mb-7 h-[176px] w-[176px]">
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-black/55 py-2 backdrop-blur-sm">
-                <Sparkle size={12} className="text-[--color-accent]" />
+                <Sparkle size={12} className="text-(--color-accent)" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.08em]">Altered</span>
               </div>
             </Cover>
           )}
 
           <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em]">{s.title}</h1>
-          <p className="mx-auto mt-3 max-w-[40ch] text-[14px] leading-relaxed text-[--color-text-secondary]">
+          <p className="mx-auto mt-3 max-w-[40ch] text-[14px] leading-relaxed text-(--color-text-secondary)">
             {s.body}
           </p>
 
@@ -172,7 +172,7 @@ export function Onboarding({ onDone }: Props) {
           {step > 0 && (
             <button
               onClick={() => setStep((v) => Math.max(0, v - 1))}
-              className="mt-3 block w-full text-center text-[13px] font-semibold text-[--color-text-secondary] hover:text-white"
+              className="mt-3 block w-full text-center text-[13px] font-semibold text-(--color-text-secondary) hover:text-white"
             >
               Back
             </button>

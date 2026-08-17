@@ -17,7 +17,7 @@ export function PhoneMockup({
         className="relative rounded-[54px] bg-[#0a0a0a] p-[11px] shadow-[0_28px_70px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
         style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: 'top left' }}
       >
-        <div className="relative h-full w-full overflow-hidden rounded-[44px] bg-[--color-black-900]">
+        <div className="relative h-full w-full overflow-hidden rounded-[44px] bg-(--color-black-900)">
           <div
             className="pointer-events-none absolute inset-x-0 top-0 h-[58%]"
             style={{ backgroundImage: `linear-gradient(180deg, ${track.cover[0]}88, ${track.cover[1]}22 45%, transparent)` }}
@@ -27,7 +27,7 @@ export function PhoneMockup({
 
           <div className="relative flex h-full flex-col px-6 pb-8 pt-[62px]">
             <div className="mb-8 text-center">
-              <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[--color-text-secondary]">
+              <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-(--color-text-secondary)">
                 {altered ? 'Playing your version' : 'Playing from album'}
               </div>
               <div className="mt-0.5 text-[12px] font-semibold">{track.album}</div>
@@ -36,7 +36,7 @@ export function PhoneMockup({
             <Cover from={track.cover[0]} to={track.cover[1]} rounded="sm" shadow className="mb-9 aspect-square w-full">
               {altered && (
                 <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1">
-                  <Sparkle size={12} className="text-[--color-accent]" />
+                  <Sparkle size={12} className="text-(--color-accent)" />
                   <span className="text-[10px] font-bold uppercase tracking-[0.08em]">Your version</span>
                 </div>
               )}
@@ -44,24 +44,24 @@ export function PhoneMockup({
 
             <div className="mb-5">
               <div className="text-[24px] font-extrabold leading-tight tracking-[-0.02em]">{track.title}</div>
-              <div className="mt-0.5 text-[15px] text-[--color-text-secondary]">
+              <div className="mt-0.5 text-[15px] text-(--color-text-secondary)">
                 {altered ? `${track.artist} · altered by you` : track.artist}
               </div>
             </div>
 
             <div className="mb-6">
-              <div className="h-1 w-full overflow-hidden rounded-full bg-[--color-surface-track]">
+              <div className="h-1 w-full overflow-hidden rounded-full bg-(--color-surface-track)">
                 <div className="h-full w-[38%] rounded-full bg-white" />
               </div>
-              <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-[--color-text-secondary]">
+              <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-(--color-text-secondary)">
                 <span>1:12</span><span>−2:04</span>
               </div>
             </div>
 
             {altered && (
-              <div className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-[--color-surface-control] p-1">
-                <span className="grid h-9 place-items-center rounded-full text-[13px] font-bold text-[--color-text-secondary]">Original</span>
-                <span className="grid h-9 place-items-center rounded-full bg-[--color-accent] text-[13px] font-bold text-black">Yours</span>
+              <div className="mb-6 grid grid-cols-2 gap-1 rounded-full bg-(--color-surface-control) p-1">
+                <span className="grid h-9 place-items-center rounded-full text-[13px] font-bold text-(--color-text-secondary)">Original</span>
+                <span className="grid h-9 place-items-center rounded-full bg-(--color-accent) text-[13px] font-bold text-black">Yours</span>
               </div>
             )}
 
@@ -75,11 +75,11 @@ export function PhoneMockup({
               <SkipFwd size={28} className="text-white" />
             </div>
 
-            <div className="mt-auto flex items-center gap-3 rounded-[8px] bg-[--color-surface-control] px-4 py-3.5">
-              <Sliders size={20} className="shrink-0 text-[--color-accent]" />
+            <div className="mt-auto flex items-center gap-3 rounded-[8px] bg-(--color-surface-control) px-4 py-3.5">
+              <Sliders size={20} className="shrink-0 text-(--color-accent)" />
               <span className="min-w-0">
                 <span className="block text-[14px] font-bold">{altered ? 'Edit this version' : 'Make it yours'}</span>
-                <span className="block truncate text-[12px] text-[--color-text-secondary]">
+                <span className="block truncate text-[12px] text-(--color-text-secondary)">
                   {altered ? '−2 semitones · 0.86× · big reverb' : 'Pitch, speed and tone'}
                 </span>
               </span>

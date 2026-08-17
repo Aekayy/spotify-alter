@@ -33,9 +33,9 @@ export function Scrubber({ time, duration, onSeek }: Props) {
         className="group relative flex h-3 cursor-pointer items-center"
         {...handlers}
       >
-        <div className="h-1 w-full overflow-hidden rounded-full bg-[--color-surface-track]">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-(--color-surface-track)">
           <div
-            className="h-full rounded-full bg-white transition-[width] duration-75 group-hover:bg-[--color-accent]"
+            className="h-full rounded-full bg-white transition-[width] duration-75 group-hover:bg-(--color-accent)"
             style={{ width: `${pct * 100}%` }}
           />
         </div>
@@ -44,7 +44,7 @@ export function Scrubber({ time, duration, onSeek }: Props) {
           style={{ left: `calc(${pct * 100}% - 6px)`, opacity: hover ? 1 : 0 }}
         />
       </div>
-      <div className="mt-1.5 flex justify-between text-[11px] font-medium tabular-nums text-[--color-text-secondary]">
+      <div className="mt-1.5 flex justify-between text-[11px] font-medium tabular-nums text-(--color-text-secondary)">
         <span>{mmss(time)}</span>
         <span>−{mmss(Math.max(0, duration - time))}</span>
       </div>

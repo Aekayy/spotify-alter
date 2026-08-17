@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Scan only real source. Compiled bundles in dist-test/ and dist-ssr/ contain
+   pre-fix class strings and would otherwise be picked up by the default
+   scanner, re-emitting utilities that no longer exist in the codebase. */
+@source "./";
+
 /* ─────────────────────────────────────────────────────────────
    Altered — token layer
    Mirrors the Figma collections 1:1:

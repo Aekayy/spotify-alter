@@ -30,11 +30,11 @@ function MiniPlayer({ onOpen, onOpenVibe }: { onOpen: () => void; onOpenVibe: ()
           </button>
           <button onClick={onOpen} className="min-w-0 flex-1 text-left">
             <div className="truncate text-[13px] font-semibold text-white">{track.title}</div>
-            <div className="truncate text-[11px] text-[--color-text-secondary]">
+            <div className="truncate text-[11px] text-(--color-text-secondary)">
               {altered ? `${track.artist} · yours` : track.artist}
             </div>
           </button>
-          <button onClick={onOpenVibe} aria-label="Make it yours" className={altered ? 'p-1.5 text-[--color-accent]' : 'p-1.5 text-[--color-text-secondary]'}>
+          <button onClick={onOpenVibe} aria-label="Make it yours" className={altered ? 'p-1.5 text-(--color-accent)' : 'p-1.5 text-(--color-text-secondary)'}>
             <Sliders size={20} />
           </button>
           <button onClick={toggle} aria-label={playing ? 'Pause' : 'Play'} className="p-1.5 text-white">
@@ -64,10 +64,10 @@ function Shell({ onExit }: { onExit: () => void }) {
       <div className="flex min-h-0 flex-1 gap-2">
         <Sidebar active={tab} onChange={setTab} />
 
-        <main className="scroll-y min-w-0 flex-1 rounded-none bg-[--color-surface-base] pb-[calc(var(--tabbar-h)+64px)] md:rounded-[--radius-sm] md:pb-0">
+        <main className="scroll-y min-w-0 flex-1 rounded-none bg-(--color-surface-base) pb-[calc(var(--tabbar-h)+64px)] md:rounded-(--radius-sm) md:pb-0">
           <button
             onClick={onExit}
-            className="sticky top-0 z-20 flex w-full items-center gap-2 bg-[--color-surface-base]/95 px-4 py-3 text-[13px] font-semibold text-[--color-text-secondary] backdrop-blur transition-colors hover:text-white md:px-6"
+            className="sticky top-0 z-20 flex w-full items-center gap-2 bg-(--color-surface-base)/95 px-4 py-3 text-[13px] font-semibold text-(--color-text-secondary) backdrop-blur transition-colors hover:text-white md:px-6"
           >
             <ArrowLeft size={16} /> Back to site
           </button>
@@ -76,7 +76,7 @@ function Shell({ onExit }: { onExit: () => void }) {
 
         {/* desktop: now playing as a right-hand panel */}
         {full && (
-          <aside className="hidden w-[380px] shrink-0 overflow-hidden rounded-[--radius-sm] bg-[--color-surface-raised] lg:block">
+          <aside className="hidden w-[380px] shrink-0 overflow-hidden rounded-(--radius-sm) bg-(--color-surface-raised) lg:block">
             <NowPlaying onClose={() => setFull(false)} onOpenVibe={() => setVibe(true)} />
           </aside>
         )}
@@ -89,7 +89,7 @@ function Shell({ onExit }: { onExit: () => void }) {
       <TabBar active={tab} onChange={setTab} />
 
       {full && (
-        <div className="fixed inset-0 z-40 animate-rise bg-[--color-surface-base] lg:hidden">
+        <div className="fixed inset-0 z-40 animate-rise bg-(--color-surface-base) lg:hidden">
           <NowPlaying onClose={() => setFull(false)} onOpenVibe={() => setVibe(true)} />
         </div>
       )}

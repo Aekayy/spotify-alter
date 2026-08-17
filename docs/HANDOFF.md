@@ -6,7 +6,7 @@ Component APIs, states and behaviour. Pairs with the Figma file — layer names 
 
 ## Tokens
 
-Never hardcode a colour. Every value below is a CSS custom property declared in `src/index.css` under `@theme`, consumed as `bg-[--color-surface-card]` etc.
+Never hardcode a colour. Every value below is a CSS custom property declared in `src/index.css` under `@theme`, consumed as `bg-(--color-surface-card)` etc.
 
 ### Surfaces
 | token | hex | use |

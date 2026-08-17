@@ -16,16 +16,16 @@ export function EqBands({ gains, onChange }: Props) {
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between">
-        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[--color-text-secondary]">Tone</span>
+        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-(--color-text-secondary)">Tone</span>
         <button
           onClick={() => onChange([0, 0, 0, 0, 0])}
-          className="text-[12px] font-semibold text-[--color-text-secondary] transition-colors hover:text-white"
+          className="text-[12px] font-semibold text-(--color-text-secondary) transition-colors hover:text-white"
         >
           Flat
         </button>
       </div>
 
-      <div className="flex items-end justify-between gap-2 rounded-[--radius-md] border border-[--color-border-hairline] bg-[--color-black-700] px-3 py-3">
+      <div className="flex items-end justify-between gap-2 rounded-(--radius-md) border border-(--color-border-hairline) bg-(--color-black-700) px-3 py-3">
         {EQ_BANDS.map((band, i) => {
           const g = gains[i]
           const pct = ((g + 12) / 24) * 100
@@ -33,17 +33,17 @@ export function EqBands({ gains, onChange }: Props) {
             <label key={band.id} className="flex flex-1 flex-col items-center gap-2">
               <span className={cn(
                 'text-[11px] font-semibold tabular-nums',
-                g === 0 ? 'text-[--color-text-disabled]' : 'text-white',
+                g === 0 ? 'text-(--color-text-disabled)' : 'text-white',
               )}>
                 {g > 0 ? `+${g}` : g}
               </span>
 
               <div className="relative h-28 w-full">
                 {/* track */}
-                <div className="absolute left-1/2 top-0 h-full w-1 -translate-x-1/2 rounded-full bg-[--color-surface-track]" />
+                <div className="absolute left-1/2 top-0 h-full w-1 -translate-x-1/2 rounded-full bg-(--color-surface-track)" />
                 {/* fill from centre */}
                 <div
-                  className="absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-[--color-accent]"
+                  className="absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-(--color-accent)"
                   style={{
                     bottom: g >= 0 ? '50%' : `${pct}%`,
                     height: `${Math.abs(g) / 24 * 100}%`,
@@ -65,7 +65,7 @@ export function EqBands({ gains, onChange }: Props) {
                 />
               </div>
 
-              <span className="text-[10px] font-medium text-[--color-text-secondary]">{band.label}</span>
+              <span className="text-[10px] font-medium text-(--color-text-secondary)">{band.label}</span>
             </label>
           )
         })}

@@ -18,7 +18,7 @@ export function Landing({ onOpenPlayer }: { onOpenPlayer: () => void }) {
   const { track, settings, update, replace } = usePlayer()
 
   return (
-    <div className="min-h-dvh bg-[--color-black-900] pb-[68px]">
+    <div className="min-h-dvh bg-(--color-black-900) pb-[68px]">
       {banner && <Banner onDismiss={() => setBanner(false)} />}
       <Nav onOpenPlayer={onOpenPlayer} />
 

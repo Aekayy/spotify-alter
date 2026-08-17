@@ -36,7 +36,7 @@ export function NowPlaying({ onClose, onOpenVibe }: Props) {
           <ChevronDown size={22} />
         </IconButton>
         <div className="text-center">
-          <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[--color-text-secondary]">
+          <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-(--color-text-secondary)">
             {altered ? 'Playing your version' : 'Playing from album'}
           </div>
           <div className="text-[12px] font-semibold text-white">{track.album}</div>
@@ -51,8 +51,8 @@ export function NowPlaying({ onClose, onOpenVibe }: Props) {
             className="aspect-square w-full"
           >
             {altered && (
-              <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[--radius-pill] bg-black/65 px-2.5 py-1 backdrop-blur-sm">
-                <Sparkle size={12} className="text-[--color-accent]" />
+              <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-(--radius-pill) bg-black/65 px-2.5 py-1 backdrop-blur-sm">
+                <Sparkle size={12} className="text-(--color-accent)" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-white">Your version</span>
               </div>
             )}
@@ -65,7 +65,7 @@ export function NowPlaying({ onClose, onOpenVibe }: Props) {
               {track.title}
               {altered && settings.pitch !== 0 && <Tag>{describe(settings).split(' · ')[0]}</Tag>}
             </h1>
-            <p className="mt-0.5 truncate text-[15px] text-[--color-text-secondary]">
+            <p className="mt-0.5 truncate text-[15px] text-(--color-text-secondary)">
               {altered ? `${track.artist} · altered by you` : track.artist}
             </p>
           </div>
@@ -88,18 +88,18 @@ export function NowPlaying({ onClose, onOpenVibe }: Props) {
 
         <button
           onClick={onOpenVibe}
-          className="flex items-center gap-3 rounded-[--radius-sm] bg-[--color-surface-control] px-4 py-3.5 text-left transition-colors hover:bg-[--color-surface-hover]"
+          className="flex items-center gap-3 rounded-(--radius-sm) bg-(--color-surface-control) px-4 py-3.5 text-left transition-colors hover:bg-(--color-surface-hover)"
         >
-          <Sliders size={20} className="shrink-0 text-[--color-accent]" />
+          <Sliders size={20} className="shrink-0 text-(--color-accent)" />
           <span className="min-w-0 flex-1">
             <span className="block text-[14px] font-bold">
               {customised ? 'Edit this version' : 'Make it yours'}
             </span>
-            <span className="block truncate text-[12px] text-[--color-text-secondary]">
+            <span className="block truncate text-[12px] text-(--color-text-secondary)">
               {customised ? describe(settings) : 'Pitch, speed and tone. Save it to your library.'}
             </span>
           </span>
-          <ChevronRight size={18} className="shrink-0 text-[--color-text-secondary]" />
+          <ChevronRight size={18} className="shrink-0 text-(--color-text-secondary)" />
         </button>
       </div>
     </div>

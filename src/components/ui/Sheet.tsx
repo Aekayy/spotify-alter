@@ -37,14 +37,14 @@ export function Sheet({ open, onClose, title, children, className }: Props) {
         aria-modal="true"
         aria-label={title}
         className={cn(
-          'animate-sheet relative w-full max-w-[520px] rounded-t-[16px] bg-[--color-surface-sheet]',
+          'animate-sheet relative w-full max-w-[520px] rounded-t-[16px] bg-(--color-surface-sheet)',
           'md:animate-rise md:rounded-[12px] md:shadow-[0_24px_64px_rgba(0,0,0,0.6)]',
           'max-h-[92dvh] overflow-y-auto scroll-y',
           className,
         )}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-center bg-[--color-surface-sheet] pt-2.5 md:hidden">
-          <div className="h-1 w-9 rounded-full bg-[--color-black-300]" />
+        <div className="sticky top-0 z-10 flex items-center justify-center bg-(--color-surface-sheet) pt-2.5 md:hidden">
+          <div className="h-1 w-9 rounded-full bg-(--color-black-300)" />
         </div>
         {children}
       </div>

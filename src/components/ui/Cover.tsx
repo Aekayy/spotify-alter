@@ -21,7 +21,7 @@ const R = { xs: 'rounded-[4px]', sm: 'rounded-[8px]', md: 'rounded-[12px]' }
 export function Cover({ from, to, className, rounded = 'sm', shadow, children }: Props) {
   return (
     <div
-      className={cn('relative overflow-hidden bg-[--color-surface-control]', R[rounded], className)}
+      className={cn('relative overflow-hidden bg-(--color-surface-control)', R[rounded], className)}
       style={{ backgroundImage: `linear-gradient(145deg, ${from} 0%, ${to} 100%)` }}
     >
       {shadow && <div className="pointer-events-none absolute inset-0 shadow-[0_8px_28px_rgba(0,0,0,0.5)]" />}

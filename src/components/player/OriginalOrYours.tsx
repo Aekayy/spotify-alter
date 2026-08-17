@@ -18,7 +18,7 @@ export function OriginalOrYours({ value, onChange, disabled }: Props) {
       role="radiogroup"
       aria-label="Choose which version plays"
       className={cn(
-        'grid grid-cols-2 gap-1 rounded-[--radius-pill] bg-[--color-surface-control] p-1',
+        'grid grid-cols-2 gap-1 rounded-(--radius-pill) bg-(--color-surface-control) p-1',
         disabled && 'pointer-events-none opacity-40',
       )}
     >
@@ -31,8 +31,8 @@ export function OriginalOrYours({ value, onChange, disabled }: Props) {
             aria-checked={on}
             onClick={() => onChange(k)}
             className={cn(
-              'h-9 rounded-[--radius-pill] text-[13px] font-bold transition-colors duration-150',
-              on ? 'bg-[--color-accent] text-[--color-text-onbrand]' : 'text-[--color-text-secondary] hover:text-white',
+              'h-9 rounded-(--radius-pill) text-[13px] font-bold transition-colors duration-150',
+              on ? 'bg-(--color-accent) text-(--color-text-onbrand)' : 'text-(--color-text-secondary) hover:text-white',
             )}
           >
             {k === 'original' ? 'Original' : 'Yours'}

@@ -26,12 +26,12 @@ export function Hero({ onOpenPlayer }: { onOpenPlayer: () => void }) {
 
       <div className="shell relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div>
-          <p className="eyebrow mb-5 text-[--color-accent]">A {BRAND.host} feature</p>
+          <p className="eyebrow mb-5 text-(--color-accent)">A {BRAND.host} feature</p>
           <h1 className="display text-white">
             {BRAND.tagline}.<br />
-            <span className="text-[--color-text-secondary]">Without taking it from anyone.</span>
+            <span className="text-(--color-text-secondary)">Without taking it from anyone.</span>
           </h1>
-          <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.5] text-[--color-text-secondary]">
+          <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.5] text-(--color-text-secondary)">
             Slow it down, lift the pitch, push the low end. Save the version and it plays
             that way every time — while the artist keeps the stream, the play count and
             the royalty.
@@ -44,13 +44,13 @@ export function Hero({ onOpenPlayer }: { onOpenPlayer: () => void }) {
             </Button>
           </div>
 
-          <p className="mt-5 text-[13px] text-[--color-text-disabled]">
+          <p className="mt-5 text-[13px] text-(--color-text-disabled)">
             No account. No upload. Eight cleared sample tracks included.
           </p>
         </div>
 
         {/* live demo card */}
-        <div className="hairline rounded-[4px] bg-[--color-black-800] p-5 sm:p-6">
+        <div className="hairline rounded-[4px] bg-(--color-black-800) p-5 sm:p-6">
           <div className="flex items-center gap-4">
             <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" className="h-20 w-20 shrink-0 sm:h-24 sm:w-24">
               {customised && rendering === 'yours' && (
@@ -61,8 +61,8 @@ export function Hero({ onOpenPlayer }: { onOpenPlayer: () => void }) {
             </Cover>
             <div className="min-w-0 flex-1">
               <div className="truncate text-[18px] font-bold">{track.title}</div>
-              <div className="truncate text-[14px] text-[--color-text-secondary]">{track.artist}</div>
-              <div className="mt-1 truncate text-[12px] text-[--color-accent]">
+              <div className="truncate text-[14px] text-(--color-text-secondary)">{track.artist}</div>
+              <div className="mt-1 truncate text-[12px] text-(--color-accent)">
                 {customised && rendering === 'yours' ? describe(settings) : 'Original mix'}
               </div>
             </div>
@@ -80,12 +80,12 @@ export function Hero({ onOpenPlayer }: { onOpenPlayer: () => void }) {
             <Spectrum analyser={analyser} bars={40} />
           </div>
 
-          <p className="eyebrow mt-5 mb-2.5 text-[--color-text-disabled]">Try one</p>
+          <p className="eyebrow mt-5 mb-2.5 text-(--color-text-disabled)">Try one</p>
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => { replace(PRESETS[5].settings); setRendering('original') }}
               className={`h-8 rounded-[4px] px-3 text-[13px] font-medium transition-colors ${
-                rendering === 'original' ? 'bg-white text-black' : 'bg-[--color-surface-control] text-white hover:bg-[--color-surface-hover]'
+                rendering === 'original' ? 'bg-white text-black' : 'bg-(--color-surface-control) text-white hover:bg-(--color-surface-hover)'
               }`}
             >
               Original
@@ -98,7 +98,7 @@ export function Hero({ onOpenPlayer }: { onOpenPlayer: () => void }) {
                   key={p.id}
                   onClick={() => { replace(p.settings); setRendering('yours') }}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-[4px] px-3 text-[13px] font-medium transition-colors ${
-                    on ? 'bg-[--color-accent] text-black' : 'bg-[--color-surface-control] text-white hover:bg-[--color-surface-hover]'
+                    on ? 'bg-(--color-accent) text-black' : 'bg-(--color-surface-control) text-white hover:bg-(--color-surface-hover)'
                   }`}
                 >
                   {on && <Sparkle size={12} />}{p.name}
@@ -106,7 +106,7 @@ export function Hero({ onOpenPlayer }: { onOpenPlayer: () => void }) {
               )
             })}
           </div>
-          <p className="mt-3 text-[12px] leading-relaxed text-[--color-text-disabled]">
+          <p className="mt-3 text-[12px] leading-relaxed text-(--color-text-disabled)">
             Same recording every time. Only the playback changes.
           </p>
         </div>

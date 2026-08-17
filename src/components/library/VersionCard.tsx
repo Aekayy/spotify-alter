@@ -11,7 +11,7 @@ export function VersionCard({ version, onPlay }: Props) {
   return (
     <button
       onClick={() => onPlay(version)}
-      className="group w-full rounded-[--radius-sm] p-3 text-left transition-colors duration-200 hover:bg-[--color-surface-hover]"
+      className="group w-full rounded-(--radius-sm) p-3 text-left transition-colors duration-200 hover:bg-(--color-surface-hover)"
     >
       <Cover from={track.cover[0]} to={track.cover[1]} rounded="xs" className="mb-3 aspect-square w-full">
         <div className="absolute left-2 top-2">
@@ -21,7 +21,7 @@ export function VersionCard({ version, onPlay }: Props) {
         </div>
       </Cover>
       <div className="truncate text-[14px] font-bold text-white">{version.name}</div>
-      <div className="mt-0.5 truncate text-[12px] text-[--color-text-secondary]">
+      <div className="mt-0.5 truncate text-[12px] text-(--color-text-secondary)">
         {version.author} · {version.plays.toLocaleString()} plays
       </div>
     </button>

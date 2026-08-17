@@ -30,7 +30,7 @@ export function Spectrum({ analyser, bars = 28 }: { analyser: AnalyserNode | nul
       {Array.from({ length: bars }).map((_, i) => (
         <div
           key={i}
-          className="h-full flex-1 origin-bottom rounded-t-[2px] bg-[--color-accent] opacity-70"
+          className="h-full flex-1 origin-bottom rounded-t-[2px] bg-(--color-accent) opacity-70"
           style={{ transform: 'scaleY(0.06)' }}
         />
       ))}

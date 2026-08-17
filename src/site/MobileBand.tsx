@@ -12,7 +12,7 @@ export function MobileBand() {
   const second = TRACKS.find((t) => t.id !== track.id) ?? TRACKS[1]
 
   return (
-    <section className="bg-[--color-bone] py-16 text-[#121212] md:py-20">
+    <section className="bg-(--color-bone) py-16 text-[#121212] md:py-20">
       <div className="shell grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div className="relative h-[470px] overflow-hidden md:h-[520px]">
           <div className="absolute left-[46%] top-6 hidden md:block">

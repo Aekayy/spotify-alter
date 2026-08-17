@@ -40,7 +40,7 @@ export function PitchSpeedPad({ pitch, speed, onChange }: Props) {
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between">
-        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[--color-text-secondary]">
+        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-(--color-text-secondary)">
           Pitch and speed
         </span>
         <span className="text-[12px] font-semibold tabular-nums text-white">
@@ -60,7 +60,7 @@ export function PitchSpeedPad({ pitch, speed, onChange }: Props) {
           const m = map[e.key]
           if (m) { e.preventDefault(); nudge(m[0], m[1]) }
         }}
-        className="relative aspect-[16/11] w-full cursor-crosshair touch-none overflow-hidden rounded-[--radius-md] border border-[--color-border-hairline] bg-[--color-black-700]"
+        className="relative aspect-[16/11] w-full cursor-crosshair touch-none overflow-hidden rounded-(--radius-md) border border-(--color-border-hairline) bg-(--color-black-700)"
         {...handlers}
       >
         {/* grid */}
@@ -75,12 +75,12 @@ export function PitchSpeedPad({ pitch, speed, onChange }: Props) {
         {/* centre = untouched */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/25" />
 
-        <span className="pointer-events-none absolute left-2.5 top-2 text-[10px] font-semibold uppercase tracking-wide text-[--color-text-disabled]">Higher</span>
-        <span className="pointer-events-none absolute bottom-2 left-2.5 text-[10px] font-semibold uppercase tracking-wide text-[--color-text-disabled]">Lower</span>
-        <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold uppercase tracking-wide text-[--color-text-disabled]">Faster</span>
+        <span className="pointer-events-none absolute left-2.5 top-2 text-[10px] font-semibold uppercase tracking-wide text-(--color-text-disabled)">Higher</span>
+        <span className="pointer-events-none absolute bottom-2 left-2.5 text-[10px] font-semibold uppercase tracking-wide text-(--color-text-disabled)">Lower</span>
+        <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold uppercase tracking-wide text-(--color-text-disabled)">Faster</span>
 
         <div
-          className="pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[--color-accent] shadow-[0_0_14px_rgba(30,215,96,0.45)] transition-[left,top] duration-75"
+          className="pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--color-accent) shadow-[0_0_14px_rgba(30,215,96,0.45)] transition-[left,top] duration-75"
           style={{ left: `${left}%`, top: `${top}%` }}
         />
       </div>

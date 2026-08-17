@@ -33,7 +33,7 @@ export function VibeSheet({
       <div className="px-5 pb-7 pt-4 md:px-7 md:pt-6">
         <header className="mb-5">
           <h2 className="text-[24px] font-extrabold leading-tight tracking-[-0.01em]">Make it yours</h2>
-          <p className="mt-1 text-[13px] text-[--color-text-secondary]">
+          <p className="mt-1 text-[13px] text-(--color-text-secondary)">
             {trackTitle} · {artist}
           </p>
         </header>
@@ -44,7 +44,7 @@ export function VibeSheet({
           {!untouched && (
             <button
               onClick={() => onReplace(NEUTRAL)}
-              className="ml-auto inline-flex items-center gap-1.5 text-[12px] font-semibold text-[--color-text-secondary] transition-colors hover:text-white"
+              className="ml-auto inline-flex items-center gap-1.5 text-[12px] font-semibold text-(--color-text-secondary) transition-colors hover:text-white"
             >
               <Undo size={15} /> Reset
             </button>
@@ -60,17 +60,17 @@ export function VibeSheet({
                   key={p.id}
                   onClick={() => onReplace(p.settings)}
                   aria-pressed={active}
-                  className={`flex items-center justify-between rounded-[--radius-sm] border px-4 py-3 text-left transition-colors duration-150 ${
+                  className={`flex items-center justify-between rounded-(--radius-sm) border px-4 py-3 text-left transition-colors duration-150 ${
                     active
-                      ? 'border-[--color-accent] bg-[--color-accent-tint]'
-                      : 'border-transparent bg-[--color-surface-control] hover:bg-[--color-surface-hover]'
+                      ? 'border-(--color-accent) bg-(--color-accent-tint)'
+                      : 'border-transparent bg-(--color-surface-control) hover:bg-(--color-surface-hover)'
                   }`}
                 >
                   <span>
                     <span className="block text-[14px] font-bold">{p.name}</span>
-                    <span className="block text-[12px] text-[--color-text-secondary]">{p.blurb}</span>
+                    <span className="block text-[12px] text-(--color-text-secondary)">{p.blurb}</span>
                   </span>
-                  {active && <span className="text-[11px] font-bold uppercase tracking-wide text-[--color-accent]">On</span>}
+                  {active && <span className="text-[11px] font-bold uppercase tracking-wide text-(--color-accent)">On</span>}
                 </button>
               )
             })}
@@ -87,11 +87,11 @@ export function VibeSheet({
           </div>
         )}
 
-        <div className="sticky bottom-0 -mx-5 mt-7 bg-gradient-to-t from-[--color-surface-sheet] via-[--color-surface-sheet] to-transparent px-5 pb-1 pt-4 md:-mx-7 md:px-7">
+        <div className="sticky bottom-0 -mx-5 mt-7 bg-gradient-to-t from-(--color-surface-sheet) via-(--color-surface-sheet) to-transparent px-5 pb-1 pt-4 md:-mx-7 md:px-7">
           <Button kind="primary" size="lg" full onClick={onSave} disabled={untouched}>
             {untouched ? 'Move something first' : 'Save version'}
           </Button>
-          <p className="mt-3 text-center text-[11px] leading-relaxed text-[--color-text-disabled]">
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-(--color-text-disabled)">
             Your settings are saved, never the audio. {artist} still gets the stream.
           </p>
         </div>
