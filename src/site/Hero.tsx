@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
-import { PhoneFrame } from './mockups/PhoneFrame'
-import { PlayerScreen } from './mockups/Screens'
+import { AnimatedPhone } from './mockups/AnimatedPhone'
 
 const SLIDES = [
   {
@@ -22,21 +21,21 @@ const SLIDES = [
 ]
 
 /**
- * Split hero, per the website reference: full-bleed editorial image filling the
- * right two thirds, headline and subhead stacked left, pagination dots lower
- * right. The phone mockup sits on the right, as the mockup reference places it,
- * showing the real Now Playing screen.
+ * Split hero. The left column carries the display headline and CTAs; the right
+ * holds the phone mockup inside a dark panel, as the mockup reference stages
+ * it. The phone runs the walkthrough rather than sitting still, because the
+ * product is a thing you do, not a thing you look at.
  */
 export function Hero() {
   const [i, setI] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 7000)
+    const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 8000)
     return () => clearInterval(t)
   }, [])
   const s = SLIDES[i]
 
   return (
-    <section id="top" className="relative min-h-[640px] overflow-hidden md:min-h-[720px]">
+    <section id="top" className="relative overflow-hidden">
       {SLIDES.map((sl, k) => (
         <div
           key={sl.img}
@@ -47,11 +46,11 @@ export function Hero() {
       ))}
       <div
         className="absolute inset-0"
-        style={{ backgroundImage: 'linear-gradient(90deg, #121212 0%, rgba(18,18,18,0.93) 30%, rgba(18,18,18,0.55) 58%, rgba(18,18,18,0.25) 100%)' }}
+        style={{ backgroundImage: 'linear-gradient(90deg, #121212 0%, rgba(18,18,18,0.94) 32%, rgba(18,18,18,0.62) 60%, rgba(18,18,18,0.3) 100%)' }}
       />
 
-      <div className="shell relative flex min-h-[640px] items-center py-28 md:min-h-[720px]">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[1fr_auto]">
+      <div className="shell relative py-24 md:py-28">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_auto]">
           <div className="max-w-[520px]">
             <p className="t-caption mb-6 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
               A {BRAND.host} feature
@@ -70,27 +69,26 @@ export function Hero() {
                 Watch it work
               </button>
             </div>
+
+            <div className="mt-12 flex items-center gap-2">
+              {SLIDES.map((_, k) => (
+                <button
+                  key={k}
+                  onClick={() => setI(k)}
+                  aria-label={`Slide ${k + 1}`}
+                  aria-current={k === i}
+                  className="h-2 w-2 rounded-full transition-colors"
+                  style={{ background: k === i ? '#ffffff' : 'rgba(167,167,167,0.4)' }}
+                />
+              ))}
+            </div>
           </div>
 
-          <div className="hidden lg:block">
-            <PhoneFrame scale={0.52}>
-              <PlayerScreen />
-            </PhoneFrame>
+          {/* the mockup, staged in a panel as the reference does */}
+          <div className="hidden justify-self-end rounded-[4px] bg-[#101010] p-10 ring-1 ring-white/[0.08] lg:block">
+            <AnimatedPhone scale={0.7} />
           </div>
         </div>
-      </div>
-
-      <div className="absolute bottom-8 left-6 z-10 flex items-center gap-2 md:left-[max(24px,calc((100vw-1200px)/2+24px))]">
-        {SLIDES.map((_, k) => (
-          <button
-            key={k}
-            onClick={() => setI(k)}
-            aria-label={`Slide ${k + 1}`}
-            aria-current={k === i}
-            className="h-2 w-2 rounded-full transition-colors"
-            style={{ background: k === i ? '#ffffff' : 'rgba(167,167,167,0.4)' }}
-          />
-        ))}
       </div>
     </section>
   )

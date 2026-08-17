@@ -40,7 +40,9 @@ const checks = [
   ['all five directions listed',      (site.match(/Open anything you are listening to|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
   ['directions are numbered',         /01/.test(site) && /05/.test(site)],
   ['pad and puck present',            /data-anim="puck"/.test(site) && /data-anim="pad"/.test(site)],
-  ['equaliser bands animatable',      (site.match(/data-anim="eq-\d-fill"/g) ?? []).length === 5],
+  // two phones render now, hero and walkthrough, so this is five bands each
+  ['equaliser bands animatable',      (site.match(/data-anim="eq-\d-fill"/g) ?? []).length === 10],
+  ['hero phone is animated too',      (site.match(/data-anim="puck"/g) ?? []).length === 2],
   ['A/B toggle animatable',           /data-anim="ab-original"/.test(site) && /data-anim="ab-yours"/.test(site)],
   ['save screen present',             /Name it/.test(site) && /Saved to your library/.test(site)],
   ['walkthrough has a pause control', /Pause the walkthrough|Play the walkthrough/.test(site)],
