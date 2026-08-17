@@ -10,17 +10,43 @@ Built as a design-engineering piece: real Web Audio DSP, not a mocked UI.
 > `feature: 'Vibed'` renames the site, the document title and every piece of copy
 > that references it.
 
+## Two surfaces, deliberately separate
+
+```
+index.html  →  src/main.tsx      →  the marketing website
+app.html    →  src/app-main.tsx  →  the product
+```
+
+The website is a website. It explains the feature, argues the case to artists,
+and has one interactive section where you can hear the effect on a sample track
+or on a file from your own machine. That demo owns its own audio state
+(`src/site/demo/useDemo.ts`) and has no library, no saving and no navigation.
+
+The product is the application — Now Playing, saved versions, onboarding,
+search. It does not know the website exists.
+
+They share the design tokens, the icon set and `AudioEngine`, and nothing else.
+The render suite asserts this: it fails if a product screen ever appears in the
+site's output.
+
+```bash
+npm run dev              # the website, at /
+                         # the product, at /app.html
+```
+
 ## Two ways to hear it
 
 **The sample library** is eight original instrumentals synthesised for this project
 (`tools/gen_tracks.py`). They carry no third-party rights, so the site can be shared,
 deployed and demoed without a copyright claim. Regenerate with `npm run tracks`.
 
-**Your own files** load straight from the device. A `File` becomes an object URL and
+**Your own file** loads straight from the device. A `File` becomes an object URL and
 goes directly into the audio graph — there is no upload endpoint anywhere in this
 project, and the network tab will confirm it. Accepts MP3, M4A, AAC, WAV, FLAC, OGG
-and Opus up to 120 MB, by picker or drag-and-drop. Object URLs are revoked on removal
-and on unmount, so nothing is pinned in memory.
+and Opus up to 120 MB, by picker or drag-and-drop. Object URLs are revoked when
+replaced and on unmount, so nothing is pinned in memory.
+
+Both live in the same **Try it** section on the site, as two tabs.
 
 ---
 
@@ -49,7 +75,7 @@ npm run typecheck  # strict tsc, no emit
 | **Persistence** | `localStorage`. Saved versions survive a reload. |
 | **Bundle** | ~207 kB raw, ~63 kB gzipped |
 | **Layouts** | Mobile below 768 px, desktop web app above |
-| **Surfaces** | Marketing site + full player, one bundle, one shared transport |
+| **Surfaces** | Two separate builds — marketing site and product |
 
 ---
 
@@ -181,7 +207,9 @@ src/
 │   ├── library/    VersionRow, VersionCard
 │   ├── chrome/     TabBar, Sidebar, NowPlayingBar
 │   └── onboarding/ five-step first run
-├── screens/        NowPlaying, AlteredHome, YourVersions, Search, SaveVersion
+├── site/           the marketing website
+│   └── demo/       its self-contained Try it panel
+├── screens/        product only — NowPlaying, AlteredHome, YourVersions, Search, SaveVersion
 ├── data/           demo catalogue
 └── lib/            formatting, drag, class merge
 ```
@@ -196,7 +224,7 @@ Every control is keyboard operable. The pitch/speed pad takes arrow keys, the sc
 
 - Granular pitch shifting warbles on sustained material past roughly ±7 semitones. Presets stay inside ±5 for that reason; the pad still allows ±12 as a deliberate choice.
 - Figtree stands in for Circular.
-- **Not opened in a browser.** The sandbox this was built in has no Chrome and no way to install one. Types, build, logic, DSP and a full server-render all pass, but no human or headless browser has looked at it. Run `npm run dev` before demoing.
+- **Not opened in a browser.** The sandbox this was built in has no Chrome and no way to install one. Types, build, logic, DSP and a full server-render of both surfaces all pass, but no human or headless browser has looked at it. Run `npm run dev` before demoing.
 - Local files are session-scoped. Object URLs cannot be persisted, so a reload clears the list — by design, not a bug.
 - DRM-protected files (purchased M4P, some FLAC containers) will fail to decode. The engine surfaces those as rejected rather than failing silently.
 

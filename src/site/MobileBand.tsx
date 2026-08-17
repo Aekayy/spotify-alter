@@ -1,6 +1,5 @@
 import { BRAND } from '@/brand'
 import { PhoneMockup } from './DeviceMockup'
-import { usePlayer } from '@/store/PlayerProvider'
 import { TRACKS } from '@/data/tracks'
 
 /**
@@ -8,8 +7,8 @@ import { TRACKS } from '@/data/tracks'
  * reference. Device mockups left, copy and store badges right.
  */
 export function MobileBand() {
-  const { track } = usePlayer()
-  const second = TRACKS.find((t) => t.id !== track.id) ?? TRACKS[1]
+  const track = TRACKS[0]
+  const second = TRACKS[2]
 
   return (
     <section className="bg-(--color-bone) py-16 text-[#121212] md:py-20">

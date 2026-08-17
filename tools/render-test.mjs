@@ -1,38 +1,59 @@
 /**
- * Renders the full component tree to a string in Node.
+ * Server-renders both surfaces and asserts they stay separate.
  *
- * Typechecking proves the shapes line up; it does not prove a component
- * actually runs. This catches undefined components, bad hook order, throws in
- * render, and missing required props — without needing a browser.
+ * Typechecking proves shapes line up; it does not prove a component runs, and
+ * it certainly does not prove the marketing site has stopped dragging the
+ * whole product in with it. The negative assertions below are the point.
  */
 import { renderToString } from 'react-dom/server'
 import { createElement } from 'react'
+import Site from '../dist-ssr/site/Site.js'
 import App from '../dist-ssr/App.js'
 
-const html = renderToString(createElement(App))
+const site = renderToString(createElement(Site))
+const app = renderToString(createElement(App))
 
 const checks = [
-  ['renders something',            html.length > 4000],
-  ['brand lockup present',         /Spotify/.test(html) && /Vibed/.test(html)],
-  ['hero headline present',        /Make a song yours/.test(html)],
-  ['sample library section',       /Sample library/.test(html)],
-  ['local files section',          /Your files/.test(html)],
-  ['drop target present',          /drag them in/i.test(html)],
-  ['file input present',           /type="file"/.test(html)],
-  ['all 8 sample tracks listed',   (html.match(/Midnight Drive|Neon Rush|Static Bloom|Low Ember|Paper Lanterns|Cross Signal|Tide Glass|Iron Window/g) ?? []).length >= 8],
-  ['how-it-works section',         /How it works/.test(html)],
-  ['royalty argument present',     /royalty/i.test(html)],
-  ['light band present',           /Every version follows you/.test(html)],
-  ['phone mockup rendered',        /Playing your version/.test(html)],
-  ['transport bar present',        /aria-label="Pause"|aria-label="Play"/.test(html)],
-  ['footer disclaimer present',    /Not affiliated/.test(html)],
-  ['no raw undefined leaked',      !/>undefined</.test(html)],
-  ['no NaN leaked',                !/>NaN</.test(html)],
+  // ── the site renders its marketing content
+  ['site renders',                    site.length > 4000],
+  ['brand lockup',                    /Spotify/.test(site) && /Vibed/.test(site)],
+  ['hero headline',                   /Make a song yours/.test(site)],
+  ['hero shows original vs yours',    /Original/.test(site) && /Your version/.test(site)],
+  ['try-it section',                  /Hear it on something you know/.test(site)],
+  ['sample tab',                      /Sample tracks/.test(site)],
+  ['own-file tab',                    /Your own file/.test(site)],
+  ['all 8 samples listed',            (site.match(/Midnight Drive|Neon Rush|Static Bloom|Low Ember|Paper Lanterns|Cross Signal|Tide Glass|Iron Window/g) ?? []).length >= 8],
+  ['pitch control',                   /Pitch/.test(site)],
+  ['speed control',                   /Speed/.test(site)],
+  ['how-it-works',                    /How it works/.test(site)],
+  ['for-artists section',             /equaliser, not a remix tool/.test(site)],
+  ['royalty argument',                /royalty/i.test(site)],
+  ['mobile band',                     /Every version follows you/.test(site)],
+  ['phone mockup',                    /Playing your version/.test(site)],
+  ['footer disclaimer',               /Not affiliated/.test(site)],
+
+  // ── the site must NOT contain the product
+  ['no tab bar',                      !/Your Library/.test(site)],
+  ['no saved-versions screen',        !/Your versions/.test(site)],
+  ['no save sheet',                   !/Save to my library/.test(site)],
+  ['no onboarding',                   !/Drag the dot/.test(site)],
+  ['no search screen',                !/Versions, artists, or moods/.test(site)],
+  ['no in-product vibe sheet',        !/Move something first/.test(site)],
+
+  // ── the product still stands on its own
+  ['app renders',                     app.length > 3000],
+  ['app has its own chrome',          /Your Library/.test(app)],
+  ['app has onboarding',              /Make a song yours/.test(app)],
+  ['app has no marketing nav',        !/For artists/.test(app)],
+
+  // ── hygiene
+  ['no undefined leaked',             !/>undefined</.test(site) && !/>undefined</.test(app)],
+  ['no NaN leaked',                   !/>NaN</.test(site) && !/>NaN</.test(app)],
 ]
 
 let bad = 0
 for (const [label, ok] of checks) {
   if (!ok) { bad++; console.error(`  ✗ ${label}`) }
 }
-console.log(`${checks.length - bad}/${checks.length} render checks passed  (${(html.length / 1024).toFixed(1)} kB of HTML)`)
+console.log(`${checks.length - bad}/${checks.length} render checks passed  (site ${(site.length / 1024).toFixed(1)} kB, app ${(app.length / 1024).toFixed(1)} kB)`)
 process.exit(bad ? 1 : 0)
