@@ -36,8 +36,10 @@ const checks = [
   ['artwork has alt text',            /alt="Midnight Drive by Halvo"/.test(site)],
   ['hero pagination dots',            /Show slide 1/.test(site) && /Show slide 3/.test(site)],
   ['carousel can be paused',          /Pause the slideshow/.test(site)],
-  ['search + upload row',             /Search by title/.test(site) && /Upload your own/.test(site)],
-  ['the reference\'s "or" divider',    />or</.test(site)],
+  // the search box is gone by request: two ways in, upload or our tracks
+  ['upload control present',          /Upload your own/.test(site) && /type="file"/.test(site)],
+  ['sample tracks offered',           /Or pick one of ours/.test(site)],
+  ['no search box',                   !/Search by title/.test(site)],
   ['trending grid heading centred',   /Versions, not files/.test(site)],
   ['all 8 samples listed',            (site.match(/Midnight Drive|Neon Rush|Static Bloom|Low Ember|Paper Lanterns|Cross Signal|Tide Glass|Iron Window/g) ?? []).length >= 8],
   ['pitch control',                   /Pitch/.test(site)],

@@ -36,6 +36,8 @@ export class AudioEngine {
   private ready: Promise<void>
   private disposed = false
   private duration = 0
+  /** Set if the worklet module could not be loaded at all. */
+  failure: string | null = null
 
   onPosition: ((seconds: number) => void) | null = null
   onEnded: (() => void) | null = null
@@ -76,7 +78,10 @@ export class AudioEngine {
     this.master.connect(this.analyser)
     this.analyser.connect(this.ctx.destination)
 
-    this.ready = this.ctx.audioWorklet.addModule(workletUrl()).then(() => {
+    this.ready = this.ctx.audioWorklet.addModule(workletUrl()).catch((e) => {
+      this.failure = `The audio engine could not start: ${e?.message ?? 'worklet blocked'}`
+      throw e
+    }).then(() => {
       if (this.disposed) return
       this.node = new AudioWorkletNode(this.ctx, PROCESSOR_NAME, {
         numberOfInputs: 0,
@@ -92,13 +97,24 @@ export class AudioEngine {
     })
   }
 
+  private loaded = false
   get sampleRate(): number { return this.ctx.sampleRate }
   get trackDuration(): number { return this.duration }
+  get hasAudio(): boolean { return this.loaded }
 
-  /** Browsers suspend contexts until a gesture. Call from a click handler. */
+  /**
+   * Browsers suspend contexts until a gesture. Call from a click handler.
+   *
+   * The context is resumed before the worklet module is awaited: doing it the
+   * other way round can push resume() past the end of the activation window,
+   * and a suspended context never calls process(), which reads as silence with
+   * no error anywhere.
+   */
   async resume(): Promise<void> {
+    if (this.ctx.state !== 'running') {
+      try { await this.ctx.resume() } catch { /* no activation yet */ }
+    }
     await this.ready
-    if (this.ctx.state !== 'running') await this.ctx.resume()
   }
 
   /** Decode an mp3, m4a, wav or anything else the browser can handle. */
@@ -119,6 +135,7 @@ export class AudioEngine {
     // copies, because transferring detaches the originals
     const channels = audio.channels.map((c) => new Float32Array(c))
     this.node.port.postMessage({ type: 'load', channels }, channels.map((c) => c.buffer))
+    this.loaded = true
   }
 
   play(): void { this.node?.port.postMessage({ type: 'play' }) }

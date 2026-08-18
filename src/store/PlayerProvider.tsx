@@ -89,6 +89,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const selectTrackRef = useRef<((id: string) => void) | null>(null)
+
   const ensureEngine = useCallback(async () => {
     if (!engineRef.current) {
       const engine = new AudioEngine()
@@ -108,11 +110,16 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const play = useCallback(() => {
     void (async () => {
       const engine = await ensureEngine()
-      engine?.apply(rendering === 'original' ? NEUTRAL : settings)
-      engine?.play()
+      if (!engine) return
+      // Nothing is decoded until a track is chosen, so the first press has to
+      // load one. Calling play() on an empty worklet is silent and silent
+      // failures are the worst kind.
+      if (!engine.hasAudio) { selectTrackRef.current?.(track.id); return }
+      engine.apply(rendering === 'original' ? NEUTRAL : settings)
+      engine.play()
       setPlaying(true)
     })()
-  }, [ensureEngine, rendering, settings])
+  }, [ensureEngine, rendering, settings, track.id])
 
   const pause = useCallback(() => {
     engineRef.current?.pause()
@@ -153,6 +160,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       } catch { /* unreadable source */ }
     })()
   }, [findTrack, ensureEngine, rendering, settings])
+
+  selectTrackRef.current = selectTrack
 
   const step = useCallback((delta: number) => {
     const list = queue.length ? queue : TRACKS

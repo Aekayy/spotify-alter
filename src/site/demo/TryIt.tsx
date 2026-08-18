@@ -1,9 +1,9 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useDemoContext } from './DemoContext'
 import { Spectrum } from '@/components/vibe/Spectrum'
 import { Cover } from '@/components/ui/Cover'
 import { PRESETS } from '@/audio/presets'
-import { Close, Pause, Play, Search, Undo } from '@/components/Icons'
+import { Close, Pause, Play, Undo } from '@/components/Icons'
 import { mmss, signed } from '@/lib/format'
 import { cn } from '@/lib/cn'
 
@@ -39,16 +39,8 @@ function Slider({
  */
 export function TryIt() {
   const d = useDemoContext()
-  const [q, setQ] = useState('')
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [dragging, setDragging] = useState(false)
-
-  const results = useMemo(() => {
-    const n = q.trim().toLowerCase()
-    if (!n) return d.samples
-    return d.samples.filter((t) =>
-      t.title.toLowerCase().includes(n) || t.artist.toLowerCase().includes(n) || t.mood.includes(n))
-  }, [q, d.samples])
 
   const pct = d.duration > 0 ? Math.min(1, d.time / d.duration) : 0
 
@@ -62,10 +54,10 @@ export function TryIt() {
           Hear it for yourself
         </h2>
         <p className="t-body mx-auto mb-9 max-w-[46ch] text-center text-[#a7a7a7]">
-          Eight tracks to play with. Or bring your own. No account, nothing to install.
+          Bring a track from your device, or use one of ours. No account, nothing to install.
         </p>
 
-        {/* ── search + upload row ── */}
+        {/* ── one control: bring your own. Ours are listed below it. */}
         <div
           onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
           onDragLeave={() => setDragging(false)}
@@ -74,36 +66,28 @@ export function TryIt() {
             const f = e.dataTransfer?.files?.[0]; if (f) d.pickFile(f)
           }}
           className={cn(
-            'mx-auto flex max-w-[760px] flex-col items-stretch gap-3 sm:flex-row sm:items-center',
-            dragging && 'rounded-[4px] outline outline-1 outline-[#1ed760]',
+            'mx-auto flex max-w-[560px] flex-col items-center gap-4 rounded-[4px] border border-dashed px-6 py-8 transition-colors',
+            dragging ? 'border-[#1ed760] bg-[#0d3a1e]' : 'border-[#333333]',
           )}
         >
-          <div className="relative flex-1">
-            <label htmlFor="try-search" className="sr-only">Search the sample library</label>
-            <input
-              id="try-search" value={q} onChange={(e) => setQ(e.target.value)}
-              placeholder="Search by title, artist or mood"
-              className="field"
-            />
-            <Search size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white" />
-          </div>
-          <span className="t-body-sm hidden shrink-0 px-1 text-[#a7a7a7] sm:block">or</span>
           <input
             ref={inputRef} type="file" className="sr-only"
             accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) d.pickFile(f); e.target.value = '' }}
           />
-          <button onClick={() => inputRef.current?.click()} className="btn btn-white h-12 shrink-0 px-5">
-            Upload your own
+          <button onClick={() => inputRef.current?.click()} className="btn btn-white btn-lg">
+            {dragging ? 'Drop it here' : 'Upload your own'}
           </button>
+          <p className="t-body-sm text-center text-[#a7a7a7]">
+            MP3, M4A, WAV, FLAC or OGG. Up to 25 MB.
+          </p>
+          <p className="t-caption text-center text-[#a7a7a7]">
+            Your file stays on your device. Nothing is uploaded.
+          </p>
         </div>
 
-        <p className="t-caption mx-auto mt-3 max-w-[760px] text-center text-[#a7a7a7]">
-          Your file stays on your device. Nothing is uploaded.
-        </p>
-
         {d.error && (
-          <div className="mx-auto mt-4 flex max-w-[760px] items-start justify-between gap-3 rounded-[4px] bg-[#3a0d12] px-4 py-3">
+          <div className="mx-auto mt-4 flex max-w-[560px] items-start justify-between gap-3 rounded-[4px] bg-[#3a0d12] px-4 py-3">
             <p className="t-body-sm text-[#ff9a9a]">{d.error}</p>
             <button onClick={d.dismissError} aria-label="Dismiss" className="shrink-0 text-[#ff9a9a] hover:text-white">
               <Close size={14} />
@@ -111,9 +95,13 @@ export function TryIt() {
           </div>
         )}
 
+        <p className="t-body-sm mt-8 text-center text-[#a7a7a7]">
+          Or pick one of ours
+        </p>
+
         {/* ── results ── */}
-        <div className="mx-auto mt-10 grid max-w-[1200px] grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-8">
-          {results.map((t) => {
+        <div className="mx-auto mt-5 grid max-w-[1200px] grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+          {d.samples.map((t) => {
             const on = d.track.id === t.id
             return (
               <button key={t.id} onClick={() => d.pickSample(t.id)} className="group text-left">
@@ -126,11 +114,6 @@ export function TryIt() {
               </button>
             )
           })}
-          {results.length === 0 && (
-            <p className="t-body-sm col-span-full py-6 text-center text-[#a7a7a7]">
-              Nothing matches “{q}”. Try one of your own.
-            </p>
-          )}
         </div>
 
         {/* ── control panel ── */}

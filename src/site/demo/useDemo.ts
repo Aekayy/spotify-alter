@@ -43,7 +43,8 @@ export function useDemo() {
       engineRef.current = e
       setAnalyser(e.analyser)
     }
-    await engineRef.current.resume()
+    await engineRef.current.resume().catch(() => { /* reported via failure */ })
+    if (engineRef.current.failure) setError(engineRef.current.failure)
     return engineRef.current
   }, [])
 
@@ -81,17 +82,35 @@ export function useDemo() {
     }
   }, [ensure, effective])
 
+  /** Fetch and decode a sample by id. */
+  const fetchSample = useCallback(async (t: Track) => {
+    const res = await fetch(t.src)
+    if (!res.ok) throw new Error(`${res.status}`)
+    return res.arrayBuffer()
+  }, [])
+
+  /** Load whatever track is currently selected. Used by the first play press. */
+  const loadCurrent = useCallback(async () => {
+    try {
+      const data = local && track.id === local.id
+        ? await (await fetch(local.objectUrl)).arrayBuffer()
+        : await fetchSample(track)
+      await loadInto(data, track)
+    } catch {
+      setError('That track could not be loaded.')
+    }
+  }, [track, local, fetchSample])
+
   const pickSample = useCallback((id: string) => {
     const t = TRACKS.find((x) => x.id === id) ?? TRACKS[0]
     void (async () => {
       try {
-        const res = await fetch(t.src)
-        await loadInto(await res.arrayBuffer(), t)
+        await loadInto(await fetchSample(t), t)
       } catch {
         setError('That track could not be loaded.')
       }
     })()
-  }, [loadInto])
+  }, [loadInto, fetchSample])
 
   /** Load a track with a version's settings already applied. */
   const playVersion = useCallback((trackId: string, v: VibeSettings) => {
@@ -113,13 +132,24 @@ export function useDemo() {
     })()
   }, [loadInto])
 
+  /**
+   * Play, loading the current track first if nothing has been decoded yet.
+   *
+   * Without that guard the first press does nothing at all: the worklet has no
+   * source, so play() is accepted and produces silence with no error. The old
+   * media element hid this because its src was set at construction.
+   */
   const toggle = useCallback(() => {
     void (async () => {
       const e = await ensure()
-      if (playing) { e.pause(); setPlaying(false) }
-      else { e.apply(effective()); e.play(); setPlaying(true) }
+      if (e.failure) { setError(e.failure); return }
+      if (playing) { e.pause(); setPlaying(false); return }
+      if (!e.hasAudio) { await loadCurrent(); return }
+      e.apply(effective())
+      e.play()
+      setPlaying(true)
     })()
-  }, [ensure, playing, effective])
+  }, [ensure, playing, effective, loadCurrent])
 
   const seek = useCallback((s: number) => {
     const clamped = Math.max(0, Math.min(s, duration))
