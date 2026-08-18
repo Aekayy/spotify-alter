@@ -233,33 +233,51 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: var(--leading-display);
   letter-spacing: -0.025em;
 }
-.t-heading    { font-size: var(--text-heading);     line-height: var(--leading-heading);     font-weight: 300; letter-spacing: -0.02em; }
-.t-heading-sm { font-size: var(--text-heading-sm);  line-height: var(--leading-heading-sm);  font-weight: 600; }
-.t-sub        { font-size: var(--text-subheading);  line-height: var(--leading-subheading);  font-weight: 600; }
-.t-body       { font-size: var(--text-body);        line-height: var(--leading-body);        font-weight: 400; }
-.t-body-sm    { font-size: var(--text-body-sm);     line-height: var(--leading-body-sm);     font-weight: 400; }
-.t-caption    { font-size: var(--text-caption);     line-height: var(--leading-caption);     font-weight: 400; }
+/* Layered for the same reason the buttons are. Each of these sets a default
+   font-weight, and unlayered that default beat any weight utility written
+   beside it: forty eight places across the site asked for font-semibold on a
+   type class and silently got the default instead, which is why the small
+   green section labels were rendering at regular weight. Inside the layer the
+   class supplies the default and the utility overrides it, which is the whole
+   point of having both. */
+@layer components {
+  .t-heading    { font-size: var(--text-heading);     line-height: var(--leading-heading);     font-weight: 300; letter-spacing: -0.02em; }
+  .t-heading-sm { font-size: var(--text-heading-sm);  line-height: var(--leading-heading-sm);  font-weight: 600; }
+  .t-sub        { font-size: var(--text-subheading);  line-height: var(--leading-subheading);  font-weight: 600; }
+  .t-body       { font-size: var(--text-body);        line-height: var(--leading-body);        font-weight: 400; }
+  .t-body-sm    { font-size: var(--text-body-sm);     line-height: var(--leading-body-sm);     font-weight: 400; }
+  .t-caption    { font-size: var(--text-caption);     line-height: var(--leading-caption);     font-weight: 400; }
+}
 
 .hairline { box-shadow: var(--shadow-subtle); }
 
 /* Primary filled button — reference shape, Spotify colour.
-   4px radius, flat fill, weight 700, no shadow. */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 40px; padding: 0 16px;
-  border-radius: var(--radius-buttons);
-  font-size: var(--text-body-sm); font-weight: 700;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+   4px radius, flat fill, weight 700, no shadow.
+
+   Declared inside @layer components, which is not cosmetic. Unlayered CSS beats
+   anything in a layer, so while these rules sat outside one, `.btn` setting
+   display:inline-flex quietly overrode every Tailwind display utility put on a
+   button. `sm:hidden` did nothing, and a button meant only for narrow screens
+   showed up on desktop too. Inside the layer the utility wins, which is the
+   order everything else on the page already assumes. */
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 40px; padding: 0 16px;
+    border-radius: var(--radius-buttons);
+    font-size: var(--text-body-sm); font-weight: 700;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .btn-primary { background: var(--site-signal); color: var(--site-obsidian); }
+  .btn-primary:hover { background: #1fdf64; }
+  .btn-white { background: #fff; color: var(--site-obsidian); }
+  .btn-white:hover { background: #e6e6e6; }
+  .btn-outline { border: 1px solid var(--site-mid); color: #fff; }
+  .btn-outline:hover { border-color: #fff; }
+  .btn-ghost { color: var(--color-grey-300); font-weight: 400; padding: 0 4px; }
+  .btn-ghost:hover { color: #fff; }
+  .btn-lg { height: 48px; padding: 0 24px; font-size: var(--text-body); }
 }
-.btn-primary { background: var(--site-signal); color: var(--site-obsidian); }
-.btn-primary:hover { background: #1fdf64; }
-.btn-white { background: #fff; color: var(--site-obsidian); }
-.btn-white:hover { background: #e6e6e6; }
-.btn-outline { border: 1px solid var(--site-mid); color: #fff; }
-.btn-outline:hover { border-color: #fff; }
-.btn-ghost { color: var(--color-grey-300); font-weight: 400; padding: 0 4px; }
-.btn-ghost:hover { color: #fff; }
-.btn-lg { height: 48px; padding: 0 24px; font-size: var(--text-body); }
 
 /* Input (dark) — reference spec, Spotify surface */
 .field {

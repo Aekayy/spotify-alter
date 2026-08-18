@@ -10,7 +10,11 @@ import type { ReactNode } from 'react'
 export function Product({ children }: { children: ReactNode }) {
   return (
     <section id="product" className="scroll-mt-20">
-      <div className="shell border-t border-[#282828] pt-16 md:pt-20">
+      {/* The bottom padding is the point. The first child is a full width band
+          with its own background and border, and with no space reserved here
+          that band started immediately under the last line of this paragraph,
+          so the two frames read as one overlapping the other. */}
+      <div className="shell border-t border-[#282828] pb-14 pt-16 md:pb-16 md:pt-20">
         <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
           The product
         </p>

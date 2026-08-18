@@ -19,6 +19,10 @@ const headings = (html) =>
   [...html.matchAll(/<h[123][^>]*>([\s\S]*?)<\/h[123]>/g)]
     .map((m) => m[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim())
     .filter(Boolean)
+
+/** Everything between <header> and </header>. */
+const header = (html) => (html.match(/<header[\s\S]*?<\/header>/) || [''])[0]
+
 const app = renderToString(createElement(App))
 
 const checks = [
@@ -144,6 +148,26 @@ const checks = [
   // Bars are transform-scaled inside a clipped box, so they cannot spill out
   // of the container however the gain curve is later tuned.
   ['spectrum clips its bars',         /items-end gap-\[3px\] overflow-hidden/.test(site + app)],
+
+  // ── this round
+  // How it works listed the same four moves the walkthrough demonstrates, so
+  // the band was removed and its heading moved onto the walkthrough.
+  ['duplicate How it works band gone', !/Four moves, one screen/.test(site)],
+  ['walkthrough carries the heading',  /How it works/.test(site) && !/Start to finish/.test(site)],
+  ['walkthrough still anchored',       /id="walkthrough"/.test(site)],
+  ['no dead #how anchor left',         !/id="how"/.test(site)],
+  // The bar listed Try it and also ended in a Try it button.
+  ['one Try it in the top bar',        (header(site).match(/Try it/g) || []).length === 1],
+  ['the Try it that remains is the button', /btn btn-primary[^"]*"[^>]*>Try it/.test(header(site))],
+  // Two green pills read as calls to action; one enclosing track reads as a switch.
+  ['desktop views are a real tablist', /role="tablist"/.test(site) && /role="tabpanel"/.test(site)],
+  ['switcher has an enclosing track',  /inline-flex rounded-full bg-\[#121212\] p-1 ring-1/.test(site)],
+  ['switcher explains itself',         /Pick either one to change the screen shown below/.test(site)],
+  ['switcher is not a primary button', !/btn-primary[^"]*"[^>]*>Altering a track/.test(site)],
+  // Three different left edges stacked in one section.
+  ['showcase heading is not centred',  !/mb-10 max-w-\[54ch\] text-center/.test(site)],
+  // A full width band used to start immediately under the last line of copy.
+  ['product intro reserves space',     /pb-14 pt-16/.test(site)],
 ]
 
 let bad = 0

@@ -3,12 +3,16 @@ import { BRAND } from '@/brand'
 import { SpotifyMark } from './SpotifyMark'
 import { cn } from '@/lib/cn'
 
+/**
+ * Destinations only. Try it is deliberately absent: it is the call to action
+ * at the end of the bar, and listing it here as well put the same words on
+ * screen twice.
+ */
 const LINKS: [string, string][] = [
   ['case', 'Case study'],
   ['product', 'The product'],
-  ['how', 'How it works'],
+  ['walkthrough', 'How it works'],
   ['artists', 'For artists'],
-  ['try', 'Try it'],
 ]
 
 /**
@@ -52,7 +56,7 @@ export function Nav() {
             <button key={id} onClick={() => go(id)}
               className="btn btn-ghost hidden sm:inline-flex">{label}</button>
           ))}
-          <button onClick={() => go('try')} className="btn btn-primary sm:hidden">Try it</button>
+          <button onClick={() => go('try')} className="btn btn-primary">Try it</button>
         </nav>
       </div>
     </header>

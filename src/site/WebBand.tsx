@@ -64,22 +64,63 @@ export function WebBand() {
           </p>
         </div>
 
-        <div className="mb-8 flex flex-wrap gap-2" role="tablist">
-          {VIEWS.map((view, k) => (
-            <button
-              key={view.id}
-              role="tab"
-              aria-selected={k === i}
-              onClick={() => setI(k)}
-              className={cn('btn h-11 px-4',
-                k === i ? 'btn-primary' : 'bg-[#282828] text-white hover:bg-[#333333]')}
-            >
-              {view.tab}
-            </button>
-          ))}
+        {/* A switch, not two calls to action.
+
+            These were two separate pills, the selected one filled green, and
+            green filled is what every real button on this page looks like. So
+            the selected option read as something to press, and pressing it
+            appeared to do nothing, because it was already the thing being
+            shown. Enclosing both options in one track is what makes a
+            segmented control legible as a choice between states: the thumb
+            moves inside the groove rather than an isolated button lighting up.
+            The label below says so outright, because a control that has to be
+            worked out is a control that has already failed. */}
+        <div className="mb-8">
+          <div
+            role="tablist"
+            aria-label="Desktop views"
+            className="inline-flex rounded-full bg-[#121212] p-1 ring-1 ring-[#333333]"
+            onKeyDown={(e) => {
+              // Left and right move between tabs, which is what a tablist is
+              // expected to do and what a pair of plain buttons never did.
+              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+              e.preventDefault()
+              const next = (i + (e.key === 'ArrowRight' ? 1 : VIEWS.length - 1)) % VIEWS.length
+              setI(next)
+              document.getElementById(`webtab-${VIEWS[next].id}`)?.focus()
+            }}
+          >
+            {VIEWS.map((view, k) => (
+              <button
+                key={view.id}
+                id={`webtab-${view.id}`}
+                role="tab"
+                aria-selected={k === i}
+                aria-controls="webpanel"
+                tabIndex={k === i ? 0 : -1}
+                onClick={() => setI(k)}
+                className={cn(
+                  'h-11 rounded-full px-5 t-body-sm font-semibold transition-colors',
+                  k === i
+                    ? 'bg-[#333333] text-white'
+                    : 'text-[#a7a7a7] hover:text-white',
+                )}
+              >
+                {view.tab}
+              </button>
+            ))}
+          </div>
+          <p className="t-caption mt-3 text-[#a7a7a7]">
+            Pick either one to change the screen shown below.
+          </p>
         </div>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
+        <div
+          id="webpanel"
+          role="tabpanel"
+          aria-labelledby={`webtab-${v.id}`}
+          className="grid items-start gap-10 lg:grid-cols-[auto_1fr] lg:gap-14"
+        >
           <div className="mx-auto lg:mx-0">
             {/* two sizes so it stays legible on a laptop and on a wide display */}
             <div className="hidden xl:block"><BrowserFrame scale={0.52}>{v.screen}</BrowserFrame></div>

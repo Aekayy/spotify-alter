@@ -6,7 +6,7 @@ const COLUMNS: [string, [string, string][]][] = [
     ['try', 'Try it'],
     ['case', 'Case study'],
     ['product', 'The product'],
-    ['how', 'How it works'],
+    ['walkthrough', 'How it works'],
     ['artists', 'For artists'],
   ]],
   ['The process', [
@@ -16,8 +16,9 @@ const COLUMNS: [string, [string, string][]][] = [
     ['case-flow', 'Task flow'],
     ['case-system', 'Design system'],
   ]],
+  // How it works lives in the first column, so this one starts at the app
+  // surfaces rather than repeating the same anchor under a second name.
   ['The product', [
-    ['walkthrough', 'Start to finish'],
     ['in-app', 'In the app'],
     ['desktop', 'On the desktop'],
     ['around', 'Around the world'],

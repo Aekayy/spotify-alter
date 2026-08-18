@@ -41,20 +41,24 @@ export function Showcase() {
   return (
     <section id="around" className="scroll-mt-20 py-16 md:py-[64px]">
       <div className="shell">
-        <div className="mx-auto mb-10 max-w-[54ch] text-center">
+        {/* Left aligned, like every other band on the page. This heading and
+            the browser below it used to be centred while the library block
+            underneath started at the page margin, so the section had three
+            different left edges stacked on top of each other. */}
+        <div className="mb-10 max-w-[54ch]">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
             Around the world
           </p>
-          <h2 className="t-heading-sm mb-3 text-white">
+          <h2 className="t-heading-sm mb-3 max-w-[20ch] text-white">
             Play it the way someone in Seoul does
           </h2>
-          <p className="t-body text-[#a7a7a7]">
+          <p className="t-body max-w-[46ch] text-[#a7a7a7]">
             Versions saved by listeners anywhere show up in browse. Same recording, their
             settings, your copy of the track.
           </p>
         </div>
 
-        <div className="flex justify-center">
+        <div className="flex">
           <div className="hidden xl:block"><BrowserFrame scale={0.6}><WebBrowseScreen /></BrowserFrame></div>
           <div className="hidden lg:block xl:hidden"><BrowserFrame scale={0.48}><WebBrowseScreen /></BrowserFrame></div>
           <div className="hidden sm:block lg:hidden"><BrowserFrame scale={0.38}><WebBrowseScreen /></BrowserFrame></div>

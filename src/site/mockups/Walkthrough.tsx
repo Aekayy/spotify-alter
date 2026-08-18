@@ -15,7 +15,7 @@ export function Walkthrough() {
       <div className="shell">
         <div className="mb-12 max-w-[58ch]">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
-            Start to finish
+            How it works
           </p>
           <h2 className="t-heading text-white">From song to yours in four taps</h2>
           <p className="t-body mt-5 max-w-[44ch] text-[#a7a7a7]">

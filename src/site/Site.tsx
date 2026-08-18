@@ -5,7 +5,6 @@ import { DemoProvider } from './demo/DemoContext'
 import { FloatingCta } from './FloatingCta'
 import { Product } from './Product'
 import { Showcase } from './Showcase'
-import { HowItWorks } from './HowItWorks'
 import { ForArtists } from './ForArtists'
 import { CaseStudy } from './casestudy/CaseStudy'
 import { FeatureBand } from './FeatureBand'
@@ -14,8 +13,12 @@ import { Walkthrough } from './mockups/Walkthrough'
 import { Footer } from './Footer'
 
 /**
- * Section order follows musicweb.md: banner, nav over hero, split hero,
- * search + upload, trending grid, explanatory bands, light device band, footer.
+ * Section order follows musicweb.md: nav, hero, try it, the case study, then
+ * the product itself.
+ *
+ * There is no separate How it works band. It listed the same four moves the
+ * walkthrough already demonstrates, so the page said everything twice; the
+ * walkthrough carries that heading now because it is the one that shows it.
  */
 export default function Site() {
   return (
@@ -31,7 +34,6 @@ export default function Site() {
           <FeatureBand />
           <WebBand />
           <Showcase />
-          <HowItWorks />
           <ForArtists />
         </Product>
       </main>
