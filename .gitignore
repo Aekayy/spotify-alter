@@ -11,3 +11,6 @@ coverage
 *.log
 dist-test
 tools/shots
+
+# TypeScript incremental build state, regenerated on every build
+*.tsbuildinfo
