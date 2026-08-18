@@ -110,6 +110,24 @@ export class AudioEngine {
           if (m.type === 'position' && m.seconds !== undefined) this.onPosition?.(m.seconds)
           if (m.type === 'ended') this.onEnded?.()
         }
+        // A processor that throws is removed from the graph and outputs
+        // silence for the rest of the page's life. Nothing surfaces: no
+        // console error the page can catch, no rejected promise, just a
+        // transport that says it is playing and no sound. Switching to the
+        // ScriptProcessor here means the worst case is the degraded path
+        // rather than a dead one.
+        this.node.onprocessorerror = () => {
+          if (this.disposed || this.mode === 'fallback') return
+          try { this.node?.disconnect() } catch { /* already detached */ }
+          this.node = null
+          try {
+            this.buildFallback()
+            this.mode = 'fallback'
+            if (this.pending) { this.spWsola?.setSource(this.pending); this.loaded = true }
+          } catch {
+            this.failure = 'The audio engine stopped unexpectedly. Reload the page to try again.'
+          }
+        }
         this.node.connect(this.filters[0])
         this.mode = 'worklet'
       })
@@ -162,6 +180,8 @@ export class AudioEngine {
   }
 
   private loaded = false
+  /** last decoded track, so a mid-flight fall back is not silent */
+  private pending: Float32Array[] | null = null
   get sampleRate(): number { return this.ctx.sampleRate }
   get trackDuration(): number { return this.duration }
   get hasAudio(): boolean { return this.loaded }
@@ -198,6 +218,9 @@ export class AudioEngine {
     this.duration = audio.duration
     // copies, because transferring detaches the originals
     const channels = audio.channels.map((c) => new Float32Array(c))
+    // Kept so a mid-playback fall back to the ScriptProcessor can pick the
+    // track up rather than coming back empty.
+    this.pending = audio.channels.map((c) => new Float32Array(c))
     if (this.node) {
       this.node.port.postMessage({ type: 'load', channels }, channels.map((c) => c.buffer))
     } else if (this.spWsola) {
