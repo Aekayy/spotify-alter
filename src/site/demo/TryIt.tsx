@@ -7,6 +7,7 @@ import { settingsEqual } from '@/audio/types'
 import { Check, Close, Pause, Play, Undo } from '@/components/Icons'
 import { mmss, signed } from '@/lib/format'
 import { cn } from '@/lib/cn'
+import { useInView } from '../useInView'
 
 function Slider({
   label, value, min, max, step, format, onChange,
@@ -41,6 +42,8 @@ function Slider({
 export function TryIt() {
   const d = useDemoContext()
   const inputRef = useRef<HTMLInputElement | null>(null)
+  // Green while this section is on screen; quiet once it is not.
+  const { ref: panelRef, inView } = useInView<HTMLDivElement>()
   const [dragging, setDragging] = useState(false)
 
   const pct = d.duration > 0 ? Math.min(1, d.time / d.duration) : 0
@@ -118,7 +121,7 @@ export function TryIt() {
         </div>
 
         {/* ── control panel ── */}
-        <div className="hairline mx-auto mt-10 max-w-[1200px] rounded-[4px] bg-(--surface)">
+        <div ref={panelRef} className="hairline mx-auto mt-10 max-w-[1200px] rounded-[4px] bg-(--surface)">
           <div className="grid lg:grid-cols-[1fr_1px_1fr]">
             <div className="flex flex-col p-6">
               <div className="mb-5 flex items-center gap-4">
@@ -181,7 +184,9 @@ export function TryIt() {
                     // needs a visible frame rather than looking like a label
                     // sitting next to a button.
                     className={cn('btn flex-1 disabled:opacity-40',
-                      d.rendering === k ? 'btn-selected' : 'btn-subtle')}
+                      d.rendering === k
+                        ? (inView ? 'btn-selected' : 'btn-selected-quiet')
+                        : 'btn-subtle')}
                   >
                     {k === 'original' ? 'Original' : 'Your version'}
                   </button>
@@ -200,7 +205,8 @@ export function TryIt() {
                       key={p.id}
                       onClick={() => d.applyPreset(p.settings)}
                       aria-pressed={active}
-                      className={cn('btn h-11 px-4', active ? 'btn-selected' : 'btn-subtle')}
+                      className={cn('btn h-11 px-4',
+                        active ? (inView ? 'btn-selected' : 'btn-selected-quiet') : 'btn-subtle')}
                     >
                       {active && <Check size={14} aria-hidden="true" />}
                       {p.name}

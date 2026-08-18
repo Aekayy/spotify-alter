@@ -151,7 +151,21 @@ body {
   overscroll-behavior-y: none;
 }
 
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+/* Inside @layer base, and that is the whole point.
+ *
+ * Unlayered CSS beats every layered rule regardless of specificity, so while
+ * this sat outside a layer it stripped the background and border from every
+ * .btn variant in @layer components. Buttons rendered as bare text: no fill on
+ * Upload file, no green on a selected toggle, no frame anywhere.
+ *
+ * It survived unnoticed for a long time because .btn was originally unlayered
+ * too and simply came later in this file, so it won on source order. Moving
+ * .btn into a layer to fix an unrelated display bug is what let this reset
+ * start winning. Layered now, so the order is base, then components, then
+ * utilities — which is what everything here already assumed. */
+@layer base {
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+}
 
 /* Scrollbars — Spotify keeps them subtle and only on hover */
 .scroll-y { overflow-y: auto; scrollbar-width: thin; scrollbar-color: transparent transparent; }
@@ -425,11 +439,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .btn-subtle { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
   .btn-subtle:hover { background: var(--surface-3); border-color: var(--line-strong); }
 
-  /* Selected state for anything that behaves as a choice rather than a command. */
+  /* Selected, while the section it belongs to is on screen. */
   .btn-selected {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--on-accent);
+    font-weight: 700;
+  }
+
+  /* Selected, once that section has scrolled away.
+   *
+   * The green is an emphasis on the choice you just made, and emphasis is only
+   * worth spending while you are looking at it. Off screen it settles back to
+   * the panel's own colours — but it still has to say which option is chosen,
+   * because you will scroll back to it. So the fill goes quiet and the state
+   * is carried by a strong edge and the bold weight instead. Dropping the
+   * indication entirely would trade one bug for a worse one. */
+  .btn-selected-quiet {
+    background: var(--surface-3);
+    border-color: var(--line-strong);
+    color: var(--ink);
     font-weight: 700;
   }
 

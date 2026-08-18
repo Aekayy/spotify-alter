@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { WebAlterScreen, WebBrowseScreen, WEB_H, WEB_W } from './mockups/WebScreens'
 import { cn } from '@/lib/cn'
+import { useInView } from './useInView'
 
 /** Browser chrome, sized so the 1440 x 900 screen inside scales cleanly. */
 function BrowserFrame({ scale, children }: { scale: number; children: React.ReactNode }) {
@@ -48,6 +49,7 @@ const VIEWS = [
  */
 export function WebBand() {
   const [i, setI] = useState(0)
+  const { ref: bandRef, inView } = useInView<HTMLDivElement>()
   const v = VIEWS[i]
 
   return (
@@ -75,7 +77,7 @@ export function WebBand() {
             moves inside the groove rather than an isolated button lighting up.
             The label below says so outright, because a control that has to be
             worked out is a control that has already failed. */}
-        <div className="mb-8">
+        <div ref={bandRef} className="mb-8">
           <div
             role="tablist"
             aria-label="Desktop views"
@@ -108,7 +110,9 @@ export function WebBand() {
                   // active filter, and --on-accent is the label colour already
                   // proven against it on both themes.
                   k === i
-                    ? 'bg-(--accent) font-bold text-(--on-accent) shadow-[0_1px_2px_rgba(0,0,0,0.18)]'
+                    ? inView
+                      ? 'bg-(--accent) font-bold text-(--on-accent) shadow-[0_1px_2px_rgba(0,0,0,0.18)]'
+                      : 'bg-(--surface-3) font-bold text-(--ink) shadow-[0_1px_2px_rgba(0,0,0,0.12)]'
                     : 'font-semibold text-(--ink-muted) hover:text-(--ink)',
                 )}
               >

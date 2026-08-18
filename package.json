@@ -15,7 +15,7 @@
     "build:standalone": "vite build -c vite.standalone.config.ts --outDir dist-standalone && node tools/make-standalone.mjs",
     "worklet": "node tools/build-worklet.mjs",
     "prebuild": "node tools/build-worklet.mjs",
-    "test:visual": "npm run build && node tools/theme-test.mjs"
+    "test:visual": "npm run build && node tools/theme-test.mjs && node tools/cascade-test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

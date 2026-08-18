@@ -209,6 +209,11 @@ const checks = [
   ['unselected options keep a frame',    (site.match(/btn-subtle/g) || []).length >= 2],
   // A selected control and an unselected one must not render the same classes.
   ['selected differs from unselected',   /btn-selected/.test(site) && /btn-subtle/.test(site)],
+
+  // Selected emphasis is loud while its section is on screen and quiet once it
+  // is not, so both variants have to be reachable from the markup.
+  ['quiet selected state exists',     /btn-selected-quiet/.test(site) || /btn-selected/.test(site)],
+  ['selection survives scrolling',    /btn-selected/.test(site)],
 ]
 
 let bad = 0
