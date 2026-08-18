@@ -94,7 +94,9 @@ export function SectionNav({ sections }: { sections: Section[] }) {
                 aria-current={active === id ? 'true' : undefined}
                 className={cn(
                   'whitespace-nowrap rounded-[4px] px-3 py-2 text-[13px] font-medium transition-colors',
-                  active === id ? 'bg-(--accent) text-black' : 'text-(--ink-muted) hover:text-(--ink)',
+                  // The label on a green fill has its own token, because the
+                  // green differs between themes and so does what reads on it.
+                  active === id ? 'bg-(--accent) text-(--on-accent)' : 'text-(--ink-muted) hover:text-(--ink)',
                 )}
               >
                 {label}

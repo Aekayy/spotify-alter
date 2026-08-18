@@ -55,7 +55,19 @@ export function Hero() {
   return (
     <section id="top" className="pt-4 md:pt-6">
       <div className="shell">
+        {/*
+          Scoped dark, and it has to be.
+
+          This card is a photograph under a heavy dark scrim, so it is a dark
+          surface in both themes — the picture does not get lighter because the
+          page did. When the site was retokenised, the headline's text-white
+          became text-(--ink), which is right everywhere except here: in light
+          mode it resolved to near black and put black type on a black scrim.
+          Declaring the subtree dark makes --ink white inside it, which is what
+          everything sitting on this image needs to be.
+        */}
         <div
+          data-theme="dark"
           className="relative isolate overflow-hidden rounded-[8px]"
           style={{ minHeight: 560 }}
           onMouseEnter={() => setPaused(true)}

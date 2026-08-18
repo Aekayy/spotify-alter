@@ -156,7 +156,7 @@ export function TryIt() {
                 className="mb-1 flex h-3 cursor-pointer items-center"
               >
                 <div className="h-1 w-full overflow-hidden rounded-full bg-(--surface-3)">
-                  <div className="h-full bg-white" style={{ width: `${pct * 100}%` }} />
+                  <div className="h-full bg-(--ink)" style={{ width: `${pct * 100}%` }} />
                 </div>
               </div>
               <div className="t-caption mb-6 flex justify-between tabular-nums text-(--ink-muted)">

@@ -251,7 +251,7 @@ export function DesignSystemBoard() {
           <div className="flex flex-wrap gap-2">
             {SWATCHES.map(([hex, name, use]) => (
               <span key={name} className="flex items-center gap-2.5 rounded-[3px] border border-(--line) bg-(--note) py-2 pl-2 pr-3">
-                <span className="h-7 w-7 shrink-0 rounded-[2px] border border-white/10" style={{ background: hex }} />
+                <span className="h-7 w-7 shrink-0 rounded-[2px] border border-(--line-strong)" style={{ background: hex }} />
                 <span>
                   <span className="block text-[12px] font-semibold text-(--ink)">{name}</span>
                   <span className="block text-[11px] text-(--ink-muted)">{use}</span>

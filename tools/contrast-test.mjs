@@ -64,6 +64,44 @@ for (const file of walk(join(root, 'src', 'site'))) {
       verdict: ok ? 'exempt (declared dark)' : 'IGNORES THE THEME',
     })
   }
+
+  // Literal white and black are the same hazard as a literal hex, and easier
+  // to overlook because they read as neutral rather than as a colour. The seek
+  // bar's played portion was bg-white, which is a white bar on a white panel.
+  for (const m of src.matchAll(/\b(bg|text|border|ring|divide)-(white|black)(\/\d+)?\b/g)) {
+    const [found] = m
+    const line = src.slice(0, m.index).split('\n').length
+    const ok = isMockup || declaresDark
+    if (!ok) failed++
+    rows.push({
+      file: `${rel}:${line}`,
+      found,
+      verdict: ok ? 'exempt (declared dark)' : 'IGNORES THE THEME',
+    })
+  }
+
+  // Inline backgrounds are the same hazard wearing different clothes, and this
+  // is how the hero slipped through. Its scrim is a gradient in a style prop —
+  // no bracket class anywhere — so the check above never saw it, while the
+  // headline on top of it was being coloured by a token that had no idea it
+  // was sitting on a photograph.
+  for (const m of src.matchAll(/background(?:Image|Color)?:\s*['"`]([^'"`]*(?:rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})[^'"`]*)/g)) {
+    const value = m[1]
+    // Colours interpolated from data are the component's own subject matter.
+    if (value.includes('${')) continue
+    const dark = [...value.matchAll(/rgba?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g)]
+      .some(([, r, g, b]) => (Number(r) + Number(g) + Number(b)) / 3 < 90)
+    if (!dark) continue
+
+    const line = src.slice(0, m.index).split('\n').length
+    const ok = isMockup || declaresDark
+    if (!ok) failed++
+    rows.push({
+      file: `${rel}:${line}`,
+      found: `inline dark background`,
+      verdict: ok ? 'exempt (declared dark)' : 'IGNORES THE THEME',
+    })
+  }
 }
 
 // The base layer is easy to forget: it is written once and never looked at
