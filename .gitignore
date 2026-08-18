@@ -14,3 +14,4 @@ tools/shots
 
 # TypeScript incremental build state, regenerated on every build
 *.tsbuildinfo
+dist-standalone

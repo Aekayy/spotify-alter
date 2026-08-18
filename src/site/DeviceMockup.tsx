@@ -23,7 +23,7 @@ export function PhoneMockup({
             style={{ backgroundImage: `linear-gradient(180deg, ${track.cover[0]}88, ${track.cover[1]}22 45%, transparent)` }}
           />
           {/* dynamic island */}
-          <div className="absolute left-1/2 top-[11px] z-10 h-[34px] w-[124px] -translate-x-1/2 rounded-full bg-black" />
+          <div className="absolute left-1/2 top-[11px] z-10 h-[34px] w-[124px] -translate-x-1/2 rounded-full bg-(--page)" />
 
           <div className="relative flex h-full flex-col px-6 pb-8 pt-[62px]">
             <div className="mb-8 text-center">
@@ -35,7 +35,7 @@ export function PhoneMockup({
 
             <Cover from={track.cover[0]} to={track.cover[1]} src={track.art} rounded="sm" shadow className="mb-9 aspect-square w-full">
               {altered && (
-                <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1">
+                <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-(--page)/65 px-2.5 py-1">
                   <Sparkle size={12} className="text-(--color-accent)" />
                   <span className="text-[10px] font-bold uppercase tracking-[0.08em]">Your version</span>
                 </div>
@@ -66,13 +66,13 @@ export function PhoneMockup({
             )}
 
             <div className="mb-7 flex items-center justify-between">
-              <SkipBack size={28} className="text-white" />
-              <SkipBack size={30} className="text-white" />
+              <SkipBack size={28} className="text-(--ink)" />
+              <SkipBack size={30} className="text-(--ink)" />
               <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-black">
                 {altered ? <Pause size={26} /> : <Play size={26} className="ml-[2px]" />}
               </span>
-              <SkipFwd size={30} className="text-white" />
-              <SkipFwd size={28} className="text-white" />
+              <SkipFwd size={30} className="text-(--ink)" />
+              <SkipFwd size={28} className="text-(--ink)" />
             </div>
 
             <div className="mt-auto flex items-center gap-3 rounded-[8px] bg-(--color-surface-control) px-4 py-3.5">

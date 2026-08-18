@@ -10,13 +10,13 @@ function BrowserFrame({ scale, children }: { scale: number; children: React.Reac
   const w = Math.round(WEB_W * scale)
   const h = Math.round(WEB_H * scale)
   return (
-    <div className="overflow-hidden rounded-[8px] bg-[#0a0a0a] ring-1 ring-white/10" style={{ width: w }}>
-      <div className="flex items-center gap-2 bg-[#1a1a1a] px-3 py-2.5">
+    <div data-theme="dark" className="overflow-hidden rounded-[8px] bg-[#0a0a0a] ring-1 ring-white/10 text-(--ink)" style={{ width: w }}>
+      <div className="flex items-center gap-2 bg-(--surface) px-3 py-2.5">
         {['#ff5f57', '#febc2e', '#28c840'].map((c) => (
           <span key={c} className="h-[10px] w-[10px] rounded-full" style={{ background: c }} />
         ))}
-        <span className="ml-3 flex h-6 flex-1 items-center rounded-[4px] bg-[#242424] px-3">
-          <span className="t-caption text-[#a7a7a7]">open.spotify.com</span>
+        <span className="ml-3 flex h-6 flex-1 items-center rounded-[4px] bg-(--surface-2) px-3">
+          <span className="t-caption text-(--ink-muted)">open.spotify.com</span>
         </span>
       </div>
       <div className="relative overflow-hidden" style={{ width: w, height: h }}>
@@ -46,13 +46,13 @@ export function Showcase() {
             underneath started at the page margin, so the section had three
             different left edges stacked on top of each other. */}
         <div className="mb-10 max-w-[54ch]">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
             Around the world
           </p>
-          <h2 className="t-heading-sm mb-3 max-w-[20ch] text-white">
+          <h2 className="t-heading-sm mb-3 max-w-[20ch] text-(--ink)">
             Play it the way someone in Seoul does
           </h2>
-          <p className="t-body max-w-[46ch] text-[#a7a7a7]">
+          <p className="t-body max-w-[46ch] text-(--ink-muted)">
             Versions saved by listeners anywhere show up in browse. Same recording, their
             settings, your copy of the track.
           </p>
@@ -62,7 +62,7 @@ export function Showcase() {
           <div className="hidden xl:block"><BrowserFrame scale={0.6}><WebBrowseScreen /></BrowserFrame></div>
           <div className="hidden lg:block xl:hidden"><BrowserFrame scale={0.48}><WebBrowseScreen /></BrowserFrame></div>
           <div className="hidden sm:block lg:hidden"><BrowserFrame scale={0.38}><WebBrowseScreen /></BrowserFrame></div>
-          <div className="sm:hidden"><BrowserFrame scale={0.26}><WebBrowseScreen /></BrowserFrame></div>
+          <div className="sm:hidden"><BrowserFrame scale={0.23}><WebBrowseScreen /></BrowserFrame></div>
         </div>
 
         {/* ── the library, phone left, copy and recent saves right ── */}
@@ -72,11 +72,11 @@ export function Showcase() {
           </div>
 
           <div>
-            <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+            <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
               Your library
             </p>
-            <h3 className="t-heading-sm max-w-[18ch] text-white">Everything you keep, in one place</h3>
-            <p className="t-body mt-5 max-w-[42ch] text-[#a7a7a7]">
+            <h3 className="t-heading-sm max-w-[18ch] text-(--ink)">Everything you keep, in one place</h3>
+            <p className="t-body mt-5 max-w-[42ch] text-(--ink-muted)">
               Saved versions sit alongside your playlists. Open one and it plays your way.
               Switch back to the original whenever you like.
             </p>
@@ -86,11 +86,11 @@ export function Showcase() {
               {recent.map((v) => {
                 const t = TRACKS.find((x) => x.id === v.trackId) ?? TRACKS[0]
                 return (
-                  <div key={v.id} className="flex items-center gap-3 rounded-[4px] border border-[#282828] bg-[#181818] p-3">
+                  <div key={v.id} className="flex items-center gap-3 rounded-[4px] border border-(--line) bg-(--surface) p-3">
                     <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} alt="" rounded="xs" className="h-12 w-12 shrink-0" />
                     <span className="min-w-0">
-                      <span className="t-body-sm block truncate font-semibold text-white">{v.name}</span>
-                      <span className="t-caption block truncate text-[#a7a7a7]">{describe(v.settings)}</span>
+                      <span className="t-body-sm block truncate font-semibold text-(--ink)">{v.name}</span>
+                      <span className="t-caption block truncate text-(--ink-muted)">{describe(v.settings)}</span>
                     </span>
                   </div>
                 )
@@ -99,7 +99,7 @@ export function Showcase() {
 
             <button
               onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn btn-white btn-lg mt-8"
+              className="btn btn-invert btn-lg mt-8"
             >
               Make one of your own
             </button>

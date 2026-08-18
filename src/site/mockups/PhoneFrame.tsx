@@ -47,7 +47,10 @@ export function PhoneFrame({ children, scale = 0.62, className = '' }: Props) {
   )
 
   return (
-    <div className={`relative shrink-0 ${className}`} style={{ width: bodyW, height: bodyH }}>
+    // Marked dark regardless of the page theme. The screen inside is the
+    // Spotify app, and the Spotify app is dark; rendering it light would be a
+    // mockup of something that does not exist.
+    <div data-theme="dark" className={`relative shrink-0 text-(--ink) ${className}`} style={{ width: bodyW, height: bodyH }}>
       {btn(168, 34, 'l')}   {/* action button */}
       {btn(228, 62, 'l')}   {/* volume up */}
       {btn(304, 62, 'l')}   {/* volume down */}

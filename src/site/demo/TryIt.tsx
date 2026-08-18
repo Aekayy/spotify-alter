@@ -3,7 +3,8 @@ import { useDemoContext } from './DemoContext'
 import { Spectrum } from '@/components/vibe/Spectrum'
 import { Cover } from '@/components/ui/Cover'
 import { PRESETS } from '@/audio/presets'
-import { Close, Pause, Play, Undo } from '@/components/Icons'
+import { settingsEqual } from '@/audio/types'
+import { Check, Close, Pause, Play, Undo } from '@/components/Icons'
 import { mmss, signed } from '@/lib/format'
 import { cn } from '@/lib/cn'
 
@@ -16,17 +17,17 @@ function Slider({
   return (
     <label className="block">
       <span className="mb-2 flex items-baseline justify-between">
-        <span className="t-caption font-semibold uppercase tracking-[0.1em] text-[#a7a7a7]">{label}</span>
-        <span className="t-body-sm font-semibold tabular-nums text-white">{format(value)}</span>
+        <span className="t-caption font-semibold uppercase tracking-[0.1em] text-(--ink-muted)">{label}</span>
+        <span className="t-body-sm font-semibold tabular-nums text-(--ink)">{format(value)}</span>
       </span>
       <input
         type="range" min={min} max={max} step={step} value={value} aria-label={label}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1 w-full cursor-pointer appearance-none rounded-full bg-[#333333]
+        className="h-1 w-full cursor-pointer appearance-none rounded-full bg-(--surface-3)
                    [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none
-                   [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white
+                   [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-(--ink)
                    [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full
-                   [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white"
+                   [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-(--ink)"
       />
     </label>
   )
@@ -47,13 +48,13 @@ export function TryIt() {
   return (
     <section id="try" className="scroll-mt-20 py-16 md:py-[64px]">
       <div className="shell">
-        <p className="t-caption mb-4 text-center font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+        <p className="t-caption mb-4 text-center font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
           Try it
         </p>
-        <h2 className="t-heading-sm mx-auto mb-3 max-w-[24ch] text-center text-white">
+        <h2 className="t-heading-sm mx-auto mb-3 max-w-[24ch] text-center text-(--ink)">
           Hear it for yourself
         </h2>
-        <p className="t-body mx-auto mb-9 max-w-[46ch] text-center text-[#a7a7a7]">
+        <p className="t-body mx-auto mb-9 max-w-[46ch] text-center text-(--ink-muted)">
           Bring a track from your device, or use one of ours. No account, nothing to install.
         </p>
 
@@ -67,7 +68,7 @@ export function TryIt() {
           }}
           className={cn(
             'mx-auto flex max-w-[560px] flex-col items-center gap-4 rounded-[4px] border border-dashed px-6 py-8 transition-colors',
-            dragging ? 'border-[#1ed760] bg-[#0d3a1e]' : 'border-[#333333]',
+            dragging ? 'border-(--accent) bg-(--accent)/10' : 'border-(--line-strong)',
           )}
         >
           <input
@@ -75,27 +76,27 @@ export function TryIt() {
             accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) d.pickFile(f); e.target.value = '' }}
           />
-          <button onClick={() => inputRef.current?.click()} className="btn btn-white btn-lg">
+          <button onClick={() => inputRef.current?.click()} className="btn btn-invert btn-lg">
             {dragging ? 'Drop it here' : 'Upload file'}
           </button>
-          <p className="t-body-sm text-center text-[#a7a7a7]">
+          <p className="t-body-sm text-center text-(--ink-muted)">
             MP3, M4A, WAV, FLAC or OGG. Up to 25 MB.
           </p>
-          <p className="t-caption text-center text-[#a7a7a7]">
+          <p className="t-caption text-center text-(--ink-muted)">
             Your file stays on your device. Nothing is uploaded.
           </p>
         </div>
 
         {d.error && (
-          <div className="mx-auto mt-4 flex max-w-[560px] items-start justify-between gap-3 rounded-[4px] bg-[#3a0d12] px-4 py-3">
-            <p className="t-body-sm text-[#ff9a9a]">{d.error}</p>
-            <button onClick={d.dismissError} aria-label="Dismiss" className="shrink-0 text-[#ff9a9a] hover:text-white">
+          <div className="mx-auto mt-4 flex max-w-[560px] items-start justify-between gap-3 rounded-[4px] bg-(--danger-bg) px-4 py-3">
+            <p className="t-body-sm text-(--danger-ink)">{d.error}</p>
+            <button onClick={d.dismissError} aria-label="Dismiss" className="shrink-0 text-(--danger-ink) hover:text-(--ink)">
               <Close size={14} />
             </button>
           </div>
         )}
 
-        <p className="t-body-sm mt-8 text-center text-[#a7a7a7]">
+        <p className="t-body-sm mt-8 text-center text-(--ink-muted)">
           Or pick one of ours
         </p>
 
@@ -107,35 +108,35 @@ export function TryIt() {
               <button key={t.id} onClick={() => d.pickSample(t.id)} className="group text-left">
                 <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} alt={`${t.title} by ${t.artist}`}
                   rounded="xs" className="mb-4 aspect-square w-full" />
-                <div className={cn('t-body-sm truncate font-semibold', on ? 'text-[#1ed760]' : 'text-white')}>
+                <div className={cn('t-body-sm truncate font-semibold', on ? 'text-(--accent-ink)' : 'text-(--ink)')}>
                   {t.title}
                 </div>
-                <div className="t-body-sm truncate text-[#a7a7a7]">{t.artist}</div>
+                <div className="t-body-sm truncate text-(--ink-muted)">{t.artist}</div>
               </button>
             )
           })}
         </div>
 
         {/* ── control panel ── */}
-        <div className="hairline mx-auto mt-10 max-w-[1200px] rounded-[4px] bg-[#181818]">
+        <div className="hairline mx-auto mt-10 max-w-[1200px] rounded-[4px] bg-(--surface)">
           <div className="grid lg:grid-cols-[1fr_1px_1fr]">
             <div className="flex flex-col p-6">
               <div className="mb-5 flex items-center gap-4">
                 <Cover from={d.track.cover[0]} to={d.track.cover[1]} src={d.track.art}
                   alt={`${d.track.title} by ${d.track.artist}`} rounded="xs" className="h-16 w-16 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <div className="t-body truncate font-semibold text-white">{d.track.title}</div>
-                  <div className="t-body-sm truncate text-[#a7a7a7]">{d.track.artist}</div>
+                  <div className="t-body truncate font-semibold text-(--ink)">{d.track.title}</div>
+                  <div className="t-body-sm truncate text-(--ink-muted)">{d.track.artist}</div>
                 </div>
                 <button
                   onClick={d.toggle}
                   disabled={d.loading}
                   aria-label={d.loading ? 'Loading' : d.playing ? 'Pause' : 'Play'}
-                  className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-[#121212] disabled:opacity-60"
+                  className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-(--ink) text-(--page) disabled:opacity-60"
                 >
-                  {!d.playing && !d.loading && <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/40" />}
+                  {!d.playing && !d.loading && <span className="absolute inset-0 animate-pulse-ring rounded-full bg-(--ink)/30" />}
                   {d.loading
-                    ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#121212]/25 border-t-[#121212]" />
+                    ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-(--page)/30 border-t-(--page)" />
                     : d.playing ? <Pause size={19} /> : <Play size={19} className="ml-[2px]" />}
                 </button>
               </div>
@@ -154,22 +155,22 @@ export function TryIt() {
                 }}
                 className="mb-1 flex h-3 cursor-pointer items-center"
               >
-                <div className="h-1 w-full overflow-hidden rounded-full bg-[#333333]">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-(--surface-3)">
                   <div className="h-full bg-white" style={{ width: `${pct * 100}%` }} />
                 </div>
               </div>
-              <div className="t-caption mb-6 flex justify-between tabular-nums text-[#a7a7a7]">
+              <div className="t-caption mb-6 flex justify-between tabular-nums text-(--ink-muted)">
                 <span>{mmss(d.time)}</span><span>{mmss(d.duration)}</span>
               </div>
 
-              <div className="mt-2 min-h-[190px] flex-1 rounded-[4px] bg-[#101010] p-4">
+              <div className="mt-2 min-h-[190px] flex-1 rounded-[4px] bg-(--page) p-4">
                 <Spectrum analyser={d.analyser} bars={56} className="opacity-85" />
               </div>
             </div>
 
-            <div className="hidden bg-[#282828] lg:block" />
+            <div className="hidden bg-(--surface-2) lg:block" />
 
-            <div className="border-t border-[#282828] p-6 lg:border-t-0">
+            <div className="border-t border-(--line) p-6 lg:border-t-0">
               <div className="mb-5 flex gap-2">
                 {(['original', 'yours'] as const).map((k) => (
                   <button
@@ -184,15 +185,27 @@ export function TryIt() {
                 ))}
               </div>
 
-              <div className="mb-6 flex flex-wrap gap-2">
-                {PRESETS.slice(0, 4).map((p) => (
-                  <button key={p.id} onClick={() => d.applyPreset(p.settings)}
-                    className="btn h-11 bg-[#282828] px-4 text-white hover:bg-[#333333]">
-                    {p.name}
-                  </button>
-                ))}
+              {/* A preset is shown as selected only while it is actually what
+                  you are hearing: the settings still match it and the player
+                  is on your version rather than the original. Marking it any
+                  other way would claim something the audio does not support. */}
+              <div className="mb-6 flex flex-wrap items-center gap-2">
+                {PRESETS.slice(0, 4).map((p) => {
+                  const active = d.rendering === 'yours' && settingsEqual(p.settings, d.settings)
+                  return (
+                    <button
+                      key={p.id}
+                      onClick={() => d.applyPreset(p.settings)}
+                      aria-pressed={active}
+                      className={cn('btn h-11 px-4', active ? 'btn-selected' : 'btn-subtle')}
+                    >
+                      {active && <Check size={14} aria-hidden="true" />}
+                      {p.name}
+                    </button>
+                  )
+                })}
                 {d.touched && (
-                  <button onClick={d.reset} className="btn btn-ghost h-11">
+                  <button onClick={d.reset} className="btn btn-subtle h-11">
                     <Undo size={14} /> Reset
                   </button>
                 )}
@@ -207,7 +220,7 @@ export function TryIt() {
                   format={(v) => `${Math.round(v * 100)}%`} onChange={(reverb) => d.setSettings({ reverb })} />
               </div>
 
-              <p className="t-caption mt-5 text-[#a7a7a7]">
+              <p className="t-caption mt-5 text-(--ink-muted)">
                 Pitch and speed move independently. The full equaliser lives in the app.
               </p>
             </div>

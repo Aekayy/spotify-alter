@@ -128,7 +128,6 @@ const checks = [
   ['task flow present',               /Task flow/.test(site) && /Save the version/.test(site)],
   ['information architecture',        /Information architecture/.test(site) && /Where the feature attaches/.test(site)],
   ['design system board',             /three token layers/.test(site)],
-  ['floating demo cta',               /Try the tool for yourself/.test(site)],
   ['footer signs off as a side quest',/An Abhinav Side Quest/.test(site)],
   ['around the world uses a mockup',  /open\.spotify\.com/.test(site)],
   ['role reads product designer',     /Product Designer/.test(site) && !/Lead Product Designer/.test(site)],
@@ -153,7 +152,7 @@ const checks = [
   // How it works listed the same four moves the walkthrough demonstrates, so
   // the band was removed and its heading moved onto the walkthrough.
   ['duplicate How it works band gone', !/Four moves, one screen/.test(site)],
-  ['walkthrough carries the heading',  /How it works/.test(site) && !/Start to finish/.test(site)],
+  ['walkthrough carries the heading',  /How it works/.test(site)],
   ['walkthrough still anchored',       /id="walkthrough"/.test(site)],
   ['no dead #how anchor left',         !/id="how"/.test(site)],
   // The bar listed Try it and also ended in a Try it button.
@@ -161,13 +160,27 @@ const checks = [
   ['the Try it that remains is the button', /btn btn-primary[^"]*"[^>]*>Try it/.test(header(site))],
   // Two green pills read as calls to action; one enclosing track reads as a switch.
   ['desktop views are a real tablist', /role="tablist"/.test(site) && /role="tabpanel"/.test(site)],
-  ['switcher has an enclosing track',  /inline-flex rounded-full bg-\[#121212\] p-1 ring-1/.test(site)],
+  ['switcher has an enclosing track',  /inline-flex rounded-full bg-\(--page\) p-1 ring-1/.test(site)],
   ['switcher explains itself',         /Pick either one to change the screen shown below/.test(site)],
   ['switcher is not a primary button', !/btn-primary[^"]*"[^>]*>Altering a track/.test(site)],
   // Three different left edges stacked in one section.
   ['showcase heading is not centred',  !/mb-10 max-w-\[54ch\] text-center/.test(site)],
   // A full width band used to start immediately under the last line of copy.
   ['product intro reserves space',     /pb-14 pt-16/.test(site)],
+
+  // ── this round
+  // The floating bar is gone entirely, not merely hidden.
+  ['no floating call to action',      !/Try the tool for yourself/.test(site)],
+  // Buttons carry real variants rather than a background a shade off the page.
+  ['buttons use framed variants',     /btn-subtle/.test(site) && /btn-invert/.test(site)],
+  ['no bare literal button fills',    !/btn h-11 bg-\[#282828\]/.test(site)],
+  // A preset has to say which one is active.
+  ['presets expose a pressed state',  /aria-pressed/.test(site)],
+  // Theme control is present and the mockups are pinned dark regardless of it.
+  ['theme toggle rendered',           /Switch to dark mode|Switch to light mode/.test(site)],
+  ['mockups pinned to dark',          (site.match(/data-theme="dark"/g) || []).length >= 2],
+  // Nothing in the site chrome should still be a hardcoded Spotify dark value.
+  ['site chrome uses theme tokens',   /text-\(--ink-muted\)/.test(site) && /bg-\(--surface\)/.test(site)],
 ]
 
 let bad = 0

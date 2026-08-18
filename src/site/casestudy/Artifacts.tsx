@@ -17,10 +17,10 @@ type Tone = keyof typeof STICKY
 
 function Board({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <figure className="overflow-hidden rounded-[6px] border border-[#282828] bg-[#0f0f0f]">
-      <figcaption className="flex items-center gap-2 border-b border-[#282828] px-4 py-2.5">
-        <span className="h-2 w-2 rounded-full bg-[#1ed760]" />
-        <span className="t-caption font-semibold uppercase tracking-[0.1em] text-[#a7a7a7]">{label}</span>
+    <figure className="overflow-hidden rounded-[6px] border border-(--line) bg-(--canvas)">
+      <figcaption className="flex items-center gap-2 border-b border-(--line) px-4 py-2.5">
+        <span className="h-2 w-2 rounded-full bg-(--accent)" />
+        <span className="t-caption font-semibold uppercase tracking-[0.1em] text-(--ink-muted)">{label}</span>
       </figcaption>
       <div className="overflow-x-auto p-5">{children}</div>
     </figure>
@@ -57,14 +57,14 @@ export function AffinityMap() {
       <div className="grid min-w-[640px] grid-cols-4 gap-4">
         {CLUSTERS.map((c) => (
           <div key={c.title}>
-            <div className="t-caption mb-3 font-semibold text-white">{c.title}</div>
+            <div className="t-caption mb-3 font-semibold text-(--ink)">{c.title}</div>
             <div className="grid gap-2">
               {c.notes.map((n) => <Note key={n} tone={c.tone}>{n}</Note>)}
             </div>
           </div>
         ))}
       </div>
-      <p className="t-caption mt-5 text-[#a7a7a7]">
+      <p className="t-caption mt-5 text-(--ink-muted)">
         The fourth column is the one that changed the product. Nobody asked for more
         control. They asked to be sure they had not broken anything.
       </p>
@@ -98,7 +98,7 @@ export function JourneyMap() {
       <div className="min-w-[820px]">
         <div className="grid grid-cols-6 gap-3">
           {STAGES.map((s) => (
-            <div key={s.stage} className="t-caption font-semibold text-white">{s.stage}</div>
+            <div key={s.stage} className="t-caption font-semibold text-(--ink)">{s.stage}</div>
           ))}
         </div>
         <div className="mt-3 grid grid-cols-6 gap-3">
@@ -118,17 +118,17 @@ export function JourneyMap() {
                 style={{ left: `${x}%`, top: y, background: s.feeling >= 0 ? '#1ed760' : '#e0567c' }} />
             )
           })}
-          <span className="t-caption absolute left-0 top-0 text-[#a7a7a7]">Delighted</span>
-          <span className="t-caption absolute bottom-0 left-0 text-[#a7a7a7]">Frustrated</span>
+          <span className="t-caption absolute left-0 top-0 text-(--ink-muted)">Delighted</span>
+          <span className="t-caption absolute bottom-0 left-0 text-(--ink-muted)">Frustrated</span>
         </div>
 
         <div className="mt-3 grid grid-cols-6 gap-3">
           {STAGES.map((s) => (
-            <p key={s.stage} className="t-caption text-[#a7a7a7]">&ldquo;{s.thinking}&rdquo;</p>
+            <p key={s.stage} className="t-caption text-(--ink-muted)">&ldquo;{s.thinking}&rdquo;</p>
           ))}
         </div>
       </div>
-      <p className="t-caption mt-5 text-[#a7a7a7]">
+      <p className="t-caption mt-5 text-(--ink-muted)">
         The dip in the middle is the whole opportunity. Everything the feature does lives
         between stage two and stage four.
       </p>
@@ -140,14 +140,14 @@ export function JourneyMap() {
 export function TaskFlow() {
   const Step = ({ children, kind = 'step' }: { children: React.ReactNode; kind?: 'step' | 'decision' | 'end' }) => (
     <span className={`grid min-h-[52px] place-items-center px-3 py-2 text-center text-[12px] leading-tight ${
-      kind === 'decision' ? 'rounded-[3px] border border-[#7a5a20] bg-[#3a2a0d] text-[#ffd68a]'
-      : kind === 'end' ? 'rounded-full border border-[#1f6b5e] bg-[#0d2f2a] text-[#8ae0d0]'
-      : 'rounded-[3px] border border-[#333] bg-[#1a1a1a] text-white'}`}>
+      kind === 'decision' ? 'rounded-[3px] border border-(--amber-line) bg-(--amber-bg) text-(--amber-ink)'
+      : kind === 'end' ? 'rounded-full border border-(--teal-line) bg-(--teal-bg) text-(--teal-ink)'
+      : 'rounded-[3px] border border-(--line-strong) bg-(--surface) text-(--ink)'}`}>
       {children}
     </span>
   )
   const Arrow = () => (
-    <span className="grid place-items-center text-[#6a6a6a]" aria-hidden="true">→</span>
+    <span className="grid place-items-center text-(--ink-muted)" aria-hidden="true">→</span>
   )
 
   return (
@@ -166,9 +166,9 @@ export function TaskFlow() {
         </div>
         <div className="mt-2 grid gap-2" style={{ gridTemplateColumns: 'repeat(9, minmax(0,1fr))' }}>
           <span /><span /><span /><span />
-          <span className="t-caption text-center text-[#a7a7a7]">no, keep going</span>
+          <span className="t-caption text-center text-(--ink-muted)">no, keep going</span>
           <span /><span /><span />
-          <span className="t-caption text-center text-[#a7a7a7]">yes</span>
+          <span className="t-caption text-center text-(--ink-muted)">yes</span>
         </div>
         <div className="mt-2 grid items-stretch gap-2" style={{ gridTemplateColumns: 'repeat(9, minmax(0,1fr))' }}>
           <span /><span /><span /><span /><span /><span /><span />
@@ -180,7 +180,7 @@ export function TaskFlow() {
           <Step kind="end">In your library</Step>
         </div>
       </div>
-      <p className="t-caption mt-5 text-[#a7a7a7]">
+      <p className="t-caption mt-5 text-(--ink-muted)">
         Four steps from playing to kept. The original is reachable in one tap at every
         point, which is why no step is destructive.
       </p>
@@ -204,12 +204,12 @@ export function InfoArchitecture() {
         {TREE.map(([parent, children], i) => (
           <div key={parent} className="grid gap-2 sm:grid-cols-[200px_1fr] sm:items-start">
             <span className={`grid min-h-[40px] items-center rounded-[3px] px-3 text-[13px] font-semibold ${
-              i < 2 ? 'bg-[#0d3a1e] text-[#1ed760]' : 'bg-[#1a1a1a] text-white'}`}>
+              i < 2 ? 'bg-(--green-bg) text-(--accent-ink)' : 'bg-(--surface) text-(--ink)'}`}>
               {parent}
             </span>
             <div className="flex flex-wrap gap-2">
               {children.map((c) => (
-                <span key={c} className="rounded-[3px] border border-[#333] bg-[#141414] px-2.5 py-2 text-[12px] text-[#a7a7a7]">
+                <span key={c} className="rounded-[3px] border border-(--line-strong) bg-(--note) px-2.5 py-2 text-[12px] text-(--ink-muted)">
                   {c}
                 </span>
               ))}
@@ -217,7 +217,7 @@ export function InfoArchitecture() {
           </div>
         ))}
       </div>
-      <p className="t-caption mt-5 text-[#a7a7a7]">
+      <p className="t-caption mt-5 text-(--ink-muted)">
         Green nodes are new. Everything else already exists in Spotify, which is the point:
         the feature attaches to the app rather than sitting beside it.
       </p>
@@ -247,32 +247,32 @@ export function DesignSystemBoard() {
     <Board label="Design system · three token layers, twelve components">
       <div className="grid min-w-[620px] gap-6">
         <div>
-          <div className="t-caption mb-3 font-semibold text-white">Tokens</div>
+          <div className="t-caption mb-3 font-semibold text-(--ink)">Tokens</div>
           <div className="flex flex-wrap gap-2">
             {SWATCHES.map(([hex, name, use]) => (
-              <span key={name} className="flex items-center gap-2.5 rounded-[3px] border border-[#282828] bg-[#141414] py-2 pl-2 pr-3">
+              <span key={name} className="flex items-center gap-2.5 rounded-[3px] border border-(--line) bg-(--note) py-2 pl-2 pr-3">
                 <span className="h-7 w-7 shrink-0 rounded-[2px] border border-white/10" style={{ background: hex }} />
                 <span>
-                  <span className="block text-[12px] font-semibold text-white">{name}</span>
-                  <span className="block text-[11px] text-[#a7a7a7]">{use}</span>
+                  <span className="block text-[12px] font-semibold text-(--ink)">{name}</span>
+                  <span className="block text-[11px] text-(--ink-muted)">{use}</span>
                 </span>
               </span>
             ))}
           </div>
         </div>
         <div>
-          <div className="t-caption mb-3 font-semibold text-white">Components</div>
+          <div className="t-caption mb-3 font-semibold text-(--ink)">Components</div>
           <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {COMPONENTS.map(([n, d]) => (
-              <span key={n} className="rounded-[3px] border border-[#282828] bg-[#141414] px-3 py-2.5">
-                <span className="block text-[12px] font-semibold text-white">{n}</span>
-                <span className="block text-[11px] text-[#a7a7a7]">{d}</span>
+              <span key={n} className="rounded-[3px] border border-(--line) bg-(--note) px-3 py-2.5">
+                <span className="block text-[12px] font-semibold text-(--ink)">{n}</span>
+                <span className="block text-[11px] text-(--ink-muted)">{d}</span>
               </span>
             ))}
           </div>
         </div>
       </div>
-      <p className="t-caption mt-5 text-[#a7a7a7]">
+      <p className="t-caption mt-5 text-(--ink-muted)">
         Primitive, semantic, then scale. No component references a raw colour, which is how
         light and dark come from one set of parts.
       </p>

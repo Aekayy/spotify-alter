@@ -14,12 +14,12 @@ export function Product({ children }: { children: ReactNode }) {
           with its own background and border, and with no space reserved here
           that band started immediately under the last line of this paragraph,
           so the two frames read as one overlapping the other. */}
-      <div className="shell border-t border-[#282828] pb-14 pt-16 md:pb-16 md:pt-20">
-        <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+      <div className="shell border-t border-(--line) pb-14 pt-16 md:pb-16 md:pt-20">
+        <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
           The product
         </p>
-        <h2 className="t-heading max-w-[20ch] text-white">What actually got built</h2>
-        <p className="t-body mt-5 max-w-[50ch] text-[#a7a7a7]">
+        <h2 className="t-heading max-w-[20ch] text-(--ink)">What actually got built</h2>
+        <p className="t-body mt-5 max-w-[50ch] text-(--ink-muted)">
           The flow end to end, on the phone and on the desktop, and the case for why a
           rights holder should be comfortable with any of it.
         </p>

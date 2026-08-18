@@ -2,7 +2,6 @@ import { Nav } from './Nav'
 import { Hero } from './Hero'
 import { TryIt } from './demo/TryIt'
 import { DemoProvider } from './demo/DemoContext'
-import { FloatingCta } from './FloatingCta'
 import { Product } from './Product'
 import { Showcase } from './Showcase'
 import { ForArtists } from './ForArtists'
@@ -23,7 +22,7 @@ import { Footer } from './Footer'
 export default function Site() {
   return (
     <DemoProvider>
-    <div className="min-h-dvh bg-[#121212]">
+    <div className="min-h-dvh bg-(--page) text-(--ink)">
       <Nav />
       <main>
         <Hero />
@@ -37,7 +36,6 @@ export default function Site() {
           <ForArtists />
         </Product>
       </main>
-      <FloatingCta />
       <Footer />
     </div>
     </DemoProvider>

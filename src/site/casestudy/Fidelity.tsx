@@ -16,7 +16,7 @@ const g = (w: string, h: number, r = 3) =>
 /** Boxes and rules only. No copy, no colour, no decisions about either. */
 export function WireframeScreen({ variant }: { variant: 'player' | 'sheet' }) {
   return (
-    <div className="h-full w-full bg-[#141414] p-5 pt-14">
+    <div className="h-full w-full bg-(--note) p-5 pt-14">
       {variant === 'player' ? (
         <div className="flex h-full flex-col gap-5">
           <div className="mx-auto" style={g('60%', 10)} />
@@ -75,7 +75,7 @@ export function MobileFidelity({ variant = 'sheet' }: { variant?: 'player' | 'sh
       {screens.map((s, i) => (
         <figure key={LABELS[i]} className="flex flex-col items-center">
           <PhoneFrame scale={0.32}>{s}</PhoneFrame>
-          <figcaption className="t-caption mt-4 font-semibold uppercase tracking-[0.1em] text-[#a7a7a7]">
+          <figcaption className="t-caption mt-4 font-semibold uppercase tracking-[0.1em] text-(--ink-muted)">
             {LABELS[i]}
           </figcaption>
         </figure>
@@ -87,14 +87,14 @@ export function MobileFidelity({ variant = 'sheet' }: { variant?: 'player' | 'sh
 /** A minimal browser chrome, so the desktop artifacts read as desktop. */
 function BrowserFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full overflow-hidden rounded-[6px] bg-black ring-1 ring-white/10">
-      <div className="flex items-center gap-1.5 bg-[#1a1a1a] px-3 py-2">
+    <div className="w-full overflow-hidden rounded-[6px] bg-(--page) ring-1 ring-white/10">
+      <div className="flex items-center gap-1.5 bg-(--surface) px-3 py-2">
         {['#3e3e3e', '#3e3e3e', '#3e3e3e'].map((c, i) => (
           <span key={i} className="h-2 w-2 rounded-full" style={{ background: c }} />
         ))}
-        <span className="ml-3 h-3 flex-1 rounded-[2px] bg-[#242424]" />
+        <span className="ml-3 h-3 flex-1 rounded-[2px] bg-(--surface-2)" />
       </div>
-      <div className="aspect-[16/10] w-full bg-[#121212]">{children}</div>
+      <div className="aspect-[16/10] w-full bg-(--page)">{children}</div>
     </div>
   )
 }
@@ -139,7 +139,7 @@ export function DesktopFidelity() {
       {LABELS.map((label, i) => (
         <figure key={label}>
           <BrowserFrame><DesktopLayout fidelity={i as 0 | 1 | 2} /></BrowserFrame>
-          <figcaption className="t-caption mt-3 font-semibold uppercase tracking-[0.1em] text-[#a7a7a7]">
+          <figcaption className="t-caption mt-3 font-semibold uppercase tracking-[0.1em] text-(--ink-muted)">
             {label}
           </figcaption>
         </figure>

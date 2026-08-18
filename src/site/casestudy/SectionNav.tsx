@@ -58,22 +58,22 @@ export function SectionNav({ sections }: { sections: Section[] }) {
           inView ? 'translate-x-0 opacity-100' : 'pointer-events-none -translate-x-4 opacity-0',
         )}
       >
-        <p className="t-caption mb-3 pl-3 font-semibold uppercase tracking-[0.12em] text-[#a7a7a7]">
+        <p className="t-caption mb-3 pl-3 font-semibold uppercase tracking-[0.12em] text-(--ink-muted)">
           Case study
         </p>
-        <ul className="border-l border-[#282828]">
+        <ul className="border-l border-(--line)">
           {sections.map(([id, label]) => {
             const on = active === id
             return (
               <li key={id} className="relative">
-                {on && <span aria-hidden="true" className="absolute -left-px top-0 h-full w-[2px] bg-[#1ed760]" />}
+                {on && <span aria-hidden="true" className="absolute -left-px top-0 h-full w-[2px] bg-(--accent)" />}
                 <button
                   onClick={() => go(id)}
                   tabIndex={inView ? 0 : -1}
                   aria-current={on ? 'true' : undefined}
                   className={cn(
                     'block w-full py-[7px] pl-3 pr-4 text-left text-[13px] transition-colors',
-                    on ? 'font-semibold text-white' : 'text-[#a7a7a7] hover:text-white',
+                    on ? 'font-semibold text-(--ink)' : 'text-(--ink-muted) hover:text-(--ink)',
                   )}
                 >
                   {label}
@@ -85,7 +85,7 @@ export function SectionNav({ sections }: { sections: Section[] }) {
       </nav>
 
       {/* inline strip, everything smaller */}
-      <nav aria-label="Case study sections" className="mt-12 border-y border-[#282828] py-3 xl:hidden">
+      <nav aria-label="Case study sections" className="mt-12 border-y border-(--line) py-3 xl:hidden">
         <ul className="no-scrollbar flex gap-1 overflow-x-auto">
           {sections.map(([id, label]) => (
             <li key={id}>
@@ -94,7 +94,7 @@ export function SectionNav({ sections }: { sections: Section[] }) {
                 aria-current={active === id ? 'true' : undefined}
                 className={cn(
                   'whitespace-nowrap rounded-[4px] px-3 py-2 text-[13px] font-medium transition-colors',
-                  active === id ? 'bg-[#1ed760] text-black' : 'text-[#a7a7a7] hover:text-white',
+                  active === id ? 'bg-(--accent) text-black' : 'text-(--ink-muted) hover:text-(--ink)',
                 )}
               >
                 {label}

@@ -72,18 +72,18 @@ const LEARNED = [
  */
 export function CaseStudy() {
   return (
-    <section id="case" className="scroll-mt-20 border-y border-[#282828] bg-[#0d0d0d] py-16 md:py-[64px]">
+    <section id="case" className="scroll-mt-20 border-y border-(--line) bg-[#0d0d0d] py-16 md:py-[64px]">
       <div className="shell">
 
         {/* ── intro ── */}
         <div className="max-w-[62ch]">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
             Case study
           </p>
-          <h2 className="t-heading text-white">
+          <h2 className="t-heading text-(--ink)">
             Turning a habit into a feature
           </h2>
-          <p className="t-body mt-6 text-[#a7a7a7]">
+          <p className="t-body mt-6 text-(--ink-muted)">
             {BRAND.full} began as one line in a notebook. People already slow songs down and
             speed them up, all over TikTok and Reels, then go back to Spotify to actually
             listen. What if the song could just sound that way here, and stay that way?
@@ -91,11 +91,11 @@ export function CaseStudy() {
           </p>
         </div>
 
-        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[#282828] pt-8 sm:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-(--line) pt-8 sm:grid-cols-4">
           {META.map(([k, v]) => (
             <div key={k}>
-              <dt className="t-caption font-semibold uppercase tracking-[0.1em] text-[#a7a7a7]">{k}</dt>
-              <dd className="t-body-sm mt-1.5 font-semibold text-white">{v}</dd>
+              <dt className="t-caption font-semibold uppercase tracking-[0.1em] text-(--ink-muted)">{k}</dt>
+              <dd className="t-body-sm mt-1.5 font-semibold text-(--ink)">{v}</dd>
             </div>
           ))}
         </dl>
@@ -105,10 +105,10 @@ export function CaseStudy() {
         {/* ── problem ── */}
         <div id="case-problem" className="mt-16 scroll-mt-24 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+            <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
               The problem
             </p>
-            <h3 className="t-heading-sm max-w-[20ch] text-white">
+            <h3 className="t-heading-sm max-w-[20ch] text-(--ink)">
               People already alter music. Somewhere else
             </h3>
           </div>
@@ -118,12 +118,12 @@ export function CaseStudy() {
               ['Every one of them is a re-upload', 'Which pays whoever uploaded it, not the artist who made it.'],
               ['Spotify already has the tools', 'An equaliser exists in settings. It is buried, global, and cannot be saved per song.'],
             ].map(([h, b]) => (
-              <div key={h} className="border-t border-[#282828] pt-4">
-                <div className="t-body font-semibold text-white">{h}</div>
-                <p className="t-body-sm mt-1.5 text-[#a7a7a7]">{b}</p>
+              <div key={h} className="border-t border-(--line) pt-4">
+                <div className="t-body font-semibold text-(--ink)">{h}</div>
+                <p className="t-body-sm mt-1.5 text-(--ink-muted)">{b}</p>
               </div>
             ))}
-            <p className="t-body mt-2 text-white">
+            <p className="t-body mt-2 text-(--ink)">
               The demand is proven. The plumbing is what is missing.
             </p>
           </div>
@@ -131,9 +131,9 @@ export function CaseStudy() {
 
         {/* ── research artifacts ── */}
         <div id="case-research" className="mt-16 scroll-mt-24">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">Research</p>
-          <h3 className="t-heading-sm mb-4 max-w-[24ch] text-white">Fourteen conversations, sixty notes</h3>
-          <p className="t-body mb-8 max-w-[52ch] text-[#a7a7a7]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">Research</p>
+          <h3 className="t-heading-sm mb-4 max-w-[24ch] text-(--ink)">Fourteen conversations, sixty notes</h3>
+          <p className="t-body mb-8 max-w-[52ch] text-(--ink-muted)">
             I spoke to people who already make slowed edits and people who had never heard of
             them. Grouping what they said is what turned a hunch into a brief.
           </p>
@@ -145,21 +145,21 @@ export function CaseStudy() {
         </div>
 
         {/* ── constraint ── */}
-        <div id="case-constraint" className="mt-16 scroll-mt-24 rounded-[4px] border border-[#282828] bg-[#121212] p-6 md:p-9">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+        <div id="case-constraint" className="mt-16 scroll-mt-24 rounded-[4px] border border-(--line) bg-(--page) p-6 md:p-9">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
             The constraint
           </p>
-          <h3 className="t-heading-sm max-w-[24ch] text-white">
+          <h3 className="t-heading-sm max-w-[24ch] text-(--ink)">
             The constraint that nearly killed it
           </h3>
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
-            <p className="t-body-sm text-[#a7a7a7]">
+            <p className="t-body-sm text-(--ink-muted)">
               Spotify does not let outside software touch the actual sound of a track, and it
               never will. That protection is what keeps the licensing deals in place. So this
               could never be a separate website sitting on top of Spotify. It has to be part
               of the Spotify app itself.
             </p>
-            <p className="t-body-sm text-[#a7a7a7]">
+            <p className="t-body-sm text-(--ink-muted)">
               At first that looked like the end of the idea. It turned out to be the making of
               it. If the feature lives inside the app, it never needs to copy anything, and if
               it never copies anything, the artist cannot lose out. Every decision after this
@@ -170,24 +170,24 @@ export function CaseStudy() {
 
         {/* ── decisions ── */}
         <div id="case-decisions" className="mt-16 scroll-mt-24">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
             Decisions
           </p>
-          <h3 className="t-heading-sm mb-10 max-w-[22ch] text-white">
+          <h3 className="t-heading-sm mb-10 max-w-[22ch] text-(--ink)">
             Five calls and what I rejected
           </h3>
 
           <div className="grid gap-0">
             {DECISIONS.map((d) => (
-              <div key={d.n} className="grid gap-3 border-t border-[#282828] py-6 lg:grid-cols-[3rem_1.1fr_1.4fr] lg:gap-8">
-                <div className="t-body-sm font-semibold tabular-nums text-[#1ed760]">{d.n}</div>
+              <div key={d.n} className="grid gap-3 border-t border-(--line) py-6 lg:grid-cols-[3rem_1.1fr_1.4fr] lg:gap-8">
+                <div className="t-body-sm font-semibold tabular-nums text-(--accent-ink)">{d.n}</div>
                 <div>
-                  <div className="t-body font-semibold text-white">{d.call}</div>
-                  <div className="t-body-sm mt-2 text-[#a7a7a7]">
+                  <div className="t-body font-semibold text-(--ink)">{d.call}</div>
+                  <div className="t-body-sm mt-2 text-(--ink-muted)">
                     Instead of: {d.instead}
                   </div>
                 </div>
-                <p className="t-body-sm text-[#a7a7a7]">{d.why}</p>
+                <p className="t-body-sm text-(--ink-muted)">{d.why}</p>
               </div>
             ))}
           </div>
@@ -195,9 +195,9 @@ export function CaseStudy() {
 
         {/* ── architecture and flow ── */}
         <div id="case-ia" className="mt-16 scroll-mt-24">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">Architecture</p>
-          <h3 className="t-heading-sm mb-4 max-w-[26ch] text-white">Where the feature attaches</h3>
-          <p className="t-body mb-8 max-w-[52ch] text-[#a7a7a7]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">Architecture</p>
+          <h3 className="t-heading-sm mb-4 max-w-[26ch] text-(--ink)">Where the feature attaches</h3>
+          <p className="t-body mb-8 max-w-[52ch] text-(--ink-muted)">
             The hardest part was not adding screens. It was finding the two places this could
             live without asking anyone to learn a new part of the app.
           </p>
@@ -210,25 +210,25 @@ export function CaseStudy() {
 
         {/* ── process ── */}
         <div id="case-process" className="mt-16 scroll-mt-24">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
             The process
           </p>
-          <h3 className="t-heading-sm mb-4 max-w-[26ch] text-white">
+          <h3 className="t-heading-sm mb-4 max-w-[26ch] text-(--ink)">
             Grey boxes first, colour last
           </h3>
-          <p className="t-body mb-10 max-w-[52ch] text-[#a7a7a7]">
+          <p className="t-body mb-10 max-w-[52ch] text-(--ink-muted)">
             Every screen went through the same three passes. Wireframes to argue about
             placement, greyscale to check the hierarchy survives without colour, then
             production tokens.
           </p>
 
-          <div className="mb-4 t-caption font-semibold uppercase tracking-[0.1em] text-white">Mobile</div>
+          <div className="mb-4 t-caption font-semibold uppercase tracking-[0.1em] text-(--ink)">Mobile</div>
           <MobileFidelity variant="sheet" />
 
-          <div className="mb-4 mt-14 t-caption font-semibold uppercase tracking-[0.1em] text-white">Desktop</div>
+          <div className="mb-4 mt-14 t-caption font-semibold uppercase tracking-[0.1em] text-(--ink)">Desktop</div>
           <DesktopFidelity />
 
-          <p className="t-body-sm mt-8 max-w-[60ch] text-[#a7a7a7]">
+          <p className="t-body-sm mt-8 max-w-[60ch] text-(--ink-muted)">
             The greyscale pass is the one that earns its keep. If a screen only works because
             something is green, it does not work. Two screens failed that test and were
             rebuilt before any colour went near them.
@@ -237,9 +237,9 @@ export function CaseStudy() {
 
         {/* ── design system ── */}
         <div id="case-system" className="mt-16 scroll-mt-24">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">Design system</p>
-          <h3 className="t-heading-sm mb-4 max-w-[24ch] text-white">One set of parts, two densities</h3>
-          <p className="t-body mb-8 max-w-[52ch] text-[#a7a7a7]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">Design system</p>
+          <h3 className="t-heading-sm mb-4 max-w-[24ch] text-(--ink)">One set of parts, two densities</h3>
+          <p className="t-body mb-8 max-w-[52ch] text-(--ink-muted)">
             Mobile and desktop are the same components at different sizes. Nothing in the
             build refers to a raw colour, so a token change moves both at once.
           </p>
@@ -247,22 +247,22 @@ export function CaseStudy() {
         </div>
 
         {/* ── outro ── */}
-        <div id="case-outro" className="mt-16 scroll-mt-24 border-t border-[#282828] pt-12">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+        <div id="case-outro" className="mt-16 scroll-mt-24 border-t border-(--line) pt-12">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
             What I took from it
           </p>
-          <h3 className="t-heading-sm mb-10 max-w-[22ch] text-white">Three things I did not expect</h3>
+          <h3 className="t-heading-sm mb-10 max-w-[22ch] text-(--ink)">Three things I did not expect</h3>
 
           <div className="grid gap-8 sm:grid-cols-3">
             {LEARNED.map(([h, b]) => (
               <div key={h}>
-                <div className="t-body font-semibold text-white">{h}</div>
-                <p className="t-body-sm mt-2 text-[#a7a7a7]">{b}</p>
+                <div className="t-body font-semibold text-(--ink)">{h}</div>
+                <p className="t-body-sm mt-2 text-(--ink-muted)">{b}</p>
               </div>
             ))}
           </div>
 
-          <p className="t-body mt-12 max-w-[58ch] text-[#a7a7a7]">
+          <p className="t-body mt-12 max-w-[58ch] text-(--ink-muted)">
             The best part was that this one refused to stay a mockup. Building it for real
             forced decisions the Figma file had let me dodge, and the first time I heard a
             track drop in key while the tempo stayed exactly where it was, the idea stopped

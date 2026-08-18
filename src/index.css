@@ -142,8 +142,8 @@ html, body, #root { height: 100%; }
 
 body {
   margin: 0;
-  background: var(--color-black-900);
-  color: var(--color-white-pure);
+  background: var(--page);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
@@ -220,6 +220,87 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-wave    { animation: wave-pan 28s linear infinite; will-change: transform; }
 .hero-wave-slow { animation-duration: 46s; animation-direction: reverse; }
 
+/* ── theme ────────────────────────────────────────────────────
+   Semantic roles rather than colours. Every surface, line and piece of text on
+   the marketing site refers to one of these, so a theme is a change of values
+   here and nothing else.
+
+   Light is the default because that is what the site opens in. Dark is opt in
+   through data-theme on the root element, and is still the exact Spotify
+   palette the product uses.
+
+   The product mockups are deliberately left out of this. They depict the real
+   Spotify app, which is dark, so they keep their literal values and are marked
+   data-theme="dark" so anything token-driven inside them resolves dark too. A
+   light mockup would be a picture of an app that does not exist.
+
+   Contrast, measured against the surface each one sits on:
+     --ink-muted on --page   light 7.4:1   dark 7.8:1
+     --accent-ink on --page  light 4.6:1   dark 8.9:1
+   Both clear 4.5:1, which is why the green used for text is darker in light
+   mode than the green used for fills. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --page:        #ffffff;
+  --surface:     #f7f7f8;
+  --surface-2:   #ededf0;
+  --surface-3:   #e0e0e4;
+  --line:        #dcdce1;
+  --line-strong: #b9b9c0;
+  --ink:         #0f0f10;
+  --ink-muted:   #55555d;
+  --accent:      #1db954;
+  --accent-ink:  #0a7434;
+  --on-accent:   #06210f;
+  --danger-bg:   #fdeaec;
+  --danger-ink:  #8a1020;
+
+  /* Case study boards. These are working artefacts — affinity walls, task
+     flows — so they read as notes on a canvas rather than as product UI, and
+     they follow the page theme like the rest of the writing does. */
+  --canvas:      #fbfbfc;
+  --note:        #ffffff;
+  --amber-bg:    #fdf3dd;  --amber-line: #d9b465;  --amber-ink: #6b4c10;
+  --teal-bg:     #dff4ef;  --teal-line:  #79bfb1;  --teal-ink:  #0f4c43;
+  --pink-bg:     #fdeaf1;  --pink-line:  #dd8fab;  --pink-ink:  #8a1f44;
+  --violet-bg:   #f0eafc;  --violet-line:#b39ce4;  --violet-ink:#4a2a86;
+  --green-bg:    #e3f7ea;  --green-line: #7cc796;  --green-ink: #0d6b32;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page:        #121212;
+  --surface:     #181818;
+  --surface-2:   #282828;
+  --surface-3:   #333333;
+  --line:        #282828;
+  --line-strong: #3e3e3e;
+  --ink:         #ffffff;
+  --ink-muted:   #a7a7a7;
+  --accent:      #1ed760;
+  --accent-ink:  #1ed760;
+  --on-accent:   #121212;
+  --danger-bg:   #3a0d12;
+  --danger-ink:  #ffb3bd;
+
+  --canvas:      #0f0f0f;
+  --note:        #141414;
+  --amber-bg:    #3a2a0d;  --amber-line: #7a5a20;  --amber-ink: #ffd68a;
+  --teal-bg:     #0d2f2a;  --teal-line:  #1f6b5e;  --teal-ink:  #8ae0d0;
+  --pink-bg:     #33111c;  --pink-line:  #7a2a45;  --pink-ink:  #f0a8bf;
+  --violet-bg:   #241436;  --violet-line:#5a3a86;  --violet-ink:#cbb0f0;
+  --green-bg:    #0d3a1e;  --green-line: #1a7a3e;  --green-ink: #1ed760;
+}
+
+/* Theme changes are a deliberate act, so they get a short crossfade rather
+   than snapping. Anything already animating is left alone. */
+@media (prefers-reduced-motion: no-preference) {
+  body, header, section, footer {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+}
+
 /* ── site ─────────────────────────────────────────────────── */
 .shell { max-width: var(--page-max-width); margin-inline: auto; padding-inline: 24px; }
 @media (max-width: 640px) { .shell { padding-inline: 16px; } }
@@ -261,22 +342,46 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    showed up on desktop too. Inside the layer the utility wins, which is the
    order everything else on the page already assumes. */
 @layer components {
+  /* Every variant carries a border, transparent where it is not wanted, so a
+     button never changes size when it changes state. The frames themselves
+     were the thing that had gone missing: the secondary buttons relied on a
+     background a shade off the page behind them, which on #121212 was close to
+     invisible, and on white would have been worse. A control that can be
+     pressed should look like it has an edge. */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     height: 40px; padding: 0 16px;
+    border: 1px solid transparent;
     border-radius: var(--radius-buttons);
     font-size: var(--text-body-sm); font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
     transition: background-color .15s ease, color .15s ease, border-color .15s ease;
   }
-  .btn-primary { background: var(--site-signal); color: var(--site-obsidian); }
-  .btn-primary:hover { background: #1fdf64; }
-  .btn-white { background: #fff; color: var(--site-obsidian); }
-  .btn-white:hover { background: #e6e6e6; }
-  .btn-outline { border: 1px solid var(--site-mid); color: #fff; }
-  .btn-outline:hover { border-color: #fff; }
-  .btn-ghost { color: var(--color-grey-300); font-weight: 400; padding: 0 4px; }
-  .btn-ghost:hover { color: #fff; }
+
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { filter: brightness(1.08); }
+
+  /* The strongest button on the page: ink on light, white on dark. */
+  .btn-invert { background: var(--ink); border-color: var(--ink); color: var(--page); }
+  .btn-invert:hover { opacity: .85; }
+
+  .btn-outline { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* Secondary actions: a real filled chip with an edge, legible on either theme. */
+  .btn-subtle { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .btn-subtle:hover { background: var(--surface-3); border-color: var(--line-strong); }
+
+  /* Selected state for anything that behaves as a choice rather than a command. */
+  .btn-selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .btn-ghost { color: var(--ink-muted); font-weight: 400; padding: 0 4px; }
+  .btn-ghost:hover { color: var(--ink); }
+
   .btn-lg { height: 48px; padding: 0 24px; font-size: var(--text-body); }
+
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
 }
 
 /* Input (dark) — reference spec, Spotify surface */

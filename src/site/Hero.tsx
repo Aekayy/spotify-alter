@@ -86,15 +86,15 @@ export function Hero() {
 
             {/* headline block */}
             <div className="mt-6 max-w-[640px] md:mt-10">
-              <h1 className="hero-head text-white">
+              <h1 className="hero-head text-(--ink)">
                 {s.head[0]}<br />{s.head[1]}
               </h1>
-              <p className="t-body mt-6 max-w-[46ch] text-white/85">
+              <p className="t-body mt-6 max-w-[46ch] text-(--ink)/85">
                 {s.sub[0]}<br />{s.sub[1]}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <button onClick={() => go('try')} className="btn btn-white btn-lg">Try it on a track</button>
-                <button onClick={() => go('walkthrough')} className="btn btn-ghost text-white hover:text-white/70">
+                <button onClick={() => go('try')} className="btn btn-invert btn-lg">Try it on a track</button>
+                <button onClick={() => go('walkthrough')} className="btn btn-ghost text-(--ink) hover:text-(--ink)/70">
                   Watch the four steps
                 </button>
               </div>
@@ -120,7 +120,7 @@ export function Hero() {
                 <button
                   onClick={() => setPaused((p) => !p)}
                   aria-label={paused ? 'Resume the slideshow' : 'Pause the slideshow'}
-                  className="ml-1 grid h-11 w-11 place-items-center text-white/70 transition-colors hover:text-white"
+                  className="ml-1 grid h-11 w-11 place-items-center text-(--ink)/70 transition-colors hover:text-(--ink)"
                 >
                   {paused
                     ? <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor" /></svg>

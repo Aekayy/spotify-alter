@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
 import { SpotifyMark } from './SpotifyMark'
 import { cn } from '@/lib/cn'
+import { ThemeToggle } from './ThemeToggle'
 
 /**
  * Destinations only. Try it is deliberately absent: it is the call to action
@@ -39,23 +40,27 @@ export function Nav() {
 
   return (
     <header className={cn(
-      'sticky top-0 z-40 bg-[#121212] transition-shadow duration-300',
+      'sticky top-0 z-40 border-b bg-(--page) transition-[border-color,box-shadow] duration-300',
       scrolled
-        ? 'shadow-[0_1px_0_rgba(255,255,255,0.09),0_8px_24px_rgba(0,0,0,0.45)]'
-        : 'shadow-none',
+        ? 'border-(--line) shadow-[0_6px_20px_rgba(0,0,0,0.10)]'
+        : 'border-transparent shadow-none',
     )}>
-      <div data-nav-band className="shell flex h-16 items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5">
+      <div data-nav-band className="shell flex h-16 items-center justify-between gap-3">
+        <a href="#top" className="flex min-w-0 items-center gap-2.5">
           <SpotifyMark size={26} />
-          <span className="t-body font-semibold tracking-[-0.01em] text-white">
-            {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
+          <span className="t-body truncate font-semibold tracking-[-0.01em] text-(--ink)">
+            {BRAND.host} <span className="text-(--accent-ink)">{BRAND.feature}</span>
           </span>
         </a>
-        <nav className="flex items-center gap-1 sm:gap-5">
+        <nav className="flex shrink-0 items-center gap-1 lg:gap-4">
+          {/* The destinations only appear once there is room for all of them.
+              Below that the page is short enough to scroll, and the two
+              controls that remain are the ones with nowhere else to live. */}
           {LINKS.map(([id, label]) => (
             <button key={id} onClick={() => go(id)}
-              className="btn btn-ghost hidden sm:inline-flex">{label}</button>
+              className="btn btn-ghost hidden lg:inline-flex">{label}</button>
           ))}
+          <ThemeToggle />
           <button onClick={() => go('try')} className="btn btn-primary">Try it</button>
         </nav>
       </div>
