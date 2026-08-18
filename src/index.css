@@ -187,6 +187,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .animate-pulse-ring { display: none; }
 }
 
+/* ── hero atmosphere ──────────────────────────────────────────
+   Three soft colour fields drifting behind the hero photograph, plus a pair of
+   slow waveforms along the foot. Every duration is long enough that no single
+   frame reads as movement: you notice the colour has changed, never that it is
+   changing. Amplitudes stay small and opacity stays low so the headline keeps
+   its contrast, which is the whole reason this sits under the scrim.
+
+   Reduced motion is handled by the global rule above, which stops the loops
+   and leaves the fields sitting still. They are decorative, so a static
+   version loses nothing. */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  50%      { transform: translate3d(8%, 6%, 0) scale(1.18); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(6%, 5%, 0) scale(1.12); }
+  50%      { transform: translate3d(-7%, -6%, 0) scale(1); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0, 4%, 0) scale(1); }
+  50%      { transform: translate3d(5%, -5%, 0) scale(1.22); }
+}
+/* The path is drawn at twice the visible width and shifted by exactly half,
+   so the loop closes on itself with no seam. */
+@keyframes wave-pan { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.hero-field { position: absolute; border-radius: 9999px; filter: blur(90px); will-change: transform; }
+.hero-field-a { animation: drift-a 34s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.hero-field-b { animation: drift-b 44s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.hero-field-c { animation: drift-c 39s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.hero-wave    { animation: wave-pan 28s linear infinite; will-change: transform; }
+.hero-wave-slow { animation-duration: 46s; animation-direction: reverse; }
+
 /* ── site ─────────────────────────────────────────────────── */
 .shell { max-width: var(--page-max-width); margin-inline: auto; padding-inline: 24px; }
 @media (max-width: 640px) { .shell { padding-inline: 16px; } }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { HeroAtmosphere } from './HeroAtmosphere'
 
 const SLIDES = [
   {
@@ -19,10 +20,13 @@ const SLIDES = [
 ]
 
 /**
- * Contained hero card, following the reference layout: the whole hero is a
- * rounded panel inset from the page rather than a full bleed band, with the
- * navigation sitting inside it, a full frame photograph behind, the headline
- * stacked left, pagination dots centred at the foot and a credit bottom right.
+ * Contained hero card: a rounded panel inset from the page rather than a full
+ * bleed band, with a photograph behind, drifting colour over it, the headline
+ * stacked left and pagination centred at the foot.
+ *
+ * The navigation used to sit inside this panel. It now has its own band above,
+ * so the top padding here is ordinary breathing room rather than clearance for
+ * a floating bar.
  */
 export function Hero() {
   const [i, setI] = useState(0)
@@ -49,7 +53,7 @@ export function Hero() {
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <section id="top" className="pt-3">
+    <section id="top" className="pt-4 md:pt-6">
       <div className="shell">
         <div
           className="relative isolate overflow-hidden rounded-[8px]"
@@ -67,12 +71,18 @@ export function Hero() {
               style={{ backgroundImage: `url(${sl.img})`, opacity: k === i ? 1 : 0 }}
             />
           ))}
+
+          {/* Between the photograph and the scrim on purpose. The scrim is
+              heaviest on the left, so the colour stays out of the way of the
+              headline and only really shows in the open space on the right. */}
+          <HeroAtmosphere />
+
           <div
             className="absolute inset-0"
             style={{ backgroundImage: 'linear-gradient(96deg, rgba(10,10,12,0.92) 0%, rgba(10,10,12,0.78) 34%, rgba(10,10,12,0.34) 62%, rgba(10,10,12,0.12) 100%)' }}
           />
 
-          <div className="relative flex min-h-[560px] flex-col p-6 pt-24 md:p-9 md:pt-28">
+          <div className="relative flex min-h-[560px] flex-col p-6 pt-10 md:p-9 md:pt-12">
 
             {/* headline block */}
             <div className="mt-6 max-w-[640px] md:mt-10">

@@ -146,15 +146,29 @@ export class Wsola {
    * that does not exist in the source. That measured as 82 per cent
    * off-partial energy on a chord and is what the distortion was.
    */
+  /**
+   * Find the source offset whose waveform best continues the previous grain.
+   *
+   * Measured before optimising: over eight seconds of stereo the whole
+   * stretcher costs under two per cent of real time, and a coarse-to-fine
+   * search that cut the correlation work by ten times changed that total by
+   * nothing at all. The search is not where the time goes, so it stays in the
+   * plain, obviously correct form. The one shortcut kept is the unit-stretch
+   * case below, which is free.
+   */
   private bestOffset(cand: number, hop: number): number {
     const src = this.chans[0]
     const L = Math.min(512, this.Hs * 2)
     if (this.search <= 0 || this.writePos === 0) return cand
 
+    // At unit stretch every grain already lands where it belongs, so there is
+    // nothing for the search to improve. This is the state the player sits in
+    // whenever the listener is not pulling tempo away from the original.
+    if (Math.abs(hop - this.Hs) < 0.5) return cand
+
     // The window has to cover at least one period of the lowest frequency that
     // matters, otherwise there is no offset to find. Clamping it to half an
     // analysis hop was tried and measured far worse for exactly that reason.
-    void hop
     const span = this.search
 
     const t0 = this.prevStart + this.Hs

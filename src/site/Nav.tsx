@@ -11,12 +11,21 @@ const LINKS: [string, string][] = [
   ['try', 'Try it'],
 ]
 
-/** Always present, translucent over the hero, solid once the page scrolls. */
+/**
+ * The bar sits in its own band above the hero rather than floating over it.
+ *
+ * It used to be fixed and transparent, which put the wordmark and the links on
+ * top of the hero photograph: legibility depended on whichever slide happened
+ * to be showing, and the hero needed a slab of dead top padding to keep the
+ * headline clear of it. Sticky gives the bar real height in the flow, so it
+ * reads as a separate band, and still follows the page down on scroll. The
+ * hairline underneath only appears once there is content behind it.
+ */
 export function Nav() {
-  const [solid, setSolid] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 20)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -26,10 +35,12 @@ export function Nav() {
 
   return (
     <header className={cn(
-      'fixed inset-x-0 top-0 z-40 transition-colors duration-300',
-      solid ? 'bg-[#121212]/95 backdrop-blur-md' : 'bg-transparent',
+      'sticky top-0 z-40 bg-[#121212] transition-shadow duration-300',
+      scrolled
+        ? 'shadow-[0_1px_0_rgba(255,255,255,0.09),0_8px_24px_rgba(0,0,0,0.45)]'
+        : 'shadow-none',
     )}>
-      <div className="shell flex h-16 items-center justify-between">
+      <div data-nav-band className="shell flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
           <SpotifyMark size={26} />
           <span className="t-body font-semibold tracking-[-0.01em] text-white">

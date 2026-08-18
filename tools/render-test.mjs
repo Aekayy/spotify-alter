@@ -130,6 +130,20 @@ const checks = [
   ['role reads product designer',     /Product Designer/.test(site) && !/Lead Product Designer/.test(site)],
   ['no undefined leaked',             !/>undefined</.test(site) && !/>undefined</.test(app)],
   ['no NaN leaked',                   !/>NaN</.test(site) && !/>NaN</.test(app)],
+
+  // ── the four fixes from this round, so none of them can quietly come back
+  // The bar sits in the flow above the hero. Fixed positioning is what used to
+  // put it on top of the photograph.
+  ['nav is its own band, not fixed',  /sticky top-0/.test(site) && !/fixed inset-x-0 top-0/.test(site)],
+  ['nav band renders',                /data-nav-band/.test(site)],
+  // The hero no longer reserves a slab of padding for a floating bar.
+  ['hero drops the bar clearance',    !/pt-24/.test(site) && !/md:pt-28/.test(site)],
+  ['hero has drifting colour',        /hero-field-a/.test(site) && /hero-field-b/.test(site) && /hero-field-c/.test(site)],
+  ['hero colour is decorative only',  /pointer-events-none absolute inset-0 overflow-hidden/.test(site)],
+  ['hero waveforms present',          /hero-wave/.test(site)],
+  // Bars are transform-scaled inside a clipped box, so they cannot spill out
+  // of the container however the gain curve is later tuned.
+  ['spectrum clips its bars',         /items-end gap-\[3px\] overflow-hidden/.test(site + app)],
 ]
 
 let bad = 0

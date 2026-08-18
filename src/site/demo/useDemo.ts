@@ -18,6 +18,12 @@ const MAX_MINUTES = 12
 export function useDemo() {
   const engineRef = useRef<AudioEngine | null>(null)
   const objectUrlRef = useRef<string | null>(null)
+  /**
+   * The uploaded file's bytes, kept so the track can be reselected later.
+   * Re-reading its object URL would mean another fetch, which a file:// page
+   * refuses, and the File handle itself may go stale.
+   */
+  const localBytesRef = useRef<ArrayBuffer | null>(null)
 
   const [track, setTrack] = useState<Track>(TRACKS[0])
   const [local, setLocal] = useState<LocalTrack | null>(null)
@@ -95,8 +101,25 @@ export function useDemo() {
     }
   }, [ensure, effective])
 
-  /** Fetch and decode a sample by id. */
+  /**
+   * Read a sample's bytes.
+   *
+   * The single file build inlines every track as a data URL, and that build is
+   * opened straight from disk. On a file:// page fetch is refused, including
+   * for data URLs, so the sample list simply stopped working there while
+   * uploads carried on fine. Data URLs are therefore decoded directly with
+   * atob, which touches no network layer at all. Everything else still goes
+   * through fetch, which is correct once the site is actually hosted.
+   */
   const fetchSample = useCallback(async (t: Track) => {
+    if (t.src.startsWith('data:')) {
+      const comma = t.src.indexOf(',')
+      const b64 = t.src.slice(comma + 1)
+      const bin = atob(b64)
+      const bytes = new Uint8Array(bin.length)
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+      return bytes.buffer
+    }
     const res = await fetch(t.src)
     if (!res.ok) throw new Error(`${res.status}`)
     return res.arrayBuffer()
@@ -105,9 +128,11 @@ export function useDemo() {
   /** Load whatever track is currently selected. Used by the first play press. */
   const loadCurrent = useCallback(async () => {
     try {
+      // A local file is already decoded and loaded; only samples need fetching
       const data = local && track.id === local.id
-        ? await (await fetch(local.objectUrl)).arrayBuffer()
+        ? localBytesRef.current
         : await fetchSample(track)
+      if (!data) throw new Error('no data')
       await loadInto(data, track)
     } catch {
       setError('That track could not be loaded.')
@@ -141,7 +166,9 @@ export function useDemo() {
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current)
       objectUrlRef.current = t.objectUrl
       setLocal(t)
-      await loadInto(await file.arrayBuffer(), t)
+      const bytes = await file.arrayBuffer()
+      localBytesRef.current = bytes
+      await loadInto(bytes, t)
     })()
   }, [loadInto])
 

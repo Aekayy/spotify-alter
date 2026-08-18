@@ -124,11 +124,27 @@ export class AudioEngine {
       })
   }
 
-  /** Same DSP, run on the main thread through a ScriptProcessorNode. */
+  /**
+   * Same DSP, run on the main thread through a ScriptProcessorNode.
+   *
+   * This path exists only because a page opened from disk cannot load a
+   * worklet module. It is worse in a way that has nothing to do with the DSP,
+   * which measures under two per cent of real time: the callback shares the
+   * main thread with React, with layout, and with the analyser animation, so
+   * anything that blocks that thread for longer than one buffer produces a
+   * gap in the audio. Dragging a slider is exactly such a moment, which is why
+   * moving pitch or speed was the thing that stuttered.
+   *
+   * 16384 frames is 372 ms of headroom at 44.1 kHz instead of 93 ms, so a
+   * frame of React work no longer lands anywhere near the deadline. The cost
+   * is latency before a change is heard, which on a fallback path is very much
+   * the right side of the trade. Served over http the worklet is used instead
+   * and none of this applies.
+   */
   private buildFallback(): void {
     const w = new Wsola()
     this.spWsola = w
-    const node = this.ctx.createScriptProcessor(4096, 0, 2)
+    const node = this.ctx.createScriptProcessor(16384, 0, 2)
     node.onaudioprocess = (e) => {
       const out = [e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1)]
       const frames = out[0].length
