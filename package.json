@@ -1,9 +1,9 @@
 {
-  "name": "spotify-vibed",
+  "name": "spotify-alter",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Spotify Vibed \u2014 real-time pitch, speed and tone customisation in the browser. Cleared sample library plus local file playback.",
+  "description": "Spotify Alter: change the pitch, speed and tone of any track and keep that version. WSOLA time-stretching, so pitch and tempo move independently.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
