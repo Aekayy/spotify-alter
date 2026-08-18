@@ -24,7 +24,8 @@ const app = renderToString(createElement(App))
 const checks = [
   // ── the site renders its marketing content
   ['site renders',                    site.length > 4000],
-  ['brand lockup',                    /Spotify/.test(site) && /Vibed/.test(site)],
+  ['brand lockup',                    /Spotify/.test(site) && /Alter/.test(site)]
+  ,['logo mark present',              /aria-label="Spotify"/.test(site)],
   ['hero headline',                   /Make it sound/.test(site)],
   ['hero is a contained card',        /rounded-\[8px\]/.test(site)],
   ['hero carries its own nav',        (site.match(/Try it free/g) ?? []).length >= 2],

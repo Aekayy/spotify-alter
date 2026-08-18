@@ -1,15 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
+import { SpotifyMark } from './SpotifyMark'
 import { cn } from '@/lib/cn'
-
-function Waveform() {
-  const bars = [7, 13, 20, 11, 17, 9, 14]
-  return (
-    <span className="flex h-5 items-center gap-[2px]" aria-hidden="true">
-      {bars.map((h, i) => <span key={i} className="w-[2px] rounded-[1px] bg-white" style={{ height: h }} />)}
-    </span>
-  )
-}
 
 /**
  * The hero card carries its own navigation, so this one stays out of the way
@@ -38,7 +30,7 @@ export function Nav() {
     >
       <div className="shell flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
-          <Waveform />
+          <SpotifyMark size={26} />
           <span className="t-body font-semibold tracking-[-0.01em] text-white">
             {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
           </span>

@@ -9,7 +9,7 @@ export const BRAND = {
   /** The parent product. Never changes. */
   host: 'Spotify',
   /** The feature name. This is the one in play. */
-  feature: 'Vibed',
+  feature: 'Alter',
   /** Rendered lockup. */
   get full() { return `${this.host} ${this.feature}` },
   tagline: 'Make a song yours',

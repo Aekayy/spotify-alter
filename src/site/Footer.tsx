@@ -1,4 +1,5 @@
 import { BRAND } from '@/brand'
+import { SpotifyMark } from './SpotifyMark'
 
 export function Footer() {
   return (
@@ -6,8 +7,11 @@ export function Footer() {
       <div className="shell">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="max-w-[36ch]">
-            <div className="t-body mb-3 font-semibold text-white">
-              {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
+            <div className="mb-3 flex items-center gap-2.5">
+              <SpotifyMark size={22} />
+              <span className="t-body font-semibold text-white">
+                {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
+              </span>
             </div>
             <p className="t-body-sm text-[#a7a7a7]">
               A design concept about listener customisation. Not affiliated with, endorsed

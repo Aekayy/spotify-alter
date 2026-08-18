@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
+import { SpotifyMark } from './SpotifyMark'
 import { TRACKS } from '@/data/tracks'
 
 const SLIDES = [
@@ -17,20 +18,11 @@ const SLIDES = [
   },
   {
     img: 'img/hero-3.jpg',
-    head: ['Yours to change.', 'Theirs to keep.'],
-    sub: ['Nothing is copied. The play still counts,', 'and the artist is still paid.'],
+    head: ['Change the sound.', 'Not the record.'],
+    sub: ['Playback changes on your device. The recording is untouched,', 'so the artist keeps the stream and the royalty.'],
     credit: TRACKS[3],
   },
 ]
-
-function Waveform() {
-  const bars = [7, 13, 20, 11, 17, 9, 14]
-  return (
-    <span className="flex h-5 items-center gap-[2px]" aria-hidden="true">
-      {bars.map((h, i) => <span key={i} className="w-[2px] rounded-[1px] bg-white" style={{ height: h }} />)}
-    </span>
-  )
-}
 
 /**
  * Contained hero card, following the reference layout: the whole hero is a
@@ -90,7 +82,7 @@ export function Hero() {
             {/* navigation, inside the card */}
             <div className="flex items-center justify-between">
               <a href="#top" className="flex items-center gap-2.5">
-                <Waveform />
+                <SpotifyMark size={26} />
                 <span className="t-body font-semibold tracking-[-0.01em] text-white">
                   {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
                 </span>

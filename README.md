@@ -1,4 +1,4 @@
-# Spotify Vibed
+# Spotify Alter
 
 A listener-customisation feature concept for Spotify. Change a song's pitch, speed and tone in real time, save the result to your library, and flip back to the original whenever you want.
 
@@ -7,7 +7,7 @@ The premise: if you pay a subscription every month, the listening should feel li
 Built as a design-engineering piece: real Web Audio DSP, not a mocked UI.
 
 > **Name is provisional.** It lives in `src/brand.ts` as a single constant. Changing
-> `feature: 'Vibed'` renames the site, the document title and every piece of copy
+> `feature: 'Alter'` renames the site, the document title and every piece of copy
 > that references it.
 
 ## Two surfaces, deliberately separate

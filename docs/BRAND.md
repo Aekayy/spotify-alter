@@ -1,4 +1,4 @@
-# Spotify Vibed — voice and messaging
+# Spotify Alter — voice and messaging
 
 ## The problem this fixes
 
