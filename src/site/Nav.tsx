@@ -5,9 +5,10 @@ import { cn } from '@/lib/cn'
 
 const LINKS: [string, string][] = [
   ['case', 'Case study'],
-  ['try', 'Try it'],
+  ['product', 'The product'],
   ['how', 'How it works'],
   ['artists', 'For artists'],
+  ['try', 'Try it'],
 ]
 
 /** Always present, translucent over the hero, solid once the page scrolls. */
@@ -47,18 +48,3 @@ export function Nav() {
   )
 }
 
-export function Banner({ onDismiss }: { onDismiss: () => void }) {
-  return (
-    <div className="relative bg-[#121212] px-4 py-1 text-center">
-      <p className="t-body-sm text-white">
-        <span className="mr-2 inline-block h-[7px] w-[7px] -translate-y-px rounded-full bg-[#1ed760] align-middle" />
-        Coming to Premium this year.{' '}
-        <a href="#try" className="link-signal">Hear it first</a>
-      </p>
-      <button onClick={onDismiss} aria-label="Close"
-        className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-[#a7a7a7] transition-colors hover:text-white">
-        ✕
-      </button>
-    </div>
-  )
-}

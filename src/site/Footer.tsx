@@ -3,8 +3,9 @@ import { SpotifyMark } from './SpotifyMark'
 
 const COLUMNS: [string, [string, string][]][] = [
   ['The concept', [
-    ['case', 'Case study'],
     ['try', 'Try it'],
+    ['case', 'Case study'],
+    ['product', 'The product'],
     ['how', 'How it works'],
     ['artists', 'For artists'],
   ]],
@@ -13,12 +14,14 @@ const COLUMNS: [string, [string, string][]][] = [
     ['case-journey', 'User journey'],
     ['case-ia', 'Information architecture'],
     ['case-flow', 'Task flow'],
-  ]],
-  ['The craft', [
-    ['case-process', 'Wireframe to high fidelity'],
     ['case-system', 'Design system'],
-    ['walkthrough', 'The flow, step by step'],
-    ['around', 'Versions from listeners'],
+  ]],
+  ['The product', [
+    ['walkthrough', 'Start to finish'],
+    ['in-app', 'In the app'],
+    ['desktop', 'On the desktop'],
+    ['around', 'Around the world'],
+    ['library', 'Your library'],
   ]],
 ]
 
@@ -67,11 +70,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#282828] pt-7">
+        <div className="mt-12 border-t border-[#282828] pt-7">
           <p className="t-body-sm font-semibold text-white">An Abhinav Side Quest</p>
-          <p className="t-caption text-[#a7a7a7]">
-            Sample audio is original and free to reuse. Your files stay on your device.
-          </p>
         </div>
         <p className="t-caption mt-4 text-[#a7a7a7]">
           Not affiliated with, endorsed by, or connected to Spotify AB. Spotify is a

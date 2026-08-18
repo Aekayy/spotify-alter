@@ -270,17 +270,6 @@ export function CaseStudy() {
             does not happen in a static file.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <button
-              onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn btn-primary btn-lg"
-            >
-              Hear it for yourself
-            </button>
-            <span className="t-body-sm text-[#a7a7a7]">
-              The demo below runs the real engine, on our tracks or on yours.
-            </span>
-          </div>
         </div>
       </div>
     </section>

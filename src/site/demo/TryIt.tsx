@@ -76,7 +76,7 @@ export function TryIt() {
             onChange={(e) => { const f = e.target.files?.[0]; if (f) d.pickFile(f); e.target.value = '' }}
           />
           <button onClick={() => inputRef.current?.click()} className="btn btn-white btn-lg">
-            {dragging ? 'Drop it here' : 'Upload your own'}
+            {dragging ? 'Drop it here' : 'Upload file'}
           </button>
           <p className="t-body-sm text-center text-[#a7a7a7]">
             MP3, M4A, WAV, FLAC or OGG. Up to 25 MB.

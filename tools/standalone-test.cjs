@@ -35,7 +35,7 @@ setTimeout(() => {
     ['root element exists', !!root],
     ['root is populated', nodes > 50, `${nodes} nodes`],
     ['hero headline rendered', /Make it sound/.test(text)],
-    ['upload control rendered', /Upload your own/.test(text)],
+    ['upload control rendered', /Upload file/.test(text)],
     ['sample tracks rendered', /Midnight Drive/.test(text)],
     ['no uncaught errors', errors.length === 0, errors.slice(0, 2).join(' | ')],
   ]

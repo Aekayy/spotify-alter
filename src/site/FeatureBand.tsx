@@ -30,7 +30,7 @@ const COLUMNS = [
 
 export function FeatureBand() {
   return (
-    <section className="bg-black py-16 md:py-20">
+    <section id="in-app" className="scroll-mt-20 bg-black py-16 md:py-20">
       <div className="shell">
         <div className="mx-auto mb-14 max-w-[46ch] text-center">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">

@@ -62,7 +62,7 @@ export function Showcase() {
         </div>
 
         {/* ── the library, phone left, copy and recent saves right ── */}
-        <div className="mt-20 grid items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
+        <div id="library" className="mt-20 scroll-mt-20 grid items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
           <div className="mx-auto lg:mx-0">
             <PhoneFrame scale={0.52}><LibraryScreen /></PhoneFrame>
           </div>
