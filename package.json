@@ -11,7 +11,8 @@
     "typecheck": "tsc -b --noEmit",
     "test": "npm run test:build && node tools/logic-test.mjs && node tools/independence-test.mjs && node tools/engine-harness.mjs && node tools/render-test.mjs",
     "test:build": "esbuild src/lib/format.ts src/audio/types.ts src/audio/presets.ts src/audio/wsola.ts --bundle --format=esm --outdir=dist-test --log-level=error && esbuild src/site/Site.tsx src/App.tsx --bundle --format=esm --platform=node --outdir=dist-ssr --alias:@=./src --external:react --external:react-dom --external:react/jsx-runtime --loader:.css=empty --log-level=error",
-    "tracks": "python3 tools/gen_tracks.py public/audio"
+    "tracks": "python3 tools/gen_tracks.py public/audio",
+    "build:standalone": "vite build -c vite.standalone.config.ts --outDir dist-standalone && node tools/make-standalone.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -23,6 +24,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "esbuild": "^0.24.2",
+    "jsdom": "^30.0.1",
     "node-web-audio-api": "^2.2.0",
     "tailwindcss": "^4.0.0",
     "typescript": "~5.6.3",

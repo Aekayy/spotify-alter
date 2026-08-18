@@ -1,26 +1,22 @@
 import { useEffect, useState } from 'react'
 import { BRAND } from '@/brand'
 import { SpotifyMark } from './SpotifyMark'
-import { TRACKS } from '@/data/tracks'
 
 const SLIDES = [
   {
     img: 'img/hero-1.jpg',
     head: ['Make it sound', 'like yours.'],
     sub: ['Move the pitch. Change the speed. Open up the room.', 'Then keep it that way.'],
-    credit: TRACKS[0],
   },
   {
     img: 'img/hero-2.jpg',
     head: ['Slowed. Sped up.', 'Kept.'],
     sub: ['The versions people already make by hand,', 'built into the player.'],
-    credit: TRACKS[1],
   },
   {
     img: 'img/hero-3.jpg',
     head: ['Change the sound.', 'Not the record.'],
     sub: ['Playback changes on your device. The recording is untouched,', 'so the artist keeps the stream and the royalty.'],
-    credit: TRACKS[3],
   },
 ]
 
@@ -88,11 +84,13 @@ export function Hero() {
                 </span>
               </a>
               <div className="flex items-center gap-2 sm:gap-3">
+                <button onClick={() => go('case')} className="btn btn-ghost hidden text-white/80 hover:text-white sm:inline-flex">
+                  Case study
+                </button>
                 <button onClick={() => go('how')} className="btn btn-ghost hidden text-white/80 hover:text-white sm:inline-flex">
                   How it works
                 </button>
-                <button onClick={() => go('try')} className="btn btn-white">Try it free</button>
-                <button onClick={() => go('artists')} className="btn btn-ghost hidden text-white/80 hover:text-white sm:inline-flex">
+                <button onClick={() => go('artists')} className="btn btn-ghost text-white/80 hover:text-white">
                   For artists
                 </button>
               </div>
@@ -116,7 +114,6 @@ export function Hero() {
 
             {/* dots centred, credit right */}
             <div className="mt-auto flex items-end justify-between pt-12">
-              <span className="w-40" aria-hidden="true" />
               <div className="flex items-center gap-1">
                 {SLIDES.map((sl, k) => (
                   <button
@@ -141,10 +138,6 @@ export function Hero() {
                     ? <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor" /></svg>
                     : <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="1" width="3.4" height="12" fill="currentColor" /><rect x="7.6" y="1" width="3.4" height="12" fill="currentColor" /></svg>}
                 </button>
-              </div>
-              <div className="w-40 text-right">
-                <div className="t-body-sm font-semibold text-white">{s.credit.title}</div>
-                <div className="t-body-sm text-white/70">{s.credit.artist}</div>
               </div>
             </div>
           </div>

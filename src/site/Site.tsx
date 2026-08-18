@@ -6,6 +6,7 @@ import { DemoProvider } from './demo/DemoContext'
 import { Showcase } from './Showcase'
 import { HowItWorks } from './HowItWorks'
 import { ForArtists } from './ForArtists'
+import { CaseStudy } from './casestudy/CaseStudy'
 import { FeatureBand } from './FeatureBand'
 import { Walkthrough } from './mockups/Walkthrough'
 import { Footer } from './Footer'
@@ -28,6 +29,7 @@ export default function Site() {
         <FeatureBand />
         <HowItWorks />
         <ForArtists />
+        <CaseStudy />
         <Walkthrough />
       </main>
       <Footer />

@@ -36,8 +36,9 @@ export function Nav() {
           </span>
         </a>
         <div className="flex items-center gap-2 sm:gap-3">
+          <button onClick={() => go('case')} className="btn btn-ghost hidden sm:inline-flex">Case study</button>
           <button onClick={() => go('how')} className="btn btn-ghost hidden sm:inline-flex">How it works</button>
-          <button onClick={() => go('try')} className="btn btn-primary">Try it free</button>
+          <button onClick={() => go('try')} className="btn btn-ghost">Try it</button>
           <button onClick={() => go('artists')} className="btn btn-ghost hidden sm:inline-flex">For artists</button>
         </div>
       </div>

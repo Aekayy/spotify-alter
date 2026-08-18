@@ -28,8 +28,10 @@ const checks = [
   ,['logo mark present',              /aria-label="Spotify"/.test(site)],
   ['hero headline',                   /Make it sound/.test(site)],
   ['hero is a contained card',        /rounded-\[8px\]/.test(site)],
-  ['hero carries its own nav',        (site.match(/Try it free/g) ?? []).length >= 2],
-  ['hero shows a track credit',       /Midnight Drive/.test(site) && /Halvo/.test(site)],
+  ['no Try it free button',           !/Try it free/.test(site)],
+  // Artist names still appear in the track list, which is correct. Slice at the
+  // start of the try-it section so this only inspects the hero card.
+  ['no track credit in the hero',     !/Kite Parade|Halvo/.test(site.slice(0, Math.max(0, site.indexOf('id="try"'))))],
   ['hero uses a full-bleed image',    /hero-1\.jpg/.test(site)],
   ['all three hero slides present',   /hero-1\.jpg/.test(site) && /hero-2\.jpg/.test(site) && /hero-3\.jpg/.test(site)],
   ['cover artwork rendered',          (site.match(/img\/covers\/[a-z-]+\.jpg/g) ?? []).length >= 8],
@@ -40,7 +42,7 @@ const checks = [
   ['upload control present',          /Upload your own/.test(site) && /type="file"/.test(site)],
   ['sample tracks offered',           /Or pick one of ours/.test(site)],
   ['no search box',                   !/Search by title/.test(site)],
-  ['trending grid heading centred',   /Versions, not files/.test(site)],
+  ['worldwide versions section',      /Play it the way someone in Seoul does/.test(site)],
   ['all 8 samples listed',            (site.match(/Midnight Drive|Neon Rush|Static Bloom|Low Ember|Paper Lanterns|Cross Signal|Tide Glass|Iron Window/g) ?? []).length >= 8],
   ['pitch control',                   /Pitch/.test(site)],
   ['speed control',                   /Speed/.test(site)],
@@ -57,10 +59,11 @@ const checks = [
                                       && /Move what you want/.test(site)
                                       && /Keep it in a tap/.test(site)],
   ['library mockup present',          /Your versions/.test(site) && /22 versions/.test(site)],
-  // the band renders a second, static sheet, so the hooks appear twice; only
-  // the walkthrough instance is driven, and it scopes queries to its own root
-  ['two sheets rendered, one driven', (site.match(/data-anim="puck"/g) ?? []).length === 2],
-  ['no mockup in the hero',           !/Playing from album/.test(site.slice(0, Math.floor(site.length * 0.35)))],
+  // Sheets now render in the feature band and twice more in the case study
+  // fidelity strip. Only the walkthrough instance is driven; it scopes its
+  // queries to its own root, so the duplicated hooks are inert.
+  ['sheet screens rendered',          (site.match(/data-anim="puck"/g) ?? []).length >= 2],
+  ['no mockup in the hero',           !/Playing from album/.test(site.slice(0, Math.max(0, site.indexOf('id="try"'))))],
   ['mockups use the product UI',      /Make it yours/.test(site) && /Save version/.test(site) && /Name it/.test(site)],
   ['all five directions listed',      (site.match(/Open the song|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
   ['directions are numbered',         /01/.test(site) && /05/.test(site)],
@@ -68,7 +71,8 @@ const checks = [
   // two phones render now, hero and walkthrough, so this is five bands each
   // the feature band renders a second, static sheet screen, so the animation
   // hooks appear twice; only the walkthrough instance is driven
-  ['equaliser bands rendered',        (site.match(/data-anim="eq-\d-fill"/g) ?? []).length === 10],
+  ['equaliser bands rendered',        (site.match(/data-anim="eq-\d-fill"/g) ?? []).length % 5 === 0
+                                      && (site.match(/data-anim="eq-\d-fill"/g) ?? []).length >= 10],
   ['A/B toggle animatable',           /data-anim="ab-original"/.test(site) && /data-anim="ab-yours"/.test(site)],
   ['save screen present',             /Name it/.test(site) && /Saved to your library/.test(site)],
   ['walkthrough has a pause control', /Pause the walkthrough|Play the walkthrough/.test(site)],

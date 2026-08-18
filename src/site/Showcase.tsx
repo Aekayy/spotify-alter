@@ -24,14 +24,14 @@ export function Showcase() {
     <section className="py-16 md:py-[64px]">
       <div className="shell">
         <p className="t-caption mb-4 text-center font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
-          Made by listeners
+          Around the world
         </p>
-        <h2 className="t-heading-sm mx-auto mb-3 max-w-[24ch] text-center text-white">
-          Versions, not files
+        <h2 className="t-heading-sm mx-auto mb-3 max-w-[26ch] text-center text-white">
+          Play it the way someone in Seoul does
         </h2>
-        <p className="t-body mx-auto mb-9 max-w-[50ch] text-center text-[#a7a7a7]">
-          Every one of these is four numbers. Play one and it loads into the player above
-          with those settings already applied.
+        <p className="t-body mx-auto mb-9 max-w-[52ch] text-center text-[#a7a7a7]">
+          Every version anyone saves can be played by anyone else. Same recording, their
+          settings, your copy. Pick one and hear it.
         </p>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
