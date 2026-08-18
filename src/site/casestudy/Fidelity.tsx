@@ -11,7 +11,7 @@ import { PlayerScreen, SheetScreen } from '../mockups/Screens'
  */
 
 const g = (w: string, h: number, r = 3) =>
-  ({ width: w, height: h, borderRadius: r, background: '#2a2a2a' })
+  ({ width: w, height: h, borderRadius: r, background: 'var(--wire)' })
 
 /** Boxes and rules only. No copy, no colour, no decisions about either. */
 export function WireframeScreen({ variant }: { variant: 'player' | 'sheet' }) {
@@ -87,7 +87,7 @@ export function MobileFidelity({ variant = 'sheet' }: { variant?: 'player' | 'sh
 /** A minimal browser chrome, so the desktop artifacts read as desktop. */
 function BrowserFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full overflow-hidden rounded-[6px] bg-(--page) ring-1 ring-white/10">
+    <div className="w-full overflow-hidden rounded-[6px] bg-(--page) ring-1 ring-(--line)">
       <div className="flex items-center gap-1.5 bg-(--surface) px-3 py-2">
         {['#3e3e3e', '#3e3e3e', '#3e3e3e'].map((c, i) => (
           <span key={i} className="h-2 w-2 rounded-full" style={{ background: c }} />
@@ -111,11 +111,11 @@ function DesktopLayout({ fidelity }: { fidelity: 0 | 1 | 2 }) {
       <div className="flex min-h-0 flex-1 gap-2">
         <div className="flex w-[26%] flex-col gap-1.5 rounded-[4px] p-2" style={{ background: box('#181818') }}>
           {[70, 55, 62, 48, 58, 44].map((w, i) => (
-            <span key={i} className="h-1.5 rounded-full" style={{ width: `${w}%`, background: '#333' }} />
+            <span key={i} className="h-1.5 rounded-full" style={{ width: `${w}%`, background: 'var(--wire)' }} />
           ))}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-[4px] p-3" style={{ background: box('#181818') }}>
-          <span className="h-2.5 w-[38%] rounded-full" style={{ background: '#3a3a3a' }} />
+          <span className="h-2.5 w-[38%] rounded-full" style={{ background: 'var(--wire-strong)' }} />
           <div className="grid flex-1 grid-cols-4 gap-2">
             {Array.from({ length: 8 }).map((_, i) => (
               <span key={i} className="rounded-[3px]" style={{ background: wire ? '#242424' : flat ? '#2e2e2e' : '#242424' }} />
@@ -124,10 +124,10 @@ function DesktopLayout({ fidelity }: { fidelity: 0 | 1 | 2 }) {
         </div>
       </div>
       <div className="mt-2 flex items-center gap-3 rounded-[4px] px-3 py-2" style={{ background: box('#181818') }}>
-        <span className="h-5 w-5 rounded-[2px]" style={{ background: '#333' }} />
-        <span className="h-1.5 w-[14%] rounded-full" style={{ background: '#333' }} />
+        <span className="h-5 w-5 rounded-[2px]" style={{ background: 'var(--wire)' }} />
+        <span className="h-1.5 w-[14%] rounded-full" style={{ background: 'var(--wire)' }} />
         <span className="mx-auto h-4 w-4 rounded-full" style={{ background: accent }} />
-        <span className="h-1.5 w-[22%] rounded-full" style={{ background: '#333' }} />
+        <span className="h-1.5 w-[22%] rounded-full" style={{ background: 'var(--wire)' }} />
       </div>
     </div>
   )

@@ -14,7 +14,8 @@ export function PhoneMockup({
   return (
     <div className={className} style={{ width: W * scale, height: H * scale }}>
       <div
-        className="relative rounded-[54px] bg-[#0a0a0a] p-[11px] shadow-[0_28px_70px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
+        data-theme="dark"
+        className="relative rounded-[54px] bg-[#0a0a0a] p-[11px] text-(--ink) shadow-[0_28px_70px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
         style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: 'top left' }}
       >
         <div className="relative h-full w-full overflow-hidden rounded-[44px] bg-(--color-black-900)">

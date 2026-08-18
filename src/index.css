@@ -131,7 +131,7 @@
 
 /* ── base ─────────────────────────────────────────────────── */
 :root {
-  color-scheme: dark;
+  /* color-scheme is set per theme further down, not fixed here. */
   --tabbar-h: 68px;
   --nowplaying-h: 60px;
 }
@@ -155,15 +155,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Scrollbars — Spotify keeps them subtle and only on hover */
 .scroll-y { overflow-y: auto; scrollbar-width: thin; scrollbar-color: transparent transparent; }
-.scroll-y:hover { scrollbar-color: var(--color-black-300) transparent; }
+.scroll-y:hover { scrollbar-color: var(--line-strong) transparent; }
 .scroll-y::-webkit-scrollbar { width: 10px; }
 .scroll-y::-webkit-scrollbar-thumb { background: transparent; border-radius: 500px; border: 3px solid transparent; background-clip: content-box; }
-.scroll-y:hover::-webkit-scrollbar-thumb { background: var(--color-black-300); background-clip: content-box; }
+.scroll-y:hover::-webkit-scrollbar-thumb { background: var(--line-strong); background-clip: content-box; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Focus ring — visible for keyboard, absent for pointer */
-:focus-visible { outline: 2px solid var(--color-white-pure); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -266,6 +266,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   --pink-bg:     #fdeaf1;  --pink-line:  #dd8fab;  --pink-ink:  #8a1f44;
   --violet-bg:   #f0eafc;  --violet-line:#b39ce4;  --violet-ink:#4a2a86;
   --green-bg:    #e3f7ea;  --green-line: #7cc796;  --green-ink: #0d6b32;
+
+  /* Wireframe fills. Grey boxes standing in for content, so they have to read
+     as pencil marks on the surface behind them rather than as holes in it. */
+  --wire:        #d7d7dd;
+  --wire-strong: #c3c3cb;
 }
 
 [data-theme='dark'] {
@@ -291,6 +296,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   --pink-bg:     #33111c;  --pink-line:  #7a2a45;  --pink-ink:  #f0a8bf;
   --violet-bg:   #241436;  --violet-line:#5a3a86;  --violet-ink:#cbb0f0;
   --green-bg:    #0d3a1e;  --green-line: #1a7a3e;  --green-ink: #1ed760;
+
+  --wire:        #333333;
+  --wire-strong: #3a3a3a;
 }
 
 /* Theme changes are a deliberate act, so they get a short crossfade rather
@@ -299,6 +307,37 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   body, header, section, footer {
     transition: background-color .25s ease, color .25s ease, border-color .25s ease;
   }
+}
+
+/* ── scroll reveal ────────────────────────────────────────────
+   Transform and opacity only, so each block composites on the GPU and nothing
+   in the page relayouts as it arrives.
+
+   The hidden state is scoped to [data-reveal=on], which only JavaScript sets.
+   Without it these rules do nothing at all, so a script that fails to load
+   leaves a readable page rather than an empty one. That scoping is the whole
+   safety mechanism and is the reason it is written this way round.
+
+   14px, not 40. The distance only has to suggest that the block settled into
+   place; anything further reads as the page assembling itself. */
+[data-reveal='on'] .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal='on'] .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  /* Transitions rather than keyframes: if a block is scrolled past mid-flight
+     the transition retargets from where it is, where a keyframe would restart. */
+  transition:
+    opacity 420ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 420ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+/* Anything on screen at load appears without animating. */
+[data-reveal='on'] .reveal.reveal-instant {
+  transition: none;
 }
 
 /* ── site ─────────────────────────────────────────────────── */
@@ -330,7 +369,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .t-caption    { font-size: var(--text-caption);     line-height: var(--leading-caption);     font-weight: 400; }
 }
 
-.hairline { box-shadow: var(--shadow-subtle); }
+/* An inset hairline, in a colour that exists on both themes. It used to be a
+   fixed white at 8% opacity, which is a visible edge on #121212 and literally
+   nothing on white. */
+.hairline { box-shadow: var(--line) 0 0 0 1px inset; }
 
 /* Primary filled button — reference shape, Spotify colour.
    4px radius, flat fill, weight 700, no shadow.

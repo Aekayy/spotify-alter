@@ -72,7 +72,7 @@ const LEARNED = [
  */
 export function CaseStudy() {
   return (
-    <section id="case" className="scroll-mt-20 border-y border-(--line) bg-[#0d0d0d] py-16 md:py-[64px]">
+    <section id="case" className="scroll-mt-20 border-y border-(--line) bg-(--surface) py-16 md:py-[64px]">
       <div className="shell">
 
         {/* ── intro ── */}

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Nav } from './Nav'
 import { Hero } from './Hero'
 import { TryIt } from './demo/TryIt'
@@ -10,6 +11,7 @@ import { FeatureBand } from './FeatureBand'
 import { WebBand } from './WebBand'
 import { Walkthrough } from './mockups/Walkthrough'
 import { Footer } from './Footer'
+import { startReveal } from './reveal'
 
 /**
  * Section order follows musicweb.md: nav, hero, try it, the case study, then
@@ -20,6 +22,10 @@ import { Footer } from './Footer'
  * walkthrough carries that heading now because it is the one that shows it.
  */
 export default function Site() {
+  // Started after mount, so the hidden state only ever exists on a page where
+  // the script that removes it is already running.
+  useEffect(() => startReveal(), [])
+
   return (
     <DemoProvider>
     <div className="min-h-dvh bg-(--page) text-(--ink)">

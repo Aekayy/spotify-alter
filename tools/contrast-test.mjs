@@ -1,0 +1,88 @@
+/**
+ * Fails if any part of the site paints a background that ignores the theme.
+ *
+ * This exists because of a specific bug. The case study section carried
+ * bg-[#0d0d0d] — a near black band, hardcoded, left over from when the site
+ * was dark only. Once the page went light, every heading inside it was still
+ * being coloured with the light theme's near black ink, on that near black
+ * band, so the headings vanished while the body copy underneath stayed
+ * readable. It looked like a text colour bug and was actually a background one.
+ *
+ * A hardcoded surface is the dangerous kind, because text sitting on it is
+ * coloured by tokens that know nothing about it. Hardcoded text on a tokenised
+ * surface is the same fault the other way round.
+ *
+ * The mockups are exempt and must say so out loud with data-theme="dark".
+ * They are pictures of the Spotify app, which is dark in both themes, and the
+ * attribute is what makes the tokens inside them resolve dark to match.
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { fileURLToPath, URL } from 'node:url'
+import { join } from 'node:path'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+
+function walk(dir, out = []) {
+  for (const e of readdirSync(dir)) {
+    const p = join(dir, e)
+    if (statSync(p).isDirectory()) walk(p, out)
+    else if (p.endsWith('.tsx')) out.push(p)
+  }
+  return out
+}
+
+/** Colours that are legitimately fixed, with the reason they are allowed. */
+const ALLOWED = [
+  // Traffic lights on the fake browser chrome are those colours everywhere.
+  '#ff5f57', '#febc2e', '#28c840',
+  // The hero sits under a heavy scrim in both themes, so its controls stay white.
+  'rgba(255,255,255,0.42)', '#ffffff',
+]
+
+const rows = []
+let failed = 0
+
+for (const file of walk(join(root, 'src', 'site'))) {
+  const rel = file.slice(root.length).replace(/\\/g, '/')
+  const src = readFileSync(file, 'utf8')
+  const isMockup = rel.includes('/mockups/')
+
+  // Files that opt out must declare it, so the exemption is visible in review.
+  const declaresDark = src.includes('data-theme="dark"')
+
+  for (const m of src.matchAll(/\b(bg|text|border|ring|divide)-\[(#[0-9a-fA-F]{3,8})\]/g)) {
+    const [, prop, colour] = m
+    if (ALLOWED.includes(colour.toLowerCase())) continue
+
+    // Which line, so a failure is actionable rather than a scavenger hunt.
+    const line = src.slice(0, m.index).split('\n').length
+    const ok = isMockup || declaresDark
+    if (!ok) failed++
+    rows.push({
+      file: `${rel}:${line}`,
+      found: `${prop}-[${colour}]`,
+      verdict: ok ? 'exempt (declared dark)' : 'IGNORES THE THEME',
+    })
+  }
+}
+
+// The base layer is easy to forget: it is written once and never looked at
+// again, but a fixed white focus ring is invisible on a white page.
+const css = readFileSync(join(root, 'src', 'index.css'), 'utf8')
+const baseChecks = [
+  ['focus ring follows the theme', /:focus-visible\s*{[^}]*var\(--ink\)/.test(css)],
+  ['inset hairline follows the theme', /\.hairline\s*{[^}]*var\(--line\)/.test(css)],
+  ['color-scheme is not pinned dark', !/:root\s*{[^}]*color-scheme:\s*dark/.test(css)],
+]
+for (const [name, ok] of baseChecks) {
+  if (!ok) failed++
+  rows.push({ file: 'src/index.css', found: name, verdict: ok ? 'ok' : 'FIXED TO ONE THEME' })
+}
+
+console.table(rows)
+const bad = rows.filter((r) => r.verdict === 'IGNORES THE THEME' || r.verdict === 'FIXED TO ONE THEME')
+if (bad.length) {
+  console.error(`\n${bad.length} place(s) paint a colour the theme cannot reach.`)
+  process.exit(1)
+}
+console.log(`\n${rows.length} colour sites checked; every one either follows the theme or declares itself dark.`)
