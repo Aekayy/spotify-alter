@@ -1,15 +1,15 @@
 {
-  "name": "spotify-alter",
+  "name": "spotify-vibed",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Spotify Alter: change the pitch, speed and tone of any track and keep that version. WSOLA time-stretching, so pitch and tempo move independently.",
+  "description": "Spotify Vibed \u2014 real-time pitch, speed and tone customisation in the browser. Cleared sample library plus local file playback.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "test": "npm run test:build && node tools/logic-test.mjs && node tools/independence-test.mjs && node tools/engine-harness.mjs && node tools/render-test.mjs",
+    "test": "npm run test:build && node tools/logic-test.mjs && node tools/independence-test.mjs && node tools/quality-test.mjs && node tools/engine-harness.mjs && node tools/render-test.mjs",
     "test:build": "esbuild src/lib/format.ts src/audio/types.ts src/audio/presets.ts src/audio/wsola.ts --bundle --format=esm --outdir=dist-test --log-level=error && esbuild src/site/Site.tsx src/App.tsx --bundle --format=esm --platform=node --outdir=dist-ssr --alias:@=./src --external:react --external:react-dom --external:react/jsx-runtime --loader:.css=empty --log-level=error",
     "tracks": "python3 tools/gen_tracks.py public/audio",
     "build:standalone": "vite build -c vite.standalone.config.ts --outDir dist-standalone && node tools/make-standalone.mjs"
@@ -24,7 +24,9 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "esbuild": "^0.24.2",
+    "jsdom": "^30.0.1",
     "node-web-audio-api": "^2.2.0",
+    "puppeteer": "^25.8.0",
     "tailwindcss": "^4.0.0",
     "typescript": "~5.6.3",
     "vite": "^6.0.5"

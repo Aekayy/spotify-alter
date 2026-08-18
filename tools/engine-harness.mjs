@@ -18,7 +18,7 @@ const Wsola = ${Wsola.toString()};
 class VibeProcessor extends AudioWorkletProcessor {
   constructor() {
     super()
-    this.w = new Wsola(1024, 220)
+    this.w = new Wsola()
     this.playing = false
     this.loaded = false
     this.tick = 0

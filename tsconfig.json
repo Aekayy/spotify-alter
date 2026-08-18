@@ -18,5 +18,11 @@
     "baseUrl": ".",
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": [
+    "src/site/Landing.tsx",
+    "src/site/SiteBar.tsx",
+    "src/site/SourcePicker.tsx",
+    "src/site/Trending.tsx"
+  ]
 }

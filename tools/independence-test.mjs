@@ -20,7 +20,7 @@ function sine(freq, seconds) {
 
 /** Render until the source is exhausted; returns the whole output. */
 function render(source, { tempo, semitones }) {
-  const w = new Wsola(1024, 220)
+  const w = new Wsola()
   w.setSource([source])
   w.setTempo(tempo)
   w.setPitchSemitones(semitones)
@@ -138,7 +138,7 @@ console.log('\npitch and tempo are independent across all eight cases.')
     console.error('\nworklet source references something outside itself')
     process.exit(1)
   }
-  const w = new Bound(1024, 220)
+  const w = new Bound()
   const sig = new Float32Array(SR)
   for (let i = 0; i < sig.length; i++) sig[i] = Math.sin((2 * Math.PI * 440 * i) / SR)
   w.setSource([sig, sig.slice()])

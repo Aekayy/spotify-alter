@@ -126,7 +126,7 @@ export class AudioEngine {
 
   /** Same DSP, run on the main thread through a ScriptProcessorNode. */
   private buildFallback(): void {
-    const w = new Wsola(1024, 220)
+    const w = new Wsola()
     this.spWsola = w
     const node = this.ctx.createScriptProcessor(4096, 0, 2)
     node.onaudioprocess = (e) => {
