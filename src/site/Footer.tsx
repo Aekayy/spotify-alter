@@ -30,7 +30,7 @@ export function Footer() {
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <footer className="border-t border-(--line) py-14">
+    <footer className="border-t border-(--line) bg-(--footer) py-14">
       <div className="shell">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="max-w-[38ch]">

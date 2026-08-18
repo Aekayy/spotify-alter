@@ -51,7 +51,7 @@ if (light && dark) {
   // other's value and produces something nobody designed.
   const roles = ['--page', '--surface', '--surface-2', '--surface-3', '--line', '--line-strong',
     '--ink', '--ink-muted', '--accent', '--accent-ink', '--on-accent',
-    '--canvas', '--note', '--danger-bg', '--danger-ink',
+    '--canvas', '--note', '--footer', '--danger-bg', '--danger-ink',
     '--amber-bg', '--amber-ink', '--teal-bg', '--teal-ink',
     '--pink-bg', '--pink-ink', '--violet-bg', '--violet-ink', '--green-bg', '--green-ink']
   const missingLight = roles.filter((r) => !light[r])
@@ -85,6 +85,12 @@ if (light && dark) {
     ['green note', '--green-ink', '--green-bg', 4.5],
     // Borders are not text, so the lower non-text threshold applies.
     ['hairline on page', '--line', '--page', 1.2],
+
+    // The footer has to read as a separate band rather than as more page. Only
+    // a hairline separated them before, which at the end of a long scroll is
+    // not enough to say the content has finished.
+    ['the footer against the page', '--footer', '--page', 1.18],
+    ['muted text on the footer', '--ink-muted', '--footer', 4.5],
 
     // These three are why the selected states were invisible in light mode.
     // Contrast between text and its background was fine throughout; what was

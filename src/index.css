@@ -291,6 +291,12 @@ body {
      as pencil marks on the surface behind them rather than as holes in it. */
   --wire:        #d7d7dd;
   --wire-strong: #c3c3cb;
+
+  /* The footer is its own band, not another section.
+     Light recedes: a cool grey a clear step below the page, 1.28:1, which is
+     comfortably enough to read as a change of surface rather than a rounding
+     error. Muted text still measures 5.79:1 on it. */
+  --footer:      #e0e4ea;
 }
 
 [data-theme='dark'] {
@@ -323,6 +329,13 @@ body {
 
   --wire:        #333333;
   --wire-strong: #3a3a3a;
+
+  /* Dark cannot recede. The page is already #121212, so even pure black only
+     reaches 1.12:1 against it and reads as the same surface with the lights
+     off. The band goes the other way instead and lifts slightly, which at
+     1.21:1 is the clearer signal and keeps the footer feeling like a distinct
+     plate rather than a darker hole. */
+  --footer:      #242424;
 }
 
 /* Theme changes are a deliberate act, so they get a short crossfade rather
