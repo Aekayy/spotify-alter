@@ -214,6 +214,14 @@ const checks = [
   // is not, so both variants have to be reachable from the markup.
   ['quiet selected state exists',     /btn-selected-quiet/.test(site) || /btn-selected/.test(site)],
   ['selection survives scrolling',    /btn-selected/.test(site)],
+
+  // ── phones
+  // A grid item's min-width defaults to auto, so it will not shrink past its
+  // content. An uploaded file with a long name widened the panel column and
+  // made the whole document pan sideways; truncate on the title could not help,
+  // because the column itself was what grew.
+  ['player column can shrink',        /class="flex min-w-0 flex-col p-6"/.test(site)],
+  ['controls column can shrink',      /class="min-w-0 border-t/.test(site)],
 ]
 
 let bad = 0

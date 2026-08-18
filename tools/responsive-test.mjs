@@ -9,8 +9,9 @@
  * every section scrollable.
  *
  * It cannot catch text wrapping badly or a grid looking cramped. Those need
- * eyes. What it does catch is the class of bug that made the desktop mockup
- * 490px wide inside a 343px column.
+ * eyes. What it does catch is the two classes of bug that have actually
+ * reached a phone here: a fixed pixel width larger than the screen, and an
+ * item that refuses to shrink below its own content.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
@@ -103,6 +104,86 @@ for (const file of walk(join(root, 'src', 'site'))) {
       result: scrollable ? 'scrolls' : 'OVERFLOWS',
     })
   }
+}
+
+/*
+ * Items that cannot shrink.
+ *
+ * The checks above only knew about widths written into the markup, so they
+ * passed while a phone was still panning sideways. The cause was a different
+ * shape of bug entirely: a grid item's default min-width is auto, meaning it
+ * refuses to shrink below its own content. Put a long unbroken filename in a
+ * column and the column grows past the viewport, and no amount of truncate on
+ * the text inside can help, because it is the item that is expanding.
+ *
+ * So this looks for the combination that causes it: a grid or flex container
+ * holding a child that renders interpolated text, where nothing in the chain
+ * allows shrinking.
+ */
+const shrinkRows = []
+for (const file of walk(join(root, 'src', 'site'))) {
+  const src = readFileSync(file, 'utf8')
+  const rel = file.slice(root.length).replace(/\\/g, '/')
+
+  /*
+   * Items, not containers. The container is normally a block box that fills
+   * its parent and is in no danger; it is the item inside a grid or flex row
+   * whose min-width defaults to auto and therefore refuses to shrink.
+   *
+   * Only repeated items are judged here, because they are the ones this can
+   * read reliably: the element opened immediately inside a .map(. Fixed
+   * columns are asserted by name in render-test instead, where the intent is
+   * unambiguous and a heuristic would only add noise.
+   */
+  // Screens inside a device frame render at a fixed size and are then scaled,
+  // so shrinking does not apply to them.
+  if (rel.includes('/mockups/')) continue
+
+  const itemPattern = /\.map\(\([^)]*\)\s*=>\s*\(?\s*<(?:div|button|li)[^>]*className="([^"]*)"/g
+
+  for (const m of src.matchAll(itemPattern)) {
+    const cls = m[1] ?? ''
+    const line = src.slice(0, m.index).split('\n').length
+
+    // Only worth checking if the thing inside has a length nobody controls.
+    const block = src.slice(m.index, m.index + 700)
+    const holdsDynamicText = /\{[a-z][\w.]*\.(title|artist|name|label)\}/.test(block)
+    if (!holdsDynamicText) continue
+
+    // A container that pins its own minimum width is deliberately wider than
+    // the screen and lives inside something that scrolls, which is a different
+    // and already-handled case.
+    if (/\bmin-w-\[\d+px\]/.test(cls)) continue
+
+    // The item must be able to shrink, or be told to truncate. Checking the
+    // item itself is the point: truncate on a descendant cannot rescue a box
+    // whose own min-width is auto.
+    const canShrink = /\bmin-w-0\b/.test(cls) || /\btruncate\b/.test(cls)
+    shrinkRows.push({
+      file: `${rel}:${line}`,
+      container: cls.slice(0, 46),
+      holds: 'text from data',
+      result: canShrink ? 'can shrink' : 'CANNOT SHRINK',
+    })
+    if (!canShrink) failed++
+  }
+}
+if (shrinkRows.length) {
+  console.log('\nlayout items holding text of unknown length:')
+  console.table(shrinkRows)
+}
+
+// The page must not be able to pan sideways whatever slips through above.
+const css = readFileSync(join(root, 'src', 'index.css'), 'utf8')
+const guards = [
+  ['page cannot scroll sideways', /html,\s*body\s*\{\s*overflow-x:\s*clip/.test(css)],
+  // hidden would break the sticky header; clip is the one that does not.
+  ['guard does not break sticky', !/html,\s*body\s*\{\s*overflow-x:\s*hidden/.test(css)],
+  ['long words wrap', /overflow-wrap:\s*break-word/.test(css)],
+]
+for (const [name, ok] of guards) {
+  rows.push({ file: 'src/index.css', element: name, viewport: 'all', width: '—', available: '—', result: ok ? 'fits' : 'OVERFLOWS' })
+  if (!ok) failed++
 }
 
 console.table(rows)

@@ -140,6 +140,29 @@
 
 html, body, #root { height: 100%; }
 
+/* Nothing may make the page pan sideways.
+ *
+ * On a phone this is the difference between a site and a broken one: a single
+ * element a few pixels too wide turns every swipe into a fight, and the reader
+ * blames the whole page rather than the one control at fault. An uploaded file
+ * called something like "Giornos theme but its only the good part.mp3" did
+ * exactly that.
+ *
+ * clip rather than hidden, deliberately. overflow: hidden creates a scroll
+ * container, which silently breaks position: sticky on the header; clip does
+ * not, so the bar still sticks. Descendants that want their own horizontal
+ * scroll, such as the case study boards, are unaffected — they carry their own
+ * overflow-x: auto and remain scrollable inside this.
+ *
+ * This is a backstop, not the fix. The causes are still fixed at the element
+ * that overflows; this only guarantees that the next one cannot ruin the page
+ * before anybody notices it. */
+html, body { overflow-x: clip; }
+
+/* A long unbroken string — a filename, a URL — should wrap rather than push its
+   container wider than the screen. */
+body { overflow-wrap: break-word; }
+
 body {
   margin: 0;
   background: var(--page);

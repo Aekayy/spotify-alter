@@ -123,7 +123,7 @@ export function TryIt() {
         {/* ── control panel ── */}
         <div ref={panelRef} className="hairline mx-auto mt-10 max-w-[1200px] rounded-[4px] bg-(--surface)">
           <div className="grid lg:grid-cols-[1fr_1px_1fr]">
-            <div className="flex flex-col p-6">
+            <div className="flex min-w-0 flex-col p-6">
               <div className="mb-5 flex items-center gap-4">
                 <Cover from={d.track.cover[0]} to={d.track.cover[1]} src={d.track.art}
                   alt={`${d.track.title} by ${d.track.artist}`} rounded="xs" className="h-16 w-16 shrink-0" />
@@ -173,7 +173,7 @@ export function TryIt() {
 
             <div className="hidden bg-(--surface-2) lg:block" />
 
-            <div className="border-t border-(--line) p-6 lg:border-t-0">
+            <div className="min-w-0 border-t border-(--line) p-6 lg:border-t-0">
               <div className="mb-5 flex gap-2">
                 {(['original', 'yours'] as const).map((k) => (
                   <button

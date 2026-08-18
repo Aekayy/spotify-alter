@@ -41,7 +41,7 @@ export function FeatureBand() {
 
         <div className="grid gap-12 sm:grid-cols-3 sm:gap-6">
           {COLUMNS.map((c) => (
-            <div key={c.title} className="flex flex-col items-center text-center">
+            <div key={c.title} className="flex min-w-0 flex-col items-center text-center">
               <PhoneFrame scale={0.44}>{c.screen}</PhoneFrame>
               <h3 className="t-body mt-8 font-semibold text-(--ink)">{c.title}</h3>
               <p className="t-body-sm mt-2 max-w-[30ch] text-(--ink-muted)">{c.body}</p>
