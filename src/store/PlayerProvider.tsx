@@ -58,7 +58,6 @@ const ACCEPTED = /\.(mp3|m4a|aac|wav|flac|ogg|oga|opus|webm)$/i
 const MAX_BYTES = 120 * 1024 * 1024
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
-  const elRef = useRef<HTMLAudioElement | null>(null)
   const engineRef = useRef<AudioEngine | null>(null)
   /** Object URLs we own and must revoke — leaking these pins whole files in memory. */
   const urlsRef = useRef<Set<string>>(new Set())
@@ -78,31 +77,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const queue = source === 'local' ? localTracks : TRACKS
 
-  // One element and one MediaElementSource for the life of the app.
-  // createMediaElementSource throws on a second call for the same element.
+  // Audio is decoded up front and pulled by the stretcher worklet. See
+  // AudioEngine for why a live media element cannot drive independent tempo.
   useEffect(() => {
-    const el = new Audio()
-    el.preload = 'auto'
-    el.loop = true
-    el.src = TRACKS[0].src
-    elRef.current = el
-
-    const onTime = () => setTime(el.currentTime)
-    const onMeta = () => setDuration(el.duration || 0)
-    const onPlay = () => setPlaying(true)
-    const onPause = () => setPlaying(false)
-    el.addEventListener('timeupdate', onTime)
-    el.addEventListener('loadedmetadata', onMeta)
-    el.addEventListener('play', onPlay)
-    el.addEventListener('pause', onPause)
-
     const urls = urlsRef.current
     return () => {
-      el.removeEventListener('timeupdate', onTime)
-      el.removeEventListener('loadedmetadata', onMeta)
-      el.removeEventListener('play', onPlay)
-      el.removeEventListener('pause', onPause)
-      el.pause()
       engineRef.current?.dispose()
       engineRef.current = null
       for (const u of urls) URL.revokeObjectURL(u)
@@ -111,10 +90,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const ensureEngine = useCallback(async () => {
-    const el = elRef.current
-    if (!el) return null
     if (!engineRef.current) {
-      const engine = new AudioEngine(el)
+      const engine = new AudioEngine()
+      engine.onPosition = (s) => setTime(s)
+      engine.onEnded = () => setPlaying(false)
       engineRef.current = engine
       setAnalyser(engine.analyser)
     }
@@ -130,19 +109,22 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     void (async () => {
       const engine = await ensureEngine()
       engine?.apply(rendering === 'original' ? NEUTRAL : settings)
-      try { await elRef.current?.play() } catch { /* needs a gesture */ }
+      engine?.play()
+      setPlaying(true)
     })()
   }, [ensureEngine, rendering, settings])
 
-  const pause = useCallback(() => { elRef.current?.pause() }, [])
+  const pause = useCallback(() => {
+    engineRef.current?.pause()
+    setPlaying(false)
+  }, [])
   const toggle = useCallback(() => { playing ? pause() : play() }, [playing, pause, play])
 
   const seek = useCallback((seconds: number) => {
-    const el = elRef.current
-    if (!el) return
-    el.currentTime = Math.max(0, Math.min(seconds, el.duration || 0))
-    setTime(el.currentTime)
-  }, [])
+    const clamped = Math.max(0, Math.min(seconds, duration))
+    engineRef.current?.seek(clamped)
+    setTime(clamped)
+  }, [duration])
 
   const findTrack = useCallback((id: string): Track | undefined =>
     TRACKS.find((t) => t.id === id) ?? localTracks.find((t) => t.id === id), [localTracks])
@@ -150,24 +132,26 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const selectTrack = useCallback((id: string, nextSettings?: VibeSettings) => {
     const t = findTrack(id)
     if (!t) return
-    const el = elRef.current
     setTrack(t)
-    setDuration(t.duration || 0)
     if (isLocal(t)) setSourceState('local')
     if (nextSettings) {
       setSettings(nextSettings)
       setRenderingState(isNeutral(nextSettings) ? 'original' : 'yours')
     }
-    if (el) {
-      el.src = srcOf(t)
-      el.currentTime = 0
-      setTime(0)
-      void (async () => {
-        const engine = await ensureEngine()
-        engine?.apply(nextSettings ?? (rendering === 'original' ? NEUTRAL : settings))
-        try { await el.play() } catch { /* needs a gesture */ }
-      })()
-    }
+    void (async () => {
+      const engine = await ensureEngine()
+      if (!engine) return
+      try {
+        const res = await fetch(srcOf(t))
+        const audio = await engine.decode(await res.arrayBuffer())
+        await engine.load(audio)
+        setDuration(audio.duration)
+        setTime(0)
+        engine.apply(nextSettings ?? (rendering === 'original' ? NEUTRAL : settings))
+        engine.play()
+        setPlaying(true)
+      } catch { /* unreadable source */ }
+    })()
   }, [findTrack, ensureEngine, rendering, settings])
 
   const step = useCallback((delta: number) => {

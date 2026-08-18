@@ -1,5 +1,7 @@
 import { TRACKS } from '@/data/tracks'
 import { Cover } from '@/components/ui/Cover'
+import { useDemoContext } from './demo/DemoContext'
+import { Play } from '@/components/Icons'
 import { PhoneFrame } from './mockups/PhoneFrame'
 import { LibraryScreen } from './mockups/Screens'
 import { COMMUNITY } from '@/store/library'
@@ -10,7 +12,14 @@ import { describe } from '@/lib/format'
  * bare cards, centred filled button beneath.
  */
 export function Showcase() {
+  const demo = useDemoContext()
   const cards = [...COMMUNITY, ...COMMUNITY].slice(0, 12)
+
+  /** Load this version into the player above and take the reader to it. */
+  const play = (trackId: string, settings: (typeof COMMUNITY)[number]['settings']) => {
+    demo.playVersion(trackId, settings)
+    document.getElementById('try')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
   return (
     <section className="py-16 md:py-[64px]">
       <div className="shell">
@@ -21,24 +30,34 @@ export function Showcase() {
           Versions, not files
         </h2>
         <p className="t-body mx-auto mb-9 max-w-[50ch] text-center text-[#a7a7a7]">
-          Every one of these is four numbers. Play one and it applies to your own copy
-          of the track.
+          Every one of these is four numbers. Play one and it loads into the player above
+          with those settings already applied.
         </p>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {cards.map((v, i) => {
             const t = TRACKS.find((x) => x.id === v.trackId) ?? TRACKS[0]
             return (
-              <div key={`${v.id}-${i}`}>
-                <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} alt={`${t.title} by ${t.artist}`}
+              <button
+                key={`${v.id}-${i}`}
+                onClick={() => play(v.trackId, v.settings)}
+                className="group text-left"
+                aria-label={`Play ${v.name} by ${v.author}`}
+              >
+                <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} alt=""
                   rounded="xs" className="mb-4 aspect-square w-full">
                   <span className="t-caption absolute left-2 top-2 rounded-[4px] bg-black/65 px-1.5 py-[2px] font-semibold uppercase tracking-wider text-white">
                     {describe(v.settings).split(' · ')[0]}
                   </span>
+                  <span className="absolute inset-0 grid place-items-center bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="grid h-11 w-11 place-items-center rounded-full bg-[#1ed760] text-black">
+                      <Play size={18} className="ml-[2px]" />
+                    </span>
+                  </span>
                 </Cover>
                 <div className="t-body-sm truncate font-semibold text-white">{v.name}</div>
                 <div className="t-body-sm truncate text-[#a7a7a7]">{v.author}</div>
-              </div>
+              </button>
             )
           })}
         </div>

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { useDemo } from './useDemo'
+import { useDemoContext } from './DemoContext'
 import { Spectrum } from '@/components/vibe/Spectrum'
 import { Cover } from '@/components/ui/Cover'
 import { PRESETS } from '@/audio/presets'
@@ -38,7 +38,7 @@ function Slider({
  * own device on the other, then a flat control panel underneath.
  */
 export function TryIt() {
-  const d = useDemo()
+  const d = useDemoContext()
   const [q, setQ] = useState('')
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [dragging, setDragging] = useState(false)
@@ -144,10 +144,16 @@ export function TryIt() {
                   <div className="t-body truncate font-semibold text-white">{d.track.title}</div>
                   <div className="t-body-sm truncate text-[#a7a7a7]">{d.track.artist}</div>
                 </div>
-                <button onClick={d.toggle} aria-label={d.playing ? 'Pause' : 'Play'}
-                  className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-[#121212]">
-                  {!d.playing && <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/40" />}
-                  {d.playing ? <Pause size={19} /> : <Play size={19} className="ml-[2px]" />}
+                <button
+                  onClick={d.toggle}
+                  disabled={d.loading}
+                  aria-label={d.loading ? 'Loading' : d.playing ? 'Pause' : 'Play'}
+                  className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-[#121212] disabled:opacity-60"
+                >
+                  {!d.playing && !d.loading && <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/40" />}
+                  {d.loading
+                    ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#121212]/25 border-t-[#121212]" />
+                    : d.playing ? <Pause size={19} /> : <Play size={19} className="ml-[2px]" />}
                 </button>
               </div>
 

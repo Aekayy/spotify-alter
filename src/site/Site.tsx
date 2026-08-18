@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Banner, Nav } from './Nav'
 import { Hero } from './Hero'
 import { TryIt } from './demo/TryIt'
+import { DemoProvider } from './demo/DemoContext'
 import { Showcase } from './Showcase'
 import { HowItWorks } from './HowItWorks'
 import { ForArtists } from './ForArtists'
@@ -16,6 +17,7 @@ import { Footer } from './Footer'
 export default function Site() {
   const [banner, setBanner] = useState(true)
   return (
+    <DemoProvider>
     <div className="min-h-dvh bg-[#121212]">
       {banner && <Banner onDismiss={() => setBanner(false)} />}
       <Nav />
@@ -30,5 +32,6 @@ export default function Site() {
       </main>
       <Footer />
     </div>
+    </DemoProvider>
   )
 }

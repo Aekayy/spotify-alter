@@ -99,25 +99,40 @@ MediaElementSource
                                 master gain ─► AnalyserNode ─► destination
 ```
 
-**Speed is handled on the media element.** `preservesPitch` gives you a time-stretcher the browser already ships. Reimplementing it in the graph would be slower and worse.
+**Tempo and pitch are separate attributes of one stretcher**, mirroring how BASS_FX exposes `BASS_ATTRIB_TEMPO` and `BASS_ATTRIB_TEMPO_PITCH` over SoundTouch. The decomposition:
 
-**Pitch is handled in the graph**, because the platform offers nothing. `PitchShifter` runs two delay lines whose delay times are swept by looping ramp buffers — a linearly changing delay resamples the signal, which transposes it. Each ramp has to reset, and that reset is a discontinuity, so two taps run half a window apart and equal-power crossfade, hiding each reset behind the other.
+```
+resampling by rho     ->  pitch x rho,     speed x rho
+time-stretch by tau   ->  pitch unchanged, speed x 1/tau
 
-**The bypass path is not an optimisation, it's a correctness guarantee.** A granular shifter is never perfectly transparent at unity. Routing around it at `pitch === 0` means an untouched track is bit-identical to the original — which is exactly the promise the product makes.
+stretch, then resample:   pitch = rho,     speed = rho / tau
+so for a wanted speed s:  tau = rho / s
+```
+
+Pitch is set entirely by the resample ratio, tempo entirely by the stretch factor. Moving one cannot move the other. `npm test` measures both axes on eight cases and fails if either leaks into the other.
+
+**Why a decoded buffer rather than a media element.** A time-stretcher has to consume its input at a rate it chooses. A live `MediaElementSource` always delivers at exactly 1x, so it can never feed one. Audio is decoded up front and pulled by the worklet, which is also how BASS works.
+
+**Why WSOLA rather than plain overlap-add.** Before each grain is mixed in, the source position is searched within a small window for the offset that best correlates with what has already been written. Skipping that search is what makes granular pitch shifting warble, which the previous implementation did past about seven semitones.
 
 ### Verifying the DSP
 
-`npm test` runs three suites: 45 logic assertions, a server-render of the full tree (16 checks — catches runtime errors that typechecking cannot), and an offline DSP verification that renders a 440 Hz sine through the shifter at five intervals and measures the dominant output frequency by Goertzel probe:
+`npm test` runs three suites: 45 logic assertions, an offline DSP verification, and a server-render of both surfaces.
 
-| semitones | expected | measured | error |
-|---:|---:|---:|---:|
-| 0 | 440 Hz | 440 Hz | 0 ¢ |
-| +12 | 880 Hz | 873 Hz | −14 ¢ |
-| +7 | 659 Hz | 657 Hz | −6 ¢ |
-| −12 | 220 Hz | 223 Hz | +23 ¢ |
-| −5 | 330 Hz | 323 Hz | −35 ¢ |
+The DSP suite renders a 440 Hz tone through the real `Wsola` class and measures **frequency and duration together** on every case, because the product's core claim is that the two are independent:
 
-This test earned its keep. The first implementation derived the sweep depth from the *absolute* semitone count, which is only correct going up. Going up an octave needs a depth of `1.0 × window`; going down needs `0.5`. The bug made every downward shift roughly twice as deep as it should be, and at −12 it collapsed the ratio to zero. Upward shifts looked perfect the whole time.
+| case | want Hz | got Hz | want s | got s |
+|---|---:|---:|---:|---:|
+| neutral | 440 | 440 | 4.00 | 4.00 |
+| pitch +7 only | 659 | 662 | 4.00 | 4.00 |
+| pitch −12 only | 220 | 220 | 4.00 | 4.02 |
+| tempo 0.5 only | 440 | 441 | 8.00 | 8.00 |
+| tempo 1.5 only | 440 | 440 | 2.67 | 2.67 |
+| −5 and 0.78 together | 330 | 330 | 5.13 | 5.12 |
+
+Pitch lands within 14 cents, duration within 0.4%.
+
+Both of these tests have caught real bugs. The overlap-add originally wrote every grain to the same offset instead of advancing the write head by one synthesis hop, which produced about 20 ms of audio and then silence. And the worklet source, which is built by stringifying the class, was emitting `class { ... }` with no binding, because bundlers write the class anonymously. That one is a syntax error that only appears in a browser, so there is now a guard asserting the generated source compiles standalone.
 
 ---
 
