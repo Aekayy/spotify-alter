@@ -11,14 +11,14 @@ export function Walkthrough() {
   const onBeatChange = useCallback((i: number) => setBeat((b) => (b === i ? b : i)), [])
 
   return (
-    <section id="walkthrough" className="scroll-mt-20 border-y border-[#282828] bg-[#181818] py-16 md:py-[64px]">
+    <section id="walkthrough" className="scroll-mt-20 border-y border-(--line) bg-(--surface) py-16 md:py-[64px]">
       <div className="shell">
         <div className="mb-12 max-w-[58ch]">
-          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-(--accent-ink)">
             How it works
           </p>
-          <h2 className="t-heading text-white">From song to yours in four taps</h2>
-          <p className="t-body mt-5 max-w-[44ch] text-[#a7a7a7]">
+          <h2 className="t-heading text-(--ink)">From song to yours in four taps</h2>
+          <p className="t-body mt-5 max-w-[44ch] text-(--ink-muted)">
             One screen, no menus. Pick any step to jump to it.
           </p>
         </div>
@@ -49,32 +49,32 @@ export function Walkthrough() {
                     onClick={() => { setSeek({ index: i, nonce: Date.now() }); setPlaying(true) }}
                     aria-current={active ? 'step' : undefined}
                     className={cn(
-                      'group flex w-full gap-5 border-t border-[#282828] py-5 text-left transition-colors',
+                      'group flex w-full gap-5 border-t border-(--line) py-5 text-left transition-colors',
                       i === BEATS.length - 1 && 'border-b',
                     )}
                   >
                     <span className={cn(
                       't-caption mt-1 w-6 shrink-0 font-bold tabular-nums transition-colors',
-                      active ? 'text-[#1ed760]' : 'text-[#a7a7a7]',
+                      active ? 'text-(--accent-ink)' : 'text-(--ink-muted)',
                     )}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className={cn(
                         't-sub block transition-colors',
-                        active ? 'text-white' : 'text-[#a7a7a7] group-hover:text-[#a7a7a7]',
+                        active ? 'text-(--ink)' : 'text-(--ink-muted) group-hover:text-(--ink-muted)',
                       )}>
                         {b.title}
                       </span>
                       <span className={cn(
                         't-body-sm mt-1.5 block max-w-[52ch] transition-colors',
-                        active ? 'text-[#a7a7a7]' : 'text-[#a7a7a7]',
+                        active ? 'text-(--ink-muted)' : 'text-(--ink-muted)',
                       )}>
                         {b.body}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="mt-4 block h-[2px] w-full origin-left bg-[#1ed760] transition-transform duration-200"
+                        className="mt-4 block h-[2px] w-full origin-left bg-(--accent) transition-transform duration-200"
                         style={{ transform: `scaleX(${active ? 1 : 0})` }}
                       />
                     </span>

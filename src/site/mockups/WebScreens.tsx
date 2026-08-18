@@ -1,3 +1,11 @@
+/*
+ * @theme-exempt — desktop screens, drawn inside browser chrome
+ *
+ * These are pixels of the Spotify app, and the Spotify app is dark in both
+ * themes. Everything here renders inside BrowserFrame, which carries
+ * data-theme="dark", so the literal values below sit on the surface they were
+ * chosen for. A light variant would be a picture of an app that does not exist.
+ */
 import { Cover } from '@/components/ui/Cover'
 import {
   Dots, Heart, Home, Library, Pause, Play, Repeat, Search, Shuffle,

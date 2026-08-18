@@ -45,10 +45,21 @@ let failed = 0
 for (const file of walk(join(root, 'src', 'site'))) {
   const rel = file.slice(root.length).replace(/\\/g, '/')
   const src = readFileSync(file, 'utf8')
-  const isMockup = rel.includes('/mockups/')
 
-  // Files that opt out must declare it, so the exemption is visible in review.
-  const declaresDark = src.includes('data-theme="dark"')
+  /*
+   * Exemption is something a file states, never something its folder confers.
+   *
+   * This used to exempt everything under mockups/, which was wrong in a way
+   * that took a bug to expose. Walkthrough.tsx lives there but is a section of
+   * the marketing page, not a device screen: it painted its own #181818 band
+   * and the Pause button on top of it took its colour from the theme, so in
+   * light mode the label went near-black on a near-black strip. The file was
+   * never checked, because of where it happened to sit.
+   *
+   * A file is exempt if it renders a dark surface itself, or if it says in one
+   * line why it is drawn inside one. Both are visible when reading the file.
+   */
+  const declaresDark = src.includes('data-theme="dark"') || src.includes('@theme-exempt')
 
   for (const m of src.matchAll(/\b(bg|text|border|ring|divide)-\[(#[0-9a-fA-F]{3,8})\]/g)) {
     const [, prop, colour] = m
@@ -56,12 +67,12 @@ for (const file of walk(join(root, 'src', 'site'))) {
 
     // Which line, so a failure is actionable rather than a scavenger hunt.
     const line = src.slice(0, m.index).split('\n').length
-    const ok = isMockup || declaresDark
+    const ok = declaresDark
     if (!ok) failed++
     rows.push({
       file: `${rel}:${line}`,
       found: `${prop}-[${colour}]`,
-      verdict: ok ? 'exempt (declared dark)' : 'IGNORES THE THEME',
+      verdict: ok ? 'exempt (declares a dark surface)' : 'IGNORES THE THEME',
     })
   }
 
@@ -71,12 +82,12 @@ for (const file of walk(join(root, 'src', 'site'))) {
   for (const m of src.matchAll(/\b(bg|text|border|ring|divide)-(white|black)(\/\d+)?\b/g)) {
     const [found] = m
     const line = src.slice(0, m.index).split('\n').length
-    const ok = isMockup || declaresDark
+    const ok = declaresDark
     if (!ok) failed++
     rows.push({
       file: `${rel}:${line}`,
       found,
-      verdict: ok ? 'exempt (declared dark)' : 'IGNORES THE THEME',
+      verdict: ok ? 'exempt (declares a dark surface)' : 'IGNORES THE THEME',
     })
   }
 
@@ -94,12 +105,12 @@ for (const file of walk(join(root, 'src', 'site'))) {
     if (!dark) continue
 
     const line = src.slice(0, m.index).split('\n').length
-    const ok = isMockup || declaresDark
+    const ok = declaresDark
     if (!ok) failed++
     rows.push({
       file: `${rel}:${line}`,
       found: `inline dark background`,
-      verdict: ok ? 'exempt (declared dark)' : 'IGNORES THE THEME',
+      verdict: ok ? 'exempt (declares a dark surface)' : 'IGNORES THE THEME',
     })
   }
 }

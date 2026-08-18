@@ -1,3 +1,11 @@
+/*
+ * @theme-exempt — the animated phone walkthrough
+ *
+ * These are pixels of the Spotify app, and the Spotify app is dark in both
+ * themes. Everything here renders inside PhoneFrame, which carries
+ * data-theme="dark", so the literal values below sit on the surface they were
+ * chosen for. A light variant would be a picture of an app that does not exist.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PhoneFrame, SCREEN_H, SCREEN_W } from './PhoneFrame'
 import { PlayerScreen, SheetScreen, SavedScreen } from './Screens'

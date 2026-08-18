@@ -1,3 +1,11 @@
+/*
+ * @theme-exempt — phone screens, drawn inside a device frame
+ *
+ * These are pixels of the Spotify app, and the Spotify app is dark in both
+ * themes. Everything here renders inside PhoneFrame, which carries
+ * data-theme="dark", so the literal values below sit on the surface they were
+ * chosen for. A light variant would be a picture of an app that does not exist.
+ */
 import { Cover } from '@/components/ui/Cover'
 import {
   Check, ChevronDown, ChevronRight, Dots, Download, Globe, Heart, Lock, Pause, Play,
