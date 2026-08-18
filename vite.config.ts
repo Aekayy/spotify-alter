@@ -18,7 +18,7 @@ const here = fileURLToPath(new URL('.', import.meta.url))
  */
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: './',
+  base: '/',
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

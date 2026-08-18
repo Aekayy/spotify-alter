@@ -8,6 +8,7 @@ import { HowItWorks } from './HowItWorks'
 import { ForArtists } from './ForArtists'
 import { CaseStudy } from './casestudy/CaseStudy'
 import { FeatureBand } from './FeatureBand'
+import { WebBand } from './WebBand'
 import { Walkthrough } from './mockups/Walkthrough'
 import { Footer } from './Footer'
 
@@ -27,6 +28,7 @@ export default function Site() {
         <TryIt />
         <Showcase />
         <FeatureBand />
+        <WebBand />
         <HowItWorks />
         <ForArtists />
         <CaseStudy />

@@ -42,6 +42,8 @@ const checks = [
   ['upload control present',          /Upload your own/.test(site) && /type="file"/.test(site)],
   ['sample tracks offered',           /Or pick one of ours/.test(site)],
   ['no search box',                   !/Search by title/.test(site)],
+  ['desktop mockups present',         /On the desktop/.test(site) && /open\.spotify\.com/.test(site)],
+  ['desktop shows the alter panel',   /Versions from around the world/.test(site) || /Make it yours/.test(site)],
   ['worldwide versions section',      /Play it the way someone in Seoul does/.test(site)],
   ['all 8 samples listed',            (site.match(/Midnight Drive|Neon Rush|Static Bloom|Low Ember|Paper Lanterns|Cross Signal|Tide Glass|Iron Window/g) ?? []).length >= 8],
   ['pitch control',                   /Pitch/.test(site)],
@@ -79,16 +81,20 @@ const checks = [
   ['footer disclaimer',               /Not affiliated/.test(site)],
 
   // ── the site must NOT contain the product
-  ['no tab bar',                      !/Your Library/.test(site)],
+  // Your Library now appears legitimately in the desktop mockup's sidebar, so
+  // the marker moved to the app's primary nav landmark, which the site has not
+  ['no product tab bar',              !/aria-label="Primary"/.test(site)],
   // "Your versions" is now legitimate site copy in the library mockup, so the
   // product marker moved to a string only the app's collection screen carries
   ['no product library screen',       !/From other listeners/.test(site)],
   ['no save sheet',                   !/Save to my library/.test(site)],
-  // "Drag the dot" is now legitimate site copy in the walkthrough, so the
-  // product marker has to be something only the app's onboarding says.
-  ['no onboarding',                   !/Save and finish/.test(site)],
-  ['no search screen',                !/Versions, artists, or moods/.test(site)],
-  ['no in-product vibe sheet',        !/Move something first/.test(site)],
+  // Markers verified against what the app actually renders. Earlier ones
+  // checked for strings behind interaction, so they passed on both surfaces
+  // and proved nothing.
+  ['no product home screen',          !/Versions made by people, not algorithms/.test(site)],
+  ['no product shelves',              !/Because you saved a version/.test(site)],
+  ['no product play counts',          !/From people with taste like yours/.test(site)],
+  ['no product trending shelf',       !/Most played versions this week/.test(site)],
 
   // ── the product still stands on its own
   ['app renders',                     app.length > 3000],
