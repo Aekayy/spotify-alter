@@ -33,10 +33,18 @@ export function Breadcrumb() {
         {/* Hidden on phones. Three levels, two marks and a theme toggle do not
             fit beside a call to action at 375px, and the level that matters is
             the one you are on. */}
-        <li className="hidden md:block">
+        {/* Four levels is a lot of bar, so they drop off from the left as room
+            runs out: the further from the current page, the sooner it goes.
+            Home and Projects need a wide viewport, Side Quests holds on to the
+            tablet range, and the project itself never leaves. */}
+        <li className="hidden lg:block">
           <span className="t-body-sm text-(--ink-muted)">Home</span>
         </li>
-        <Chevron className="hidden md:block" />
+        <Chevron className="hidden lg:block" />
+        <li className="hidden lg:block">
+          <span className="t-body-sm text-(--ink-muted)">Projects</span>
+        </li>
+        <Chevron className="hidden lg:block" />
         <li className="hidden md:block">
           <span className="t-body-sm whitespace-nowrap text-(--ink-muted)">Side Quests</span>
         </li>

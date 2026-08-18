@@ -243,11 +243,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 [data-theme='light'] {
   color-scheme: light;
   --page:        #ffffff;
-  --surface:     #f7f7f8;
-  --surface-2:   #ededf0;
-  --surface-3:   #e0e0e4;
-  --line:        #dcdce1;
-  --line-strong: #b9b9c0;
+  --surface:     #f4f4f6;
+  --surface-2:   #e9e9ef;
+  --surface-3:   #dbdbe3;
+  --line:        #d9d9e0;
+  /* Deliberately dark enough to draw a real edge. On a light page a control
+     cannot be carried by its fill alone: the whole usable range between white
+     and a comfortable panel grey is a few per cent of luminance, so a chip
+     filled with --surface-2 on a --surface panel measured 1.09:1 and read as
+     plain text. Light interfaces use borders for this, so --line-strong has to
+     be a line you can actually see. */
+  --line-strong: #9a9aa6;
   --ink:         #0f0f10;
   --ink-muted:   #55555d;
   --accent:      #1db954;
@@ -280,7 +286,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   --surface-2:   #282828;
   --surface-3:   #333333;
   --line:        #282828;
-  --line-strong: #3e3e3e;
+  /* Spotify's own #3e3e3e reads as a divider but not as the edge of a control:
+     against the raised surface it measures 1.66:1, and a chip drawn with it
+     sat on the panel rather than on top of it. #4f4f4f keeps the family and
+     clears the bar for a control edge on both dark surfaces. */
+  --line-strong: #4f4f4f;
   --ink:         #ffffff;
   --ink-muted:   #a7a7a7;
   --accent:      #1ed760;
@@ -412,11 +422,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .btn-outline:hover { border-color: var(--ink); }
 
   /* Secondary actions: a real filled chip with an edge, legible on either theme. */
-  .btn-subtle { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+  .btn-subtle { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
   .btn-subtle:hover { background: var(--surface-3); border-color: var(--line-strong); }
 
   /* Selected state for anything that behaves as a choice rather than a command. */
-  .btn-selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+  }
 
   .btn-ghost { color: var(--ink-muted); font-weight: 400; padding: 0 4px; }
   .btn-ghost:hover { color: var(--ink); }

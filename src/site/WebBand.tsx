@@ -79,7 +79,7 @@ export function WebBand() {
           <div
             role="tablist"
             aria-label="Desktop views"
-            className="inline-flex rounded-full bg-(--page) p-1 ring-1 ring-(--line-strong)"
+            className="inline-flex rounded-full bg-(--surface-2) p-1 ring-1 ring-(--line-strong)"
             onKeyDown={(e) => {
               // Left and right move between tabs, which is what a tablist is
               // expected to do and what a pair of plain buttons never did.
@@ -100,10 +100,16 @@ export function WebBand() {
                 tabIndex={k === i ? 0 : -1}
                 onClick={() => setI(k)}
                 className={cn(
-                  'h-11 rounded-full px-5 t-body-sm font-semibold transition-colors',
+                  'h-11 rounded-full px-5 t-body-sm transition-colors',
+                  // Selected is the accent fill, not a shade of the track. A
+                  // grey thumb on a grey groove measured 1.13:1 against its
+                  // neighbour in light mode, which is exactly why neither
+                  // option looked chosen. Green is what Spotify uses for an
+                  // active filter, and --on-accent is the label colour already
+                  // proven against it on both themes.
                   k === i
-                    ? 'bg-(--surface-3) text-(--ink)'
-                    : 'text-(--ink-muted) hover:text-(--ink)',
+                    ? 'bg-(--accent) font-bold text-(--on-accent) shadow-[0_1px_2px_rgba(0,0,0,0.18)]'
+                    : 'font-semibold text-(--ink-muted) hover:text-(--ink)',
                 )}
               >
                 {view.tab}

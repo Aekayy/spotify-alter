@@ -85,6 +85,18 @@ if (light && dark) {
     ['green note', '--green-ink', '--green-bg', 4.5],
     // Borders are not text, so the lower non-text threshold applies.
     ['hairline on page', '--line', '--page', 1.2],
+
+    // These three are why the selected states were invisible in light mode.
+    // Contrast between text and its background was fine throughout; what was
+    // missing was contrast between the controls themselves. A chip filled with
+    // --surface-2 on a --surface panel measured 1.09:1, and a selected chip
+    // against an unselected one measured 1.13:1, so a row of buttons read as a
+    // row of words and nothing looked chosen. Light interfaces have very
+    // little luminance range to work with above white, so the edge and the
+    // selected fill have to carry it.
+    ['a chip edge against its panel', '--line-strong', '--surface', 1.9],
+    ['a selected chip against the panel', '--accent', '--surface', 1.9],
+    ['a selected chip against an unselected one', '--accent', '--surface-2', 1.7],
   ]
 
   for (const [name, fg, bg, min] of pairs) {

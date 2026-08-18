@@ -160,7 +160,7 @@ const checks = [
   ['the Try it that remains is the button', /btn btn-primary[^"]*"[^>]*>Try it/.test(header(site))],
   // Two green pills read as calls to action; one enclosing track reads as a switch.
   ['desktop views are a real tablist', /role="tablist"/.test(site) && /role="tabpanel"/.test(site)],
-  ['switcher has an enclosing track',  /inline-flex rounded-full bg-\(--page\) p-1 ring-1/.test(site)],
+  ['switcher has an enclosing track',  /inline-flex rounded-full bg-\(--surface-2\) p-1 ring-1/.test(site)],
   ['switcher explains itself',         /Pick either one to change the screen shown below/.test(site)],
   ['switcher is not a primary button', !/btn-primary[^"]*"[^>]*>Altering a track/.test(site)],
   // Three different left edges stacked in one section.
@@ -185,7 +185,7 @@ const checks = [
   // ── portfolio breadcrumb
   // The site is one project inside a portfolio, and the bar has to say so.
   ['breadcrumb is marked up as one',  /aria-label="Breadcrumb"/.test(site) && /<ol/.test(site)],
-  ['breadcrumb names the trail',      /Home/.test(site) && /Side Quests/.test(site)],
+  ['breadcrumb names the trail',      /Home/.test(site) && /Projects/.test(site) && /Side Quests/.test(site)],
   ['current page is marked current',  /aria-current="page"/.test(site)],
   ['portfolio mark is present',       /img\/ak-logo\.png/.test(site)],
   ['portfolio mark has a real alt',   /alt="Abhinav Krishnan"/.test(site)],
@@ -198,7 +198,17 @@ const checks = [
   // min-w-0 lets it give up space and truncate rather than force the bar wider.
   ['breadcrumb can shrink',           /aria-label="Breadcrumb" class="[^"]*min-w-0/.test(site)],
   ['project title truncates',         /aria-current="page" class="[^"]*truncate/.test(site)],
-  ['ancestors collapse on phones',    (site.match(/hidden md:block/g) || []).length >= 4],
+  ['ancestors collapse by distance',  (site.match(/hidden lg:block/g) || []).length >= 4
+                                       && (site.match(/hidden md:block/g) || []).length >= 2],
+
+  // ── selected states
+  // Every control where one option is active has to say which. A shade of the
+  // surface is not enough on a light page; these use the accent fill.
+  ['view switcher marks its choice', /bg-\(--accent\)[^"]*text-\(--on-accent\)/.test(site)],
+  ['original vs yours marks its choice', (site.match(/btn-selected/g) || []).length >= 1],
+  ['unselected options keep a frame',    (site.match(/btn-subtle/g) || []).length >= 2],
+  // A selected control and an unselected one must not render the same classes.
+  ['selected differs from unselected',   /btn-selected/.test(site) && /btn-subtle/.test(site)],
 ]
 
 let bad = 0

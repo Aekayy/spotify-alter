@@ -177,8 +177,11 @@ export function TryIt() {
                     key={k} onClick={() => d.compare(k)}
                     disabled={k === 'yours' && !d.touched}
                     aria-pressed={d.rendering === k}
+                    // A pair where one is always chosen, so the unselected side
+                    // needs a visible frame rather than looking like a label
+                    // sitting next to a button.
                     className={cn('btn flex-1 disabled:opacity-40',
-                      d.rendering === k ? 'btn-primary' : 'btn-outline')}
+                      d.rendering === k ? 'btn-selected' : 'btn-subtle')}
                   >
                     {k === 'original' ? 'Original' : 'Your version'}
                   </button>
