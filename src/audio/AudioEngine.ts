@@ -1,4 +1,5 @@
 import { createImpulseResponse } from './reverb'
+import { Wsola } from './wsola'
 import { EQ_BANDS, type VibeSettings } from './types'
 import { PROCESSOR_NAME, workletUrl } from './worklet'
 
@@ -36,8 +37,21 @@ export class AudioEngine {
   private ready: Promise<void>
   private disposed = false
   private duration = 0
-  /** Set if the worklet module could not be loaded at all. */
+  /** Set only if neither the worklet nor the fallback could start. */
   failure: string | null = null
+
+  /**
+   * Opened from disk, or a browser that refuses the module, means no worklet.
+   * A ScriptProcessorNode running the same Wsola on the main thread covers it.
+   * Deprecated, but universally supported and it needs no module fetch, which
+   * is exactly the constraint on a file:// page.
+   */
+  private sp: ScriptProcessorNode | null = null
+  private spWsola: Wsola | null = null
+  private spPlaying = false
+  private spTick = 0
+  /** Which path is live, for the handoff docs and for debugging. */
+  mode: 'worklet' | 'fallback' | 'starting' = 'starting'
 
   onPosition: ((seconds: number) => void) | null = null
   onEnded: (() => void) | null = null
@@ -78,23 +92,57 @@ export class AudioEngine {
     this.master.connect(this.analyser)
     this.analyser.connect(this.ctx.destination)
 
-    this.ready = this.ctx.audioWorklet.addModule(workletUrl()).catch((e) => {
-      this.failure = `The audio engine could not start: ${e?.message ?? 'worklet blocked'}`
-      throw e
-    }).then(() => {
-      if (this.disposed) return
-      this.node = new AudioWorkletNode(this.ctx, PROCESSOR_NAME, {
-        numberOfInputs: 0,
-        numberOfOutputs: 1,
-        outputChannelCount: [2],
+    // A file:// page has an opaque origin, and Chrome will not load a worklet
+    // module into one. Skip straight to the fallback rather than surfacing an
+    // error the reader cannot act on.
+    const offline = typeof location !== 'undefined' && location.protocol === 'file:'
+
+    this.ready = (offline ? Promise.reject(new Error('file protocol')) : this.ctx.audioWorklet.addModule(workletUrl()))
+      .then(() => {
+        if (this.disposed) return
+        this.node = new AudioWorkletNode(this.ctx, PROCESSOR_NAME, {
+          numberOfInputs: 0,
+          numberOfOutputs: 1,
+          outputChannelCount: [2],
+        })
+        this.node.port.onmessage = (e) => {
+          const m = e.data as { type: string; seconds?: number }
+          if (m.type === 'position' && m.seconds !== undefined) this.onPosition?.(m.seconds)
+          if (m.type === 'ended') this.onEnded?.()
+        }
+        this.node.connect(this.filters[0])
+        this.mode = 'worklet'
       })
-      this.node.port.onmessage = (e) => {
-        const m = e.data as { type: string; seconds?: number }
-        if (m.type === 'position' && m.seconds !== undefined) this.onPosition?.(m.seconds)
-        if (m.type === 'ended') this.onEnded?.()
+      .catch(() => {
+        if (this.disposed) return
+        try {
+          this.buildFallback()
+          this.mode = 'fallback'
+        } catch (e) {
+          this.failure = `The audio engine could not start: ${(e as Error)?.message ?? 'unsupported browser'}`
+        }
+      })
+  }
+
+  /** Same DSP, run on the main thread through a ScriptProcessorNode. */
+  private buildFallback(): void {
+    const w = new Wsola(1024, 220)
+    this.spWsola = w
+    const node = this.ctx.createScriptProcessor(4096, 0, 2)
+    node.onaudioprocess = (e) => {
+      const out = [e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1)]
+      const frames = out[0].length
+      if (!this.spPlaying || !this.loaded) { out[0].fill(0); out[1].fill(0); return }
+      const more = w.process(out, frames)
+      if (!more) { this.spPlaying = false; this.onEnded?.() }
+      this.spTick += frames
+      if (this.spTick >= this.ctx.sampleRate / 15) {
+        this.spTick = 0
+        this.onPosition?.(w.positionSeconds(this.ctx.sampleRate))
       }
-      this.node.connect(this.filters[0])
-    })
+    }
+    node.connect(this.filters[0])
+    this.sp = node
   }
 
   private loaded = false
@@ -130,17 +178,32 @@ export class AudioEngine {
 
   async load(audio: LoadedAudio): Promise<void> {
     await this.ready
-    if (!this.node) return
+    if (!this.node && !this.spWsola) return
     this.duration = audio.duration
     // copies, because transferring detaches the originals
     const channels = audio.channels.map((c) => new Float32Array(c))
-    this.node.port.postMessage({ type: 'load', channels }, channels.map((c) => c.buffer))
+    if (this.node) {
+      this.node.port.postMessage({ type: 'load', channels }, channels.map((c) => c.buffer))
+    } else if (this.spWsola) {
+      this.spWsola.setSource(channels)
+    }
     this.loaded = true
   }
 
-  play(): void { this.node?.port.postMessage({ type: 'play' }) }
-  pause(): void { this.node?.port.postMessage({ type: 'pause' }) }
-  seek(seconds: number): void { this.node?.port.postMessage({ type: 'seek', seconds }) }
+  play(): void {
+    if (this.node) this.node.port.postMessage({ type: 'play' })
+    else this.spPlaying = true
+  }
+
+  pause(): void {
+    if (this.node) this.node.port.postMessage({ type: 'pause' })
+    else this.spPlaying = false
+  }
+
+  seek(seconds: number): void {
+    if (this.node) this.node.port.postMessage({ type: 'seek', seconds })
+    else this.spWsola?.seekSeconds(seconds, this.ctx.sampleRate)
+  }
 
   /**
    * Push settings at the graph. Tempo and pitch go to separate parameters of
@@ -151,8 +214,15 @@ export class AudioEngine {
     const now = this.ctx.currentTime
     const ramp = 0.04
 
-    this.node?.port.postMessage({ type: 'tempo', value: Math.max(0.5, Math.min(1.5, v.speed)) })
-    this.node?.port.postMessage({ type: 'pitch', value: Math.max(-12, Math.min(12, v.pitch)) })
+    const tempo = Math.max(0.5, Math.min(1.5, v.speed))
+    const pitch = Math.max(-12, Math.min(12, v.pitch))
+    if (this.node) {
+      this.node.port.postMessage({ type: 'tempo', value: tempo })
+      this.node.port.postMessage({ type: 'pitch', value: pitch })
+    } else if (this.spWsola) {
+      this.spWsola.setTempo(tempo)
+      this.spWsola.setPitchSemitones(pitch)
+    }
 
     v.eq.forEach((gain, i) => {
       this.filters[i]?.gain.setTargetAtTime(Math.max(-12, Math.min(12, gain)), now, ramp)
@@ -167,6 +237,7 @@ export class AudioEngine {
     if (this.disposed) return
     this.disposed = true
     try { this.node?.disconnect() } catch { /* noop */ }
+    try { if (this.sp) { this.sp.onaudioprocess = null; this.sp.disconnect() } } catch { /* noop */ }
     void this.ctx.close()
   }
 }

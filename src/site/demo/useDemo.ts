@@ -60,11 +60,24 @@ export function useDemo() {
     const e = await ensure()
     setLoading(true)
     try {
-      const audio = await e.decode(data)
+      if (e.failure) { setError(e.failure); return false }
+
+      // Decoding and starting playback fail for completely different reasons,
+      // so they are reported separately. Lumping them together produced a
+      // decode error for what was actually a blocked audio engine.
+      let audio
+      try {
+        audio = await e.decode(data)
+      } catch {
+        setError('That file could not be read. Try an MP3, M4A or WAV.')
+        return false
+      }
+
       if (audio.duration > MAX_MINUTES * 60) {
         setError(`That file is over ${MAX_MINUTES} minutes. Try a shorter one.`)
         return false
       }
+
       await e.load(audio)
       setTrack(t)
       setDuration(audio.duration)
@@ -74,8 +87,8 @@ export function useDemo() {
       e.play()
       setPlaying(true)
       return true
-    } catch {
-      setError('That file could not be decoded. Try MP3, M4A or WAV.')
+    } catch (err) {
+      setError(`Playback could not start: ${(err as Error)?.message ?? 'unknown error'}`)
       return false
     } finally {
       setLoading(false)

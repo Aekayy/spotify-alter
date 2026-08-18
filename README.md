@@ -52,12 +52,32 @@ Both live in the same **Try it** section on the site, as two tabs.
 
 ## Run it
 
+**Windows, no terminal:** double-click `start-windows.bat`. It installs
+dependencies the first time, then opens the site in your browser.
+
+**Any platform, with a terminal:**
+
 ```bash
 npm install
 npm run dev
 ```
 
-Open the printed URL. Audio starts on your first click — browsers block it before that, by design.
+Audio starts on your first click, because browsers block it before that.
+
+### Opening the file directly
+
+`spotify-alter-standalone.html` is a single self-contained file. Double-click
+it and everything works, including the sample tracks and your own uploads.
+
+It exists because a page opened from disk runs on `file://`, which browsers
+treat as an opaque origin. **AudioWorklet modules cannot be loaded into one.**
+The engine detects that and falls back to a `ScriptProcessorNode` running the
+identical WSOLA code on the main thread. Deprecated, but universally supported
+and it needs no module fetch, which is the whole constraint.
+
+The fallback is a little more likely to glitch under load, since it shares the
+main thread with rendering. Serve over HTTP and the worklet path is used
+instead. `engine.mode` reports which one is live.
 
 ```bash
 npm run build      # production bundle
