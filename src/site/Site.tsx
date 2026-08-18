@@ -3,6 +3,7 @@ import { Banner, Nav } from './Nav'
 import { Hero } from './Hero'
 import { TryIt } from './demo/TryIt'
 import { DemoProvider } from './demo/DemoContext'
+import { FloatingCta } from './FloatingCta'
 import { Showcase } from './Showcase'
 import { HowItWorks } from './HowItWorks'
 import { ForArtists } from './ForArtists'
@@ -25,15 +26,16 @@ export default function Site() {
       <Nav />
       <main>
         <Hero />
+        <CaseStudy />
         <TryIt />
-        <Showcase />
+        <Walkthrough />
         <FeatureBand />
         <WebBand />
+        <Showcase />
         <HowItWorks />
         <ForArtists />
-        <CaseStudy />
-        <Walkthrough />
       </main>
+      <FloatingCta />
       <Footer />
     </div>
     </DemoProvider>

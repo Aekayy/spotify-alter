@@ -119,7 +119,7 @@ export function TryIt() {
         {/* ── control panel ── */}
         <div className="hairline mx-auto mt-10 max-w-[1200px] rounded-[4px] bg-[#181818]">
           <div className="grid lg:grid-cols-[1fr_1px_1fr]">
-            <div className="p-6">
+            <div className="flex flex-col p-6">
               <div className="mb-5 flex items-center gap-4">
                 <Cover from={d.track.cover[0]} to={d.track.cover[1]} src={d.track.art}
                   alt={`${d.track.title} by ${d.track.artist}`} rounded="xs" className="h-16 w-16 shrink-0" />
@@ -162,7 +162,9 @@ export function TryIt() {
                 <span>{mmss(d.time)}</span><span>{mmss(d.duration)}</span>
               </div>
 
-              <div className="h-8 opacity-60"><Spectrum analyser={d.analyser} bars={44} /></div>
+              <div className="mt-2 min-h-[190px] flex-1 rounded-[4px] bg-[#101010] p-4">
+                <Spectrum analyser={d.analyser} bars={56} className="opacity-85" />
+              </div>
             </div>
 
             <div className="hidden bg-[#282828] lg:block" />

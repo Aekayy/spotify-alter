@@ -111,7 +111,7 @@ export function WebAlterScreen() {
               className="h-[232px] w-[232px] shrink-0" />
             <div className="min-w-0 pt-8">
               <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#a7a7a7]">Song</div>
-              <h1 className="mt-3 text-[64px] font-extrabold leading-none tracking-[-0.03em]">{T.title}</h1>
+              <div className="mt-3 text-[64px] font-extrabold leading-none tracking-[-0.03em]">{T.title}</div>
               <div className="mt-5 flex items-center gap-2 text-[14px] text-[#a7a7a7]">
                 <span className="h-6 w-6 rounded-full bg-[#1ed760]" />
                 <span className="font-semibold text-white">{T.artist}</span>
@@ -188,7 +188,7 @@ export function WebBrowseScreen() {
       <div className="flex min-h-0 flex-1 gap-2 p-2">
         <Sidebar />
         <main className="min-w-0 flex-1 overflow-hidden rounded-[8px] bg-[#121212] p-8">
-          <h1 className="text-[32px] font-extrabold tracking-[-0.02em]">Versions from around the world</h1>
+          <div className="text-[32px] font-extrabold tracking-[-0.02em]">Versions from around the world</div>
           <p className="mt-2 text-[15px] text-[#a7a7a7]">
             Saved by listeners anywhere. Each one plays on your own copy of the track.
           </p>

@@ -3,16 +3,19 @@ import { BRAND } from '@/brand'
 import { SpotifyMark } from './SpotifyMark'
 import { cn } from '@/lib/cn'
 
-/**
- * The hero card carries its own navigation, so this one stays out of the way
- * until the hero has scrolled past, then drops in solid. Without that the page
- * would show two navigation bars stacked on top of each other at rest.
- */
+const LINKS: [string, string][] = [
+  ['case', 'Case study'],
+  ['try', 'Try it'],
+  ['how', 'How it works'],
+  ['artists', 'For artists'],
+]
+
+/** Always present, translucent over the hero, solid once the page scrolls. */
 export function Nav() {
-  const [shown, setShown] = useState(false)
+  const [solid, setSolid] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setShown(window.scrollY > 520)
+    const onScroll = () => setSolid(window.scrollY > 20)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -21,13 +24,10 @@ export function Nav() {
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-40 bg-[#121212] transition-transform duration-300',
-        shown ? 'translate-y-0' : '-translate-y-full',
-      )}
-      aria-hidden={!shown}
-    >
+    <header className={cn(
+      'fixed inset-x-0 top-0 z-40 transition-colors duration-300',
+      solid ? 'bg-[#121212]/95 backdrop-blur-md' : 'bg-transparent',
+    )}>
       <div className="shell flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
           <SpotifyMark size={26} />
@@ -35,12 +35,13 @@ export function Nav() {
             {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
           </span>
         </a>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button onClick={() => go('case')} className="btn btn-ghost hidden sm:inline-flex">Case study</button>
-          <button onClick={() => go('how')} className="btn btn-ghost hidden sm:inline-flex">How it works</button>
-          <button onClick={() => go('try')} className="btn btn-ghost">Try it</button>
-          <button onClick={() => go('artists')} className="btn btn-ghost hidden sm:inline-flex">For artists</button>
-        </div>
+        <nav className="flex items-center gap-1 sm:gap-5">
+          {LINKS.map(([id, label]) => (
+            <button key={id} onClick={() => go(id)}
+              className="btn btn-ghost hidden sm:inline-flex">{label}</button>
+          ))}
+          <button onClick={() => go('try')} className="btn btn-primary sm:hidden">Try it</button>
+        </nav>
       </div>
     </header>
   )

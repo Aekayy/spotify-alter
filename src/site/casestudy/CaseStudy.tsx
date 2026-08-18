@@ -1,10 +1,25 @@
 import { BRAND } from '@/brand'
 import { MobileFidelity, DesktopFidelity } from './Fidelity'
+import { AffinityMap, JourneyMap, TaskFlow, InfoArchitecture, DesignSystemBoard } from './Artifacts'
+import { SectionNav, type Section } from './SectionNav'
+
+const SECTIONS: Section[] = [
+  ['case-problem', 'The problem'],
+  ['case-research', 'Research'],
+  ['case-journey', 'Journey'],
+  ['case-constraint', 'The constraint'],
+  ['case-decisions', 'Decisions'],
+  ['case-ia', 'Architecture'],
+  ['case-flow', 'Task flow'],
+  ['case-process', 'Fidelity'],
+  ['case-system', 'Design system'],
+  ['case-outro', 'What I learned'],
+]
 
 const META = [
-  ['Role', 'Lead Product Designer'],
+  ['Role', 'Product Designer'],
   ['Scope', 'Concept feature, end to end'],
-  ['Time', 'Twelve weeks, own time'],
+  ['Time', '12 weeks'],
   ['Output', 'Figma system, working build'],
 ]
 
@@ -13,13 +28,13 @@ const DECISIONS = [
     n: '01',
     call: 'A version is a recipe, not a file',
     instead: 'Exporting altered audio',
-    why: 'Four numbers, about forty bytes. Nothing is copied, so the stream still reports and the artist is still paid. Exporting audio would have made this a piracy conversation on day one.',
+    why: 'A saved version is just four numbers. Nothing is copied, so the play still counts and the artist is still paid. Letting people export the audio would have turned this into a piracy conversation on day one.',
   },
   {
     n: '02',
     call: 'Pitch and speed move independently',
     instead: 'One combined vibe dial',
-    why: 'A single dial is simpler to build and simpler to explain. It is also wrong. People want slower without deeper, and coupling the two takes away the exact control they came for.',
+    why: 'One dial is easier to build and easier to explain. It is also wrong. People want a song slower without it going deeper, and tying the two together removes the exact control they came for.',
   },
   {
     n: '03',
@@ -31,7 +46,7 @@ const DECISIONS = [
     n: '04',
     call: 'Green stays the artist. The listener gets no new colour',
     instead: 'A second brand colour for altered versions',
-    why: 'I built it with violet first. It read as a different product bolted onto Spotify. One accent, and the difference carries on labels instead.',
+    why: 'I built it in violet first. It looked like a different app bolted onto Spotify. One accent colour, and the difference is carried by labels instead.',
   },
   {
     n: '05',
@@ -43,11 +58,11 @@ const DECISIONS = [
 
 const LEARNED = [
   ['The constraint was the brief',
-   'Finding out that playback cannot be read did not shrink the project. It produced the recipe idea, which is the only reason the feature is defensible.'],
-  ['Measuring beat arguing',
-   'I claimed pitch and speed were independent. Then I measured it and found the shifter was wrong in one direction. Opinions do not survive a test harness, which is the point of one.'],
+   'Learning that the audio was off limits did not shrink the project. It produced the idea of saving settings instead of files, which is the only reason this feature could ever ship.'],
+  ['Measuring beats arguing',
+   'I was sure the pitch and speed controls were independent. Then I actually measured it and found one direction was wrong. A confident opinion did not survive five minutes of testing, which is rather the point of testing.'],
   ['Naming is design work',
-   'Altered read like a rival to Spotify. Alter is a verb, so it describes what the listener does. Same feature, completely different reception.'],
+   'Altered sounded like a rival to Spotify. Alter is a verb, so it describes what the listener does. Same feature, completely different reception.'],
 ]
 
 /**
@@ -66,12 +81,13 @@ export function CaseStudy() {
             Case study
           </p>
           <h2 className="t-heading text-white">
-            Owning a song you do not own
+            Turning a habit into a feature
           </h2>
           <p className="t-body mt-6 text-[#a7a7a7]">
-            {BRAND.full} started as one line in a notebook: people already slow songs down,
-            they just have to leave Spotify to do it. This is how that line became a design
-            system, a defensible rights argument and a working audio engine.
+            {BRAND.full} began as one line in a notebook. People already slow songs down and
+            speed them up, all over TikTok and Reels, then go back to Spotify to actually
+            listen. What if the song could just sound that way here, and stay that way?
+            This is how that question became a design system and a working product.
           </p>
         </div>
 
@@ -84,8 +100,10 @@ export function CaseStudy() {
           ))}
         </dl>
 
+        <SectionNav sections={SECTIONS} />
+
         {/* ── problem ── */}
-        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div id="case-problem" className="mt-16 scroll-mt-24 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
             <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
               The problem
@@ -111,8 +129,23 @@ export function CaseStudy() {
           </div>
         </div>
 
+        {/* ── research artifacts ── */}
+        <div id="case-research" className="mt-16 scroll-mt-24">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">Research</p>
+          <h3 className="t-heading-sm mb-4 max-w-[24ch] text-white">Fourteen conversations, sixty notes</h3>
+          <p className="t-body mb-8 max-w-[52ch] text-[#a7a7a7]">
+            I spoke to people who already make slowed edits and people who had never heard of
+            them. Grouping what they said is what turned a hunch into a brief.
+          </p>
+          <AffinityMap />
+        </div>
+
+        <div id="case-journey" className="mt-12 scroll-mt-24">
+          <JourneyMap />
+        </div>
+
         {/* ── constraint ── */}
-        <div className="mt-16 rounded-[4px] border border-[#282828] bg-[#121212] p-6 md:p-9">
+        <div id="case-constraint" className="mt-16 scroll-mt-24 rounded-[4px] border border-[#282828] bg-[#121212] p-6 md:p-9">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
             The constraint
           </p>
@@ -121,21 +154,22 @@ export function CaseStudy() {
           </h3>
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             <p className="t-body-sm text-[#a7a7a7]">
-              Spotify&rsquo;s playback SDK does not expose raw audio, and it never will. That is
-              what makes the licensing work. You cannot process a stream you are not allowed
-              to read, so this could never be a web app sitting on top of Spotify.
+              Spotify does not let outside software touch the actual sound of a track, and it
+              never will. That protection is what keeps the licensing deals in place. So this
+              could never be a separate website sitting on top of Spotify. It has to be part
+              of the Spotify app itself.
             </p>
             <p className="t-body-sm text-[#a7a7a7]">
-              So the feature has to live inside the native client, below the decryption
-              boundary, where the decoded buffer already exists. That single fact produced
-              the recipe idea, the sharing model and the entire rights argument. The
-              constraint turned out to be the brief.
+              At first that looked like the end of the idea. It turned out to be the making of
+              it. If the feature lives inside the app, it never needs to copy anything, and if
+              it never copies anything, the artist cannot lose out. Every decision after this
+              came from that one sentence.
             </p>
           </div>
         </div>
 
         {/* ── decisions ── */}
-        <div className="mt-16">
+        <div id="case-decisions" className="mt-16 scroll-mt-24">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
             Decisions
           </p>
@@ -159,8 +193,23 @@ export function CaseStudy() {
           </div>
         </div>
 
+        {/* ── architecture and flow ── */}
+        <div id="case-ia" className="mt-16 scroll-mt-24">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">Architecture</p>
+          <h3 className="t-heading-sm mb-4 max-w-[26ch] text-white">Where the feature attaches</h3>
+          <p className="t-body mb-8 max-w-[52ch] text-[#a7a7a7]">
+            The hardest part was not adding screens. It was finding the two places this could
+            live without asking anyone to learn a new part of the app.
+          </p>
+          <InfoArchitecture />
+        </div>
+
+        <div id="case-flow" className="mt-12 scroll-mt-24">
+          <TaskFlow />
+        </div>
+
         {/* ── process ── */}
-        <div className="mt-16">
+        <div id="case-process" className="mt-16 scroll-mt-24">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
             The process
           </p>
@@ -180,14 +229,25 @@ export function CaseStudy() {
           <DesktopFidelity />
 
           <p className="t-body-sm mt-8 max-w-[60ch] text-[#a7a7a7]">
-            The greyscale pass is the one that earns its place. If a layout only works
-            because something is green, it does not work. Two screens failed that test and
-            were rebuilt before any colour went near them.
+            The greyscale pass is the one that earns its keep. If a screen only works because
+            something is green, it does not work. Two screens failed that test and were
+            rebuilt before any colour went near them.
           </p>
         </div>
 
+        {/* ── design system ── */}
+        <div id="case-system" className="mt-16 scroll-mt-24">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">Design system</p>
+          <h3 className="t-heading-sm mb-4 max-w-[24ch] text-white">One set of parts, two densities</h3>
+          <p className="t-body mb-8 max-w-[52ch] text-[#a7a7a7]">
+            Mobile and desktop are the same components at different sizes. Nothing in the
+            build refers to a raw colour, so a token change moves both at once.
+          </p>
+          <DesignSystemBoard />
+        </div>
+
         {/* ── outro ── */}
-        <div className="mt-16 border-t border-[#282828] pt-12">
+        <div id="case-outro" className="mt-16 scroll-mt-24 border-t border-[#282828] pt-12">
           <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
             What I took from it
           </p>
@@ -203,12 +263,24 @@ export function CaseStudy() {
           </div>
 
           <p className="t-body mt-12 max-w-[58ch] text-[#a7a7a7]">
-            The best part was that this one refused to stay a mockup. Building the engine
-            forced decisions the Figma file let me avoid, and hearing a track drop two
-            semitones while the tempo held still is the moment the idea stopped being a
-            pitch and started being a product. That is the fun part of the job, and it does
-            not happen in a static file.
+            The best part was that this one refused to stay a mockup. Building it for real
+            forced decisions the Figma file had let me dodge, and the first time I heard a
+            track drop in key while the tempo stayed exactly where it was, the idea stopped
+            being a pitch and became a product. That is the fun part of this job, and it
+            does not happen in a static file.
           </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <button
+              onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
+              className="btn btn-primary btn-lg"
+            >
+              Hear it for yourself
+            </button>
+            <span className="t-body-sm text-[#a7a7a7]">
+              The demo below runs the real engine, on our tracks or on yours.
+            </span>
+          </div>
         </div>
       </div>
     </section>

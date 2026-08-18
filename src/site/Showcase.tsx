@@ -1,71 +1,72 @@
-import { TRACKS } from '@/data/tracks'
-import { Cover } from '@/components/ui/Cover'
-import { useDemoContext } from './demo/DemoContext'
-import { Play } from '@/components/Icons'
 import { PhoneFrame } from './mockups/PhoneFrame'
+import { WebBrowseScreen, WEB_H, WEB_W } from './mockups/WebScreens'
 import { LibraryScreen } from './mockups/Screens'
+import { TRACKS } from '@/data/tracks'
 import { COMMUNITY } from '@/store/library'
 import { describe } from '@/lib/format'
+import { Cover } from '@/components/ui/Cover'
+
+function BrowserFrame({ scale, children }: { scale: number; children: React.ReactNode }) {
+  const w = Math.round(WEB_W * scale)
+  const h = Math.round(WEB_H * scale)
+  return (
+    <div className="overflow-hidden rounded-[8px] bg-[#0a0a0a] ring-1 ring-white/10" style={{ width: w }}>
+      <div className="flex items-center gap-2 bg-[#1a1a1a] px-3 py-2.5">
+        {['#ff5f57', '#febc2e', '#28c840'].map((c) => (
+          <span key={c} className="h-[10px] w-[10px] rounded-full" style={{ background: c }} />
+        ))}
+        <span className="ml-3 flex h-6 flex-1 items-center rounded-[4px] bg-[#242424] px-3">
+          <span className="t-caption text-[#a7a7a7]">open.spotify.com</span>
+        </span>
+      </div>
+      <div className="relative overflow-hidden" style={{ width: w, height: h }}>
+        <div style={{ width: WEB_W, height: WEB_H, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 /**
- * The reference's Trending Grid: centred subheading, six columns, 16px gutters,
- * bare cards, centred filled button beneath.
+ * What other listeners have already made.
+ *
+ * Shown as the browse surface rather than a grid of cards, because the point is
+ * that these live inside Spotify next to everything else, not in a separate
+ * gallery on a marketing page.
  */
 export function Showcase() {
-  const demo = useDemoContext()
-  const cards = [...COMMUNITY, ...COMMUNITY].slice(0, 12)
+  const recent = COMMUNITY.slice(0, 4)
 
-  /** Load this version into the player above and take the reader to it. */
-  const play = (trackId: string, settings: (typeof COMMUNITY)[number]['settings']) => {
-    demo.playVersion(trackId, settings)
-    document.getElementById('try')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }
   return (
-    <section className="py-16 md:py-[64px]">
+    <section id="around" className="scroll-mt-20 py-16 md:py-[64px]">
       <div className="shell">
-        <p className="t-caption mb-4 text-center font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
-          Around the world
-        </p>
-        <h2 className="t-heading-sm mx-auto mb-3 max-w-[26ch] text-center text-white">
-          Play it the way someone in Seoul does
-        </h2>
-        <p className="t-body mx-auto mb-9 max-w-[52ch] text-center text-[#a7a7a7]">
-          Every version anyone saves can be played by anyone else. Same recording, their
-          settings, your copy. Pick one and hear it.
-        </p>
-
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {cards.map((v, i) => {
-            const t = TRACKS.find((x) => x.id === v.trackId) ?? TRACKS[0]
-            return (
-              <button
-                key={`${v.id}-${i}`}
-                onClick={() => play(v.trackId, v.settings)}
-                className="group text-left"
-                aria-label={`Play ${v.name} by ${v.author}`}
-              >
-                <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} alt=""
-                  rounded="xs" className="mb-4 aspect-square w-full">
-                  <span className="t-caption absolute left-2 top-2 rounded-[4px] bg-black/65 px-1.5 py-[2px] font-semibold uppercase tracking-wider text-white">
-                    {describe(v.settings).split(' · ')[0]}
-                  </span>
-                  <span className="absolute inset-0 grid place-items-center bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-[#1ed760] text-black">
-                      <Play size={18} className="ml-[2px]" />
-                    </span>
-                  </span>
-                </Cover>
-                <div className="t-body-sm truncate font-semibold text-white">{v.name}</div>
-                <div className="t-body-sm truncate text-[#a7a7a7]">{v.author}</div>
-              </button>
-            )
-          })}
+        <div className="mx-auto mb-10 max-w-[54ch] text-center">
+          <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
+            Around the world
+          </p>
+          <h2 className="t-heading-sm mb-3 text-white">
+            Play it the way someone in Seoul does
+          </h2>
+          <p className="t-body text-[#a7a7a7]">
+            Versions saved by listeners anywhere show up in browse. Same recording, their
+            settings, your copy of the track.
+          </p>
         </div>
 
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
+        <div className="flex justify-center">
+          <div className="hidden xl:block"><BrowserFrame scale={0.6}><WebBrowseScreen /></BrowserFrame></div>
+          <div className="hidden lg:block xl:hidden"><BrowserFrame scale={0.48}><WebBrowseScreen /></BrowserFrame></div>
+          <div className="hidden sm:block lg:hidden"><BrowserFrame scale={0.38}><WebBrowseScreen /></BrowserFrame></div>
+          <div className="sm:hidden"><BrowserFrame scale={0.26}><WebBrowseScreen /></BrowserFrame></div>
+        </div>
+
+        {/* ── the library, phone left, copy and recent saves right ── */}
+        <div className="mt-20 grid items-center gap-12 lg:grid-cols-[auto_1fr] lg:gap-16">
           <div className="mx-auto lg:mx-0">
             <PhoneFrame scale={0.52}><LibraryScreen /></PhoneFrame>
           </div>
+
           <div>
             <p className="t-caption mb-4 font-semibold uppercase tracking-[0.14em] text-[#1ed760]">
               Your library
@@ -75,6 +76,23 @@ export function Showcase() {
               Saved versions sit alongside your playlists. Open one and it plays your way.
               Switch back to the original whenever you like.
             </p>
+
+            {/* fills the space the copy leaves, and shows what a saved version holds */}
+            <div className="mt-8 grid gap-2 sm:grid-cols-2">
+              {recent.map((v) => {
+                const t = TRACKS.find((x) => x.id === v.trackId) ?? TRACKS[0]
+                return (
+                  <div key={v.id} className="flex items-center gap-3 rounded-[4px] border border-[#282828] bg-[#181818] p-3">
+                    <Cover from={t.cover[0]} to={t.cover[1]} src={t.art} alt="" rounded="xs" className="h-12 w-12 shrink-0" />
+                    <span className="min-w-0">
+                      <span className="t-body-sm block truncate font-semibold text-white">{v.name}</span>
+                      <span className="t-caption block truncate text-[#a7a7a7]">{describe(v.settings)}</span>
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+
             <button
               onClick={() => document.getElementById('try')?.scrollIntoView({ behavior: 'smooth' })}
               className="btn btn-white btn-lg mt-8"

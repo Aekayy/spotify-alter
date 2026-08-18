@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 
 /** Live analyser readout. Purely decorative, but it proves the graph is hot. */
-export function Spectrum({ analyser, bars = 28 }: { analyser: AnalyserNode | null; bars?: number }) {
+export function Spectrum({ analyser, bars = 28, className = '' }: {
+  analyser: AnalyserNode | null; bars?: number; className?: string
+}) {
   const ref = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -26,11 +28,11 @@ export function Spectrum({ analyser, bars = 28 }: { analyser: AnalyserNode | nul
   }, [analyser, bars])
 
   return (
-    <div ref={ref} className="flex h-8 items-end gap-[3px]" aria-hidden="true">
+    <div ref={ref} className={`flex h-full min-h-16 items-end gap-[3px] ${className}`} aria-hidden="true">
       {Array.from({ length: bars }).map((_, i) => (
         <div
           key={i}
-          className="h-full flex-1 origin-bottom rounded-t-[2px] bg-(--color-accent) opacity-70"
+          className="h-full flex-1 origin-bottom rounded-t-[3px] bg-(--color-accent)"
           style={{ transform: 'scaleY(0.06)' }}
         />
       ))}

@@ -124,7 +124,7 @@ export function SheetScreen({ preset }: SheetProps = {}) {
         <div className="mx-auto mt-2.5 h-1 w-9 rounded-full bg-[#3e3e3e]" />
 
         <div className="px-5 pt-4">
-          <h3 className="text-[24px] font-extrabold leading-tight tracking-[-0.01em] text-white">Make it yours</h3>
+          <div className="text-[24px] font-extrabold leading-tight tracking-[-0.01em] text-white">Make it yours</div>
           <p className="mt-1 text-[13px] text-[#a7a7a7]">{T.title} · {T.artist}</p>
 
           <div className="mt-5 grid grid-cols-2 gap-1 rounded-full bg-[#282828] p-1">
@@ -226,9 +226,9 @@ export function LibraryScreen() {
         <div className="px-5 pt-6">
           <Cover from={T.cover[0]} to={T.cover[1]} src={T.art} alt="" rounded="sm" shadow
             className="mx-auto h-[148px] w-[148px]" />
-          <h3 className="mt-7 text-[32px] font-extrabold leading-none tracking-[-0.02em] text-white">
+          <div className="mt-7 text-[32px] font-extrabold leading-none tracking-[-0.02em] text-white">
             Your versions
-          </h3>
+          </div>
           <div className="mt-3 flex items-center gap-2 text-[13px] text-[#a7a7a7]">
             <span className="h-5 w-5 rounded-full bg-[#1ed760]" />
             <span className="font-semibold text-white">You</span>
@@ -282,7 +282,7 @@ export function SavedScreen() {
             <Sparkle size={12} className="text-[#1ed760]" />
             <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#1ed760]">Your version</span>
           </span>
-          <h3 className="mt-4 text-[24px] font-extrabold leading-tight tracking-[-0.01em] text-white">Name it</h3>
+          <div className="mt-4 text-[24px] font-extrabold leading-tight tracking-[-0.01em] text-white">Name it</div>
           <p className="mt-2 max-w-[34ch] text-[13px] leading-relaxed text-[#a7a7a7]">
             This is how it appears in your library and to anyone you share it with.
           </p>

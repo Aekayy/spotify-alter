@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react'
-import { BRAND } from '@/brand'
-import { SpotifyMark } from './SpotifyMark'
 
 const SLIDES = [
   {
@@ -74,30 +72,10 @@ export function Hero() {
             style={{ backgroundImage: 'linear-gradient(96deg, rgba(10,10,12,0.92) 0%, rgba(10,10,12,0.78) 34%, rgba(10,10,12,0.34) 62%, rgba(10,10,12,0.12) 100%)' }}
           />
 
-          <div className="relative flex min-h-[560px] flex-col p-6 md:p-9">
-            {/* navigation, inside the card */}
-            <div className="flex items-center justify-between">
-              <a href="#top" className="flex items-center gap-2.5">
-                <SpotifyMark size={26} />
-                <span className="t-body font-semibold tracking-[-0.01em] text-white">
-                  {BRAND.host} <span className="text-[#1ed760]">{BRAND.feature}</span>
-                </span>
-              </a>
-              <div className="flex items-center gap-2 sm:gap-3">
-                <button onClick={() => go('case')} className="btn btn-ghost hidden text-white/80 hover:text-white sm:inline-flex">
-                  Case study
-                </button>
-                <button onClick={() => go('how')} className="btn btn-ghost hidden text-white/80 hover:text-white sm:inline-flex">
-                  How it works
-                </button>
-                <button onClick={() => go('artists')} className="btn btn-ghost text-white/80 hover:text-white">
-                  For artists
-                </button>
-              </div>
-            </div>
+          <div className="relative flex min-h-[560px] flex-col p-6 pt-24 md:p-9 md:pt-28">
 
             {/* headline block */}
-            <div className="mt-16 max-w-[640px] md:mt-20">
+            <div className="mt-6 max-w-[640px] md:mt-10">
               <h1 className="hero-head text-white">
                 {s.head[0]}<br />{s.head[1]}
               </h1>

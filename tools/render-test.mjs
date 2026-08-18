@@ -31,7 +31,9 @@ const checks = [
   ['no Try it free button',           !/Try it free/.test(site)],
   // Artist names still appear in the track list, which is correct. Slice at the
   // start of the try-it section so this only inspects the hero card.
-  ['no track credit in the hero',     !/Kite Parade|Halvo/.test(site.slice(0, Math.max(0, site.indexOf('id="try"'))))],
+  // Slice at the case study, which now sits directly under the hero and
+  // legitimately contains mockups that show artist names.
+  ['no track credit in the hero',     !/Kite Parade|Halvo/.test(site.slice(0, Math.max(0, site.indexOf('id="case"'))))],
   ['hero uses a full-bleed image',    /hero-1\.jpg/.test(site)],
   ['all three hero slides present',   /hero-1\.jpg/.test(site) && /hero-2\.jpg/.test(site) && /hero-3\.jpg/.test(site)],
   ['cover artwork rendered',          (site.match(/img\/covers\/[a-z-]+\.jpg/g) ?? []).length >= 8],
@@ -65,7 +67,7 @@ const checks = [
   // fidelity strip. Only the walkthrough instance is driven; it scopes its
   // queries to its own root, so the duplicated hooks are inert.
   ['sheet screens rendered',          (site.match(/data-anim="puck"/g) ?? []).length >= 2],
-  ['no mockup in the hero',           !/Playing from album/.test(site.slice(0, Math.max(0, site.indexOf('id="try"'))))],
+  ['no mockup in the hero',           !/Playing from album/.test(site.slice(0, Math.max(0, site.indexOf('id="case"'))))],
   ['mockups use the product UI',      /Make it yours/.test(site) && /Save version/.test(site) && /Name it/.test(site)],
   ['all five directions listed',      (site.match(/Open the song|Drag the dot|Shape the tone|Check it against the original|Keep it/g) ?? []).length >= 5],
   ['directions are numbered',         /01/.test(site) && /05/.test(site)],
@@ -113,6 +115,16 @@ const checks = [
   ['no headings over nine words',     headings(site).every((h) => h.split(/\s+/).length <= 9)],
   ['calls to action name the action', !/>\s*(Learn more|Read more|Click here|Get started now)\s*</i.test(site)],
 
+  ['case study has section nav',      /Case study sections/.test(site)],
+  ['affinity map present',            /Affinity mapping/.test(site) && /They already do it/.test(site)],
+  ['journey map present',             /User journey/.test(site) && /Frustrated/.test(site)],
+  ['task flow present',               /Task flow/.test(site) && /Save the version/.test(site)],
+  ['information architecture',        /Information architecture/.test(site) && /Where the feature attaches/.test(site)],
+  ['design system board',             /three token layers/.test(site)],
+  ['floating demo cta',               /Try the tool for yourself/.test(site)],
+  ['footer signs off as a side quest',/An Abhinav Side Quest/.test(site)],
+  ['around the world uses a mockup',  /open\.spotify\.com/.test(site)],
+  ['role reads product designer',     /Product Designer/.test(site) && !/Lead Product Designer/.test(site)],
   ['no undefined leaked',             !/>undefined</.test(site) && !/>undefined</.test(app)],
   ['no NaN leaked',                   !/>NaN</.test(site) && !/>NaN</.test(app)],
 ]
