@@ -5,7 +5,7 @@
  * Asserting that in prose is worthless, so this renders known signals through
  * the real Wsola class and measures both axes on every case.
  */
-import { Wsola } from '../dist-test/wsola.js'
+import { Wsola } from '../dist-test/audio/wsola.js'
 
 const SR = 44100
 const SECONDS = 4

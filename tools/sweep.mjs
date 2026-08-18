@@ -1,4 +1,4 @@
-import { Wsola } from '../dist-test/wsola.js'
+import { Wsola } from '../dist-test/audio/wsola.js'
 const SR = 44100
 function chord(seconds) {
   const n = Math.floor(seconds * SR), a = new Float32Array(n)

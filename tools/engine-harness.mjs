@@ -6,7 +6,7 @@
  * class directly, so nothing ever checked that the worklet actually loads,
  * registers, receives the protocol and produces sound.
  */
-import { Wsola } from '../dist-test/wsola.js'
+import { Wsola } from '../dist-test/audio/wsola.js'
 
 const SR = 44100
 const PROCESSOR_NAME = 'vibe-processor'

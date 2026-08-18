@@ -4,7 +4,7 @@
  *   2. harmonic distortion from grain joins that do not line up
  *   3. a discontinuity at the instant a parameter changes
  */
-import { Wsola } from '../dist-test/wsola.js'
+import { Wsola } from '../dist-test/audio/wsola.js'
 
 const SR = 44100
 const F0 = 440

@@ -5,7 +5,7 @@
  * whole graph runs on the main thread, so anything approaching 1.0 will stall
  * the page whenever the listener moves a slider.
  */
-import { Wsola } from '../dist-test/wsola.js'
+import { Wsola } from '../dist-test/audio/wsola.js'
 
 const SR = 44100
 const SECONDS = 8
