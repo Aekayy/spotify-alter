@@ -20,8 +20,13 @@ const walk = (dir, rel = '') => {
     const p = join(dir, e.name)
     const r = rel ? `${rel}/${e.name}` : e.name
     if (e.isDirectory()) { walk(p, r); continue }
-    if (!e.name.endsWith('.jpg')) continue
-    const uri = b64(p, 'image/jpeg')
+    // Every raster the site uses, not only photographs. The portfolio mark is
+    // a png, and when this only matched .jpg the single file build shipped a
+    // broken image where the logo should be.
+    const ext = e.name.slice(e.name.lastIndexOf('.')).toLowerCase()
+    const mime = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' }[ext]
+    if (!mime) continue
+    const uri = b64(p, mime)
     let hit = false
     for (const ref of [`./${r}`, r, `/${r}`]) {
       for (const q of ['"', "'", '(']) {

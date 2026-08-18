@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BRAND } from '@/brand'
-import { SpotifyMark } from './SpotifyMark'
+import { Breadcrumb } from './Breadcrumb'
 import { cn } from '@/lib/cn'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -46,12 +45,7 @@ export function Nav() {
         : 'border-transparent shadow-none',
     )}>
       <div data-nav-band className="shell flex h-16 items-center justify-between gap-3">
-        <a href="#top" className="flex min-w-0 items-center gap-2.5">
-          <SpotifyMark size={26} />
-          <span className="t-body truncate font-semibold tracking-[-0.01em] text-(--ink)">
-            {BRAND.host} <span className="text-(--accent-ink)">{BRAND.feature}</span>
-          </span>
-        </a>
+        <Breadcrumb />
         <nav className="flex shrink-0 items-center gap-1 lg:gap-4">
           {/* The destinations only appear once there is room for all of them.
               Below that the page is short enough to scroll, and the two
