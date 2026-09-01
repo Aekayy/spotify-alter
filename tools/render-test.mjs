@@ -182,24 +182,23 @@ const checks = [
   // Nothing in the site chrome should still be a hardcoded Spotify dark value.
   ['site chrome uses theme tokens',   /text-\(--ink-muted\)/.test(site) && /bg-\(--surface\)/.test(site)],
 
-  // ── portfolio breadcrumb
-  // The site is one project inside a portfolio, and the bar has to say so.
-  ['breadcrumb is marked up as one',  /aria-label="Breadcrumb"/.test(site) && /<ol/.test(site)],
-  ['breadcrumb names the trail',      /Home/.test(site) && /Projects/.test(site) && /Side Quests/.test(site)],
-  ['current page is marked current',  /aria-current="page"/.test(site)],
-  ['portfolio mark is present',       /img\/ak-logo\.png/.test(site)],
-  ['portfolio mark has a real alt',   /alt="Abhinav Krishnan"/.test(site)],
-  // Spotify still appears, but as the project's mark rather than the site owner.
-  ['spotify mark kept beside title',  /aria-label="Spotify"/.test(site)],
-  // Ancestors stay inert until the portfolio they point at exists.
-  ['ancestors are not dead links',    !/href="\/side-quests"/.test(site)],
+  // ── the way back to the portfolio
+  // This site is one project inside a portfolio, and the bar has to offer a way
+  // back to it. It used to be a four level trail whose ancestors were inert
+  // text, because there was nowhere to send anyone; there is now, so it is a
+  // link, and the trail is gone with it.
+  ['back link points at the portfolio', /href="https:\/\/www\.abhikrish\.us"/.test(site)],
+  ['back link is labelled',             /Back to portfolio/.test(site)],
+  // The label hides on a phone, so the accessible name has to survive without it.
+  ['back link names itself on mobile',  /class="sr-only sm:hidden">Back to portfolio/.test(site)],
+  ['no dead breadcrumb trail',          !/Side Quests/.test(site)],
+  ['current page is marked current',    /aria-current="page"/.test(site)],
+  // Spotify appears as the project's mark, never as the site owner.
+  ['spotify mark kept beside title',    /aria-label="Spotify"/.test(site)],
 
-  // A breadcrumb that cannot shrink pushes the call to action off a phone.
-  // min-w-0 lets it give up space and truncate rather than force the bar wider.
-  ['breadcrumb can shrink',           /aria-label="Breadcrumb" class="[^"]*min-w-0/.test(site)],
-  ['project title truncates',         /aria-current="page" class="[^"]*truncate/.test(site)],
-  ['ancestors collapse by distance',  (site.match(/hidden lg:block/g) || []).length >= 4
-                                       && (site.match(/hidden md:block/g) || []).length >= 2],
+  // A bar that cannot shrink pushes the call to action off a phone.
+  ['site nav can shrink',               /aria-label="Site" class="[^"]*min-w-0/.test(site)],
+  ['project title truncates',           /aria-current="page" class="[^"]*truncate/.test(site)],
 
   // ── selected states
   // Every control where one option is active has to say which. A shade of the
