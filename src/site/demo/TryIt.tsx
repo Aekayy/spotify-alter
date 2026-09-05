@@ -2,37 +2,11 @@ import { useRef, useState } from 'react'
 import { useDemoContext } from './DemoContext'
 import { Spectrum } from '@/components/vibe/Spectrum'
 import { Cover } from '@/components/ui/Cover'
-import { PRESETS } from '@/audio/presets'
-import { settingsEqual } from '@/audio/types'
-import { Check, Close, Pause, Play, Undo } from '@/components/Icons'
-import { mmss, signed } from '@/lib/format'
+import { Close, Pause, Play } from '@/components/Icons'
+import { mmss } from '@/lib/format'
 import { cn } from '@/lib/cn'
 import { useInView } from '../useInView'
-
-function Slider({
-  label, value, min, max, step, format, onChange,
-}: {
-  label: string; value: number; min: number; max: number; step: number
-  format: (v: number) => string; onChange: (v: number) => void
-}) {
-  return (
-    <label className="block">
-      <span className="mb-2 flex items-baseline justify-between">
-        <span className="t-caption font-semibold uppercase tracking-[0.1em] text-(--ink-muted)">{label}</span>
-        <span className="t-body-sm font-semibold tabular-nums text-(--ink)">{format(value)}</span>
-      </span>
-      <input
-        type="range" min={min} max={max} step={step} value={value} aria-label={label}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1 w-full cursor-pointer appearance-none rounded-full bg-(--surface-3)
-                   [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none
-                   [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-(--ink)
-                   [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full
-                   [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-(--ink)"
-      />
-    </label>
-  )
-}
+import { VibePanel } from './VibePanel'
 
 /**
  * The reference's "Search Bar with Upload" component, doing real work:
@@ -43,7 +17,11 @@ export function TryIt() {
   const d = useDemoContext()
   const inputRef = useRef<HTMLInputElement | null>(null)
   // Green while this section is on screen; quiet once it is not.
-  const { ref: panelRef, inView } = useInView<HTMLDivElement>()
+  // The panel no longer needs to know whether it is on screen: the green
+  // "selected while you are looking at it" treatment lived on the preset
+  // buttons and the A/B pair, and both of those moved into VibePanel. The ref
+  // stays because the panel is still the reveal target.
+  const { ref: panelRef } = useInView<HTMLDivElement>()
   const [dragging, setDragging] = useState(false)
 
   const pct = d.duration > 0 ? Math.min(1, d.time / d.duration) : 0
@@ -173,65 +151,13 @@ export function TryIt() {
 
             <div className="hidden bg-(--surface-2) lg:block" />
 
+            {/* The customiser, drawn to the W07 screen in the Figma file. It
+                used to be three stacked sliders and a row of preset buttons.
+                The pad it replaces them with is not decoration: pitch and
+                speed being independent is the argument this whole page makes,
+                and two separate sliders quietly imply they might not be. */}
             <div className="min-w-0 border-t border-(--line) p-6 lg:border-t-0">
-              <div className="mb-5 flex gap-2">
-                {(['original', 'yours'] as const).map((k) => (
-                  <button
-                    key={k} onClick={() => d.compare(k)}
-                    disabled={k === 'yours' && !d.touched}
-                    aria-pressed={d.rendering === k}
-                    // A pair where one is always chosen, so the unselected side
-                    // needs a visible frame rather than looking like a label
-                    // sitting next to a button.
-                    className={cn('btn flex-1 disabled:opacity-40',
-                      d.rendering === k
-                        ? (inView ? 'btn-selected' : 'btn-selected-quiet')
-                        : 'btn-subtle')}
-                  >
-                    {k === 'original' ? 'Original' : 'Your version'}
-                  </button>
-                ))}
-              </div>
-
-              {/* A preset is shown as selected only while it is actually what
-                  you are hearing: the settings still match it and the player
-                  is on your version rather than the original. Marking it any
-                  other way would claim something the audio does not support. */}
-              <div className="mb-6 flex flex-wrap items-center gap-2">
-                {PRESETS.slice(0, 4).map((p) => {
-                  const active = d.rendering === 'yours' && settingsEqual(p.settings, d.settings)
-                  return (
-                    <button
-                      key={p.id}
-                      onClick={() => d.applyPreset(p.settings)}
-                      aria-pressed={active}
-                      className={cn('btn h-11 px-4',
-                        active ? (inView ? 'btn-selected' : 'btn-selected-quiet') : 'btn-subtle')}
-                    >
-                      {active && <Check size={14} aria-hidden="true" />}
-                      {p.name}
-                    </button>
-                  )
-                })}
-                {d.touched && (
-                  <button onClick={d.reset} className="btn btn-subtle h-11">
-                    <Undo size={14} /> Reset
-                  </button>
-                )}
-              </div>
-
-              <div className="grid gap-5">
-                <Slider label="Pitch" value={d.settings.pitch} min={-12} max={12} step={1}
-                  format={(v) => `${signed(v)} semitones`} onChange={(pitch) => d.setSettings({ pitch })} />
-                <Slider label="Speed" value={d.settings.speed} min={0.5} max={1.5} step={0.01}
-                  format={(v) => `${v.toFixed(2)}×`} onChange={(speed) => d.setSettings({ speed })} />
-                <Slider label="Space" value={d.settings.reverb} min={0} max={1} step={0.01}
-                  format={(v) => `${Math.round(v * 100)}%`} onChange={(reverb) => d.setSettings({ reverb })} />
-              </div>
-
-              <p className="t-caption mt-5 text-(--ink-muted)">
-                Pitch and speed move independently. The full equaliser lives in the app.
-              </p>
+              <VibePanel />
             </div>
           </div>
         </div>

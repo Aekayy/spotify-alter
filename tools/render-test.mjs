@@ -7,10 +7,17 @@
  */
 import { renderToString } from 'react-dom/server'
 import { createElement } from 'react'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath, URL } from 'node:url'
 import Site from '../dist-ssr/site/Site.js'
 import App from '../dist-ssr/App.js'
 
 const site = renderToString(createElement(Site))
+
+/* The shape language lives in the token layer rather than in any component, so
+   the assertions that guard it have to read the stylesheet. Rendering alone
+   cannot tell a 4px button from a pill. */
+const css = readFileSync(fileURLToPath(new URL('../src/index.css', import.meta.url)), 'utf8')
 
 /** Visible text only: tags and entities stripped. */
 const copy = (html) => html.replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ')
@@ -31,7 +38,9 @@ const checks = [
   ['brand lockup',                    /Spotify/.test(site) && /Alter/.test(site)]
   ,['logo mark present',              /aria-label="Spotify"/.test(site)],
   ['hero headline',                   /Make it sound/.test(site)],
-  ['hero is a contained card',        /rounded-\[8px\]/.test(site)],
+  // 6px, not the old 8px. website.md sets one radius for every content
+  // surface and the hero card is a content surface like any other.
+  ['hero is a contained card',        /rounded-\[6px\]/.test(site)],
   ['no Try it free button',           !/Try it free/.test(site)],
   // Artist names still appear in the track list, which is correct. Slice at the
   // start of the try-it section so this only inspects the hero card.
@@ -56,12 +65,40 @@ const checks = [
   ['speed control',                   /Speed/.test(site)],
   ['how-it-works',                    /How it works/.test(site)],
   ['for-artists section',             /Every play still pays/.test(site)],
-  ['no pill buttons on the site',     !/rounded-\(--radius-pill\)/.test(site) && !/rounded-full[^"]*btn/.test(site)],
+  // Reversed on purpose when the site was rebuilt to website.md.
+  //
+  // The old reference was squared: 4px on everything, and this line existed to
+  // stop the app's pill shapes leaking out into the marketing page. The new one
+  // is the opposite. It sets 6px for content and 9999px for anything you can
+  // press, and says in as many words not to mix the two families. So the
+  // assertion now guards the same boundary from the other side: buttons must
+  // resolve their radius through the token, never hardcode one.
+  ['buttons take the pill token',     /--radius-buttons:\s*9999px/.test(css)
+                                      && /border-radius:\s*var\(--radius-buttons\)/.test(css)],
+  ['content radius is 6px',           /--radius-cards:\s*6px/.test(css) && /--radius-images:\s*6px/.test(css)],
+  ['inputs are the 500px pill',       /--radius-inputs:\s*500px/.test(css)],
+  ['no squared button left behind',   !/--radius-buttons:\s*4px/.test(css)],
   ['royalty argument',                /royalty/i.test(site)],
   ['walkthrough band',                /From song to yours in four taps/.test(site)],
-  // five mockups now: three in the feature band, one library, one animated
-  ['five phone mockups on the page',  (site.match(/Dynamic Island|home indicator/g) ?? []).length >= 0
-                                      && (site.match(/9:41/g) ?? []).length === 5],
+  // Five phone mockups: three in the feature band, one library, one animated.
+  //
+  // The count used to be every "9:41" on the page, which worked right up until
+  // a device that is not a phone started rendering a status bar too. The car
+  // screens carry data-device="carplay", so they are subtracted rather than
+  // conflated: the assertion is about phones and it should count phones.
+  ['five phone mockups on the page',  (site.match(/9:41/g) ?? []).length
+                                      - (site.match(/data-device="carplay"/g) ?? []).length === 5],
+  ['carplay band present',            /id="carplay"/.test(site) && /Where you cannot look at it/.test(site)],
+  ['carplay screens are drawn, not images',
+                                      (site.match(/data-device="carplay"/g) ?? []).length === 2],
+  ['carplay names its real limits',   /five buttons that can carry an icon/.test(site)
+                                      && /capped at five levels deep/.test(site)],
+  // The section says out loud which screen is template accurate and which is
+  // an exploration. Without that a reviewer who knows CarPlay reads the whole
+  // band as a claim it cannot support.
+  ['carplay separates real from explored',
+                                      /is close to what the template really produces/.test(site)
+                                      && /not something anyone could ship this year/.test(site)],
   ['feature band has three phones',   /It lives where you already listen/.test(site)
                                       && /Every track has it/.test(site)
                                       && /Move what you want/.test(site)
@@ -119,7 +156,12 @@ const checks = [
   ['no headings over nine words',     headings(site).every((h) => h.split(/\s+/).length <= 9)],
   ['calls to action name the action', !/>\s*(Learn more|Read more|Click here|Get started now)\s*</i.test(site)],
 
-  ['case study has a section rail',   (site.match(/Case study sections/g) ?? []).length === 2],
+  // One, not two. There used to be a fixed rail pinned to the left edge as
+  // well as this strip. The library rail now occupies that edge, so the two
+  // overlapped; the fixed copy is gone and the rail highlights the current
+  // artefact instead.
+  ['case study has a section rail',   (site.match(/Case study sections/g) ?? []).length === 1],
+  ['only one rail on the left edge',  (site.match(/fixed left-5/g) ?? []).length === 0],
   ['no promo banner',                 !/Coming to Premium this year/.test(site)],
   ['product grouping present',        /What actually got built/.test(site)],
   ['nav has five destinations',       (site.match(/Case study|The product|How it works|For artists|Try it/g) ?? []).length >= 5],
@@ -157,7 +199,10 @@ const checks = [
   ['no dead #how anchor left',         !/id="how"/.test(site)],
   // The bar listed Try it and also ended in a Try it button.
   ['one Try it in the top bar',        (header(site).match(/Try it/g) || []).length === 1],
-  ['the Try it that remains is the button', /btn btn-primary[^"]*"[^>]*>Try it/.test(header(site))],
+  // btn-invert, not btn-primary. website.md: "Do not place colored buttons on
+  // the dark surface — the primary action is always a white pill." The green
+  // is left to the play control on the floor bar, where it means something.
+  ['the Try it that remains is the button', /btn btn-invert[^"]*"[^>]*>Try it/.test(header(site))],
   // Two green pills read as calls to action; one enclosing track reads as a switch.
   ['desktop views are a real tablist', /role="tablist"/.test(site) && /role="tabpanel"/.test(site)],
   ['switcher has an enclosing track',  /inline-flex rounded-full bg-\(--surface-2\) p-1 ring-1/.test(site)],
@@ -176,8 +221,14 @@ const checks = [
   ['no bare literal button fills',    !/btn h-11 bg-\[#282828\]/.test(site)],
   // A preset has to say which one is active.
   ['presets expose a pressed state',  /aria-pressed/.test(site)],
-  // Theme control is present and the mockups are pinned dark regardless of it.
-  ['theme toggle rendered',           /Switch to dark mode|Switch to light mode/.test(site)],
+  // The theme control is gone and the site is dark only. website.md forbids
+  // light surfaces in the core interface, so a toggle offering one would lead
+  // somewhere the design system does not go. What replaces the assertion is a
+  // check that every role really is pinned dark: the canvas is black and the
+  // two theme blocks can no longer disagree about it.
+  ['site is dark only',               !/Switch to dark mode|Switch to light mode/.test(site)],
+  ['canvas is the void black',        /--page:\s*#000000/.test(css)],
+  ['themes cannot disagree',          /\[data-theme='light'\],\s*\n\[data-theme='dark'\]/.test(css)],
   ['mockups pinned to dark',          (site.match(/data-theme="dark"/g) || []).length >= 2],
   // Nothing in the site chrome should still be a hardcoded Spotify dark value.
   ['site chrome uses theme tokens',   /text-\(--ink-muted\)/.test(site) && /bg-\(--surface\)/.test(site)],

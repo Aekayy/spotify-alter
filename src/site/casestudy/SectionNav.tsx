@@ -18,7 +18,6 @@ export type Section = [id: string, label: string]
  */
 export function SectionNav({ sections }: { sections: Section[] }) {
   const [active, setActive] = useState(sections[0][0])
-  const [inView, setInView] = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,12 +27,6 @@ export function SectionNav({ sections }: { sections: Section[] }) {
         if (el && el.getBoundingClientRect().top <= 160) current = id
       }
       setActive(current)
-
-      const study = document.getElementById('case')
-      if (study) {
-        const r = study.getBoundingClientRect()
-        setInView(r.top < window.innerHeight * 0.4 && r.bottom > window.innerHeight * 0.3)
-      }
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -46,65 +39,46 @@ export function SectionNav({ sections }: { sections: Section[] }) {
 
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
+  /*
+   * One strip, at every width.
+   *
+   * There used to be a second copy of this: a fixed rail pinned to the left
+   * edge of the viewport that faded in while the case study was on screen.
+   * It made sense on a centred page with empty margins. It does not make sense
+   * now, because the left edge of the viewport is the library rail, and the
+   * two sat on top of each other. Two navigations in the same place, one of
+   * them appearing and disappearing on scroll, is worse than either alone.
+   *
+   * The rail already lists all five artefacts and highlights the one you are
+   * in, so nothing was lost by deleting the fixed copy. This strip stays
+   * because it sits inside the case study itself, where it reads as that
+   * section's own contents rather than as site navigation.
+   */
   return (
-    <>
-      {/* fixed rail, large screens */}
-      <nav
-        aria-label="Case study sections"
-        aria-hidden={!inView}
-        className={cn(
-          'fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 xl:block',
-          'transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]',
-          inView ? 'translate-x-0 opacity-100' : 'pointer-events-none -translate-x-4 opacity-0',
-        )}
-      >
-        <p className="t-caption mb-3 pl-3 font-semibold uppercase tracking-[0.12em] text-(--ink-muted)">
-          Case study
-        </p>
-        <ul className="border-l border-(--line)">
-          {sections.map(([id, label]) => {
-            const on = active === id
-            return (
-              <li key={id} className="relative">
-                {on && <span aria-hidden="true" className="absolute -left-px top-0 h-full w-[2px] bg-(--accent)" />}
-                <button
-                  onClick={() => go(id)}
-                  tabIndex={inView ? 0 : -1}
-                  aria-current={on ? 'true' : undefined}
-                  className={cn(
-                    'block w-full py-[7px] pl-3 pr-4 text-left text-[13px] transition-colors',
-                    on ? 'font-semibold text-(--ink)' : 'text-(--ink-muted) hover:text-(--ink)',
-                  )}
-                >
-                  {label}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
-
-      {/* inline strip, everything smaller */}
-      <nav aria-label="Case study sections" className="mt-12 border-y border-(--line) py-3 xl:hidden">
-        <ul className="no-scrollbar flex gap-1 overflow-x-auto">
-          {sections.map(([id, label]) => (
-            <li key={id}>
-              <button
-                onClick={() => go(id)}
-                aria-current={active === id ? 'true' : undefined}
-                className={cn(
-                  'whitespace-nowrap rounded-[4px] px-3 py-2 text-[13px] font-medium transition-colors',
-                  // The label on a green fill has its own token, because the
-                  // green differs between themes and so does what reads on it.
-                  active === id ? 'bg-(--accent) text-(--on-accent)' : 'text-(--ink-muted) hover:text-(--ink)',
-                )}
-              >
-                {label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </>
+    <nav
+      aria-label="Case study sections"
+      className="sticky top-[72px] z-20 -mx-1 mt-12 border-y border-(--line) bg-(--surface)/95 px-1 py-3 backdrop-blur"
+    >
+      <ul className="no-scrollbar flex gap-1 overflow-x-auto">
+        {sections.map(([id, label]) => (
+          <li key={id}>
+            <button
+              onClick={() => go(id)}
+              aria-current={active === id ? 'true' : undefined}
+              className={cn(
+                'whitespace-nowrap rounded-(--radius-buttons) px-3.5 py-2 text-[13px] font-bold transition-colors',
+                // The label on a green fill has its own token, because what
+                // reads on the accent is not the same as what reads on a panel.
+                active === id
+                  ? 'bg-(--accent) text-(--on-accent)'
+                  : 'text-(--ink-muted) hover:bg-(--surface-2) hover:text-(--ink)',
+              )}
+            >
+              {label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

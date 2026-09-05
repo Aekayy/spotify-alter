@@ -54,17 +54,18 @@ if (existsSync(LOWBR)) {
 // A classic script, deliberately not type=module. A file:// page has an opaque
 // origin and Chrome will not execute module scripts there, which renders blank.
 const html = `<!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spotify Alter</title>
 <!-- Holding styles for the moment before the bundle's stylesheet is attached.
-     They have to agree with the default theme; when this said #121212 the page
-     flashed dark before settling, and any element the app had not yet painted
-     showed light text on it. -->
-<style>:root{color-scheme:light}html,body{margin:0;background:#fff;color:#0f0f10;font-family:Figtree,system-ui,sans-serif}</style>
-<script>try{if(localStorage.getItem('alter-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.background='#121212'}}catch(e){}</script>
+     They have to agree with the theme, and there is only one now: website.md
+     forbids light surfaces in the core interface, so the canvas is black and
+     the pre-paint fill has to be black too. When these two disagree the page
+     flashes the wrong colour and any element the app has not painted yet
+     shows the wrong text colour on top of it. -->
+<style>:root{color-scheme:dark}html,body{margin:0;background:#000;color:#fff;font-family:Figtree,system-ui,sans-serif}</style>
 </head>
 <body>
 <div id="root"></div>

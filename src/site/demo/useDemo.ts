@@ -35,11 +35,19 @@ export function useDemo() {
   const [rendering, setRendering] = useState<Rendering>('original')
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [volume, setVolumeState] = useState(0.8)
 
   useEffect(() => () => {
     engineRef.current?.dispose()
     if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current)
   }, [])
+
+  /**
+   * Mirrors the volume state so `ensure` can read it without listing it as a
+   * dependency. Rebuilding `ensure` on every notch of a volume slider would
+   * cascade through toggle, seek and every other callback that depends on it.
+   */
+  const volumeRef = useRef(0.8)
 
   const ensure = useCallback(async () => {
     if (!engineRef.current) {
@@ -47,6 +55,9 @@ export function useDemo() {
       e.onPosition = (s) => setTime(s)
       e.onEnded = () => { setPlaying(false); setTime(0); e.seek(0) }
       engineRef.current = e
+      // The engine is built on the first gesture, which may be long after the
+      // level was chosen, so apply it now rather than assuming the default.
+      e.setVolume(volumeRef.current)
       setAnalyser(e.analyser)
     }
     await engineRef.current.resume().catch(() => { /* reported via failure */ })
@@ -212,15 +223,30 @@ export function useDemo() {
 
   const reset = useCallback(() => { setSettingsState(NEUTRAL); setRendering('original') }, [])
 
+  /**
+   * Output level.
+   *
+   * Held here rather than inside the engine because the engine is created
+   * lazily on the first gesture, and the slider has to be movable before that.
+   * The value is pushed at the engine whenever one exists, and re-applied on
+   * creation, so a level chosen before the first play survives it.
+   */
+  const setVolume = useCallback((v: number) => {
+    const clamped = Math.max(0, Math.min(1, v))
+    volumeRef.current = clamped
+    setVolumeState(clamped)
+    engineRef.current?.setVolume(clamped)
+  }, [])
+
   const compare = useCallback((r: Rendering) => {
     setRendering(r)
     void ensure()
   }, [ensure])
 
   return {
-    track, local, playing, loading, time, duration, settings, rendering, analyser, error,
+    track, local, playing, loading, time, duration, settings, rendering, analyser, error, volume,
     samples: TRACKS,
-    toggle, seek, pickSample, pickFile, playVersion,
+    toggle, seek, pickSample, pickFile, playVersion, setVolume,
     setSettings, applyPreset, reset, compare,
     dismissError: () => setError(null),
     touched: !isNeutral(settings),

@@ -153,16 +153,27 @@ export class AudioEngine {
    * gap in the audio. Dragging a slider is exactly such a moment, which is why
    * moving pitch or speed was the thing that stuttered.
    *
-   * 16384 frames is 372 ms of headroom at 44.1 kHz instead of 93 ms, so a
-   * frame of React work no longer lands anywhere near the deadline. The cost
-   * is latency before a change is heard, which on a fallback path is very much
-   * the right side of the trade. Served over http the worklet is used instead
-   * and none of this applies.
+   * The buffer used to be 16384 frames, which is 372 ms of headroom at 44.1
+   * kHz. That was the right call against the old similarity search, which
+   * spent a quarter of a million multiply-adds per grain and needed every
+   * millisecond of slack it could get. The search now costs a tenth of that,
+   * so the same safety margin is available at half the size.
+   *
+   * 8192 frames is 186 ms. Every frame of that is latency between moving a
+   * slider and hearing the result, so halving it is the single most noticeable
+   * responsiveness change on this path. Measured against the worst case the
+   * engine can be put in, a track pitched up twelve semitones and sped up to
+   * 1.5, one callback has to produce 8192 output samples, which is about 24
+   * grains, and a grain now costs roughly 40 thousand operations. Just under a
+   * million operations against a 186 ms deadline is a margin of well over a
+   * hundred times, with the main thread doing React work in between.
+   *
+   * Served over http the worklet is used instead and none of this applies.
    */
   private buildFallback(): void {
     const w = new Wsola()
     this.spWsola = w
-    const node = this.ctx.createScriptProcessor(16384, 0, 2)
+    const node = this.ctx.createScriptProcessor(8192, 0, 2)
     node.onaudioprocess = (e) => {
       const out = [e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1)]
       const frames = out[0].length
@@ -270,6 +281,23 @@ export class AudioEngine {
     const wet = Math.max(0, Math.min(1, v.reverb))
     this.wet.gain.setTargetAtTime(Math.sin((wet * Math.PI) / 2) * 0.85, now, ramp)
     this.dry.gain.setTargetAtTime(Math.cos((wet * Math.PI) / 2), now, ramp)
+  }
+
+  /**
+   * Output level, 0 to 1.
+   *
+   * Ramped rather than assigned. A gain node's value is read once per sample,
+   * so writing it directly steps the waveform at whatever amplitude it happens
+   * to be at, which is a click. setTargetAtTime is the same treatment the EQ
+   * and the reverb mix already get.
+   *
+   * 0.9 rather than 1.0 at the top of the range: the stretcher can overshoot
+   * slightly on dense material, and the headroom is cheaper than a limiter.
+   */
+  setVolume(v: number): void {
+    if (this.disposed) return
+    const level = Math.max(0, Math.min(1, v)) * 0.9
+    this.master.gain.setTargetAtTime(level, this.ctx.currentTime, 0.02)
   }
 
   dispose(): void {

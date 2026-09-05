@@ -1,23 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
     <!--
-      Applied before the stylesheet so a returning visitor who chose dark never
-      sees a white page flash first. React sets the same attribute once it
-      mounts; doing it here as well is what removes the flash, since by then
-      the first paint has already happened.
+      Black, because the canvas is black. website.md forbids light surfaces in
+      the core interface, so there is no longer a theme to restore from storage
+      and no white first paint to avoid. The attribute is set in the markup
+      rather than by a script, which removes the flash entirely instead of
+      racing it.
     -->
-    <script>
-      try {
-        if (localStorage.getItem('alter-theme') === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark')
-          document.querySelector('meta[name=theme-color]').setAttribute('content', '#121212')
-        }
-      } catch (e) { /* storage can be blocked; light is the default anyway */ }
-    </script>
+    <meta name="theme-color" content="#000000" />
     <title>Spotify Alter · Make a song yours</title>
     <meta name="description" content="Change the pitch, speed and tone of any track in your browser. Eight cleared sample songs, or load your own files. The artist keeps the stream." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

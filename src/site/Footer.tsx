@@ -21,6 +21,7 @@ const COLUMNS: [string, [string, string][]][] = [
   ['The product', [
     ['in-app', 'In the app'],
     ['desktop', 'On the desktop'],
+    ['carplay', 'In the car'],
     ['around', 'Around the world'],
     ['library', 'Your library'],
   ]],

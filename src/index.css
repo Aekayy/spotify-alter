@@ -77,46 +77,70 @@
   /* type */
   --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* ── musicweb.md, ported ─────────────────────────────────────
-     Layout, scale, density and component shape come from the reference
-     verbatim. Only two things are substituted: the palette (Spotify's
-     surfaces and green in place of the reference's greys and signal blue)
-     and the typeface (Figtree in place of Söhne). Nothing else deviates —
-     notably buttons stay at 4px, not pills. */
+  /* ── website.md, ported ──────────────────────────────────────
+     The reference is the streaming app shell rather than a marketing page:
+     a black canvas, a carbon sidebar and main column, square covers, and
+     one green accent reserved for play and active states. Shape, scale,
+     density and surface ladder come from it verbatim.
 
-  /* palette — reference role : Spotify value */
-  --site-obsidian: #121212;   /* Obsidian     — page background        */
-  --site-graphite: #282828;   /* Graphite     — inputs, elevated dark  */
-  --site-mid:      #6a6a6a;   /* Mid Gray     — dividers               */
-  --site-fog:      #a7a7a7;   /* Fog          — muted labels           */
-  --site-silver:   #b3b3b3;   /* Silver       — hairlines on light     */
-  --site-bone:     #f2f2f2;   /* Bone         — light band             */
-  --site-signal:   #1ed760;   /* Signal       — links and accent only  */
+     Two deliberate deviations, both recorded here so neither reads as drift:
 
-  /* type scale — verbatim from the reference */
-  --text-caption: 12px;       --leading-caption: 1.41;
-  --text-body-sm: 14px;       --leading-body-sm: 1.43;
-  --text-body: 17px;          --leading-body: 1.41;
-  --text-subheading: 22px;    --leading-subheading: 1.27;
-  --text-heading-sm: 28px;    --leading-heading-sm: 1.29;
-  --text-heading: 36px;       --leading-heading: 1.33;
-  --text-display: 60px;       --leading-display: 1;
+     1. The typeface. The reference names a proprietary family and lists
+        Inter and system-ui as its own substitutes. Figtree is already
+        loaded across this project and sits in the same geometric class,
+        so it stands in rather than adding a second webfont.
+     2. --text-display at 32px. The reference caps headings at 24px, and
+        every section heading here obeys that. The hero banner is the one
+        exception: it is a single focal card at the top of the column, and
+        at 24px it read as another shelf title rather than the thing the
+        page opens with. 32px is still compact, and nothing else on the
+        page is allowed near it. */
 
-  /* shape — squared, 4px, never pills */
-  --radius-cards: 0px;
-  --radius-badges: 4px;
-  --radius-images: 4px;
-  --radius-inputs: 4px;
-  --radius-buttons: 4px;
+  /* palette — reference name : value */
+  --site-void:     #000000;   /* Void Black   — page canvas, top bar    */
+  --site-carbon:   #121212;   /* Carbon       — sidebar, main column    */
+  --site-graphite: #1f1f1f;   /* Graphite     — cards, inputs           */
+  --site-smoke:    #292929;   /* Smoke        — card hover, active nav  */
+  --site-iron:     #333333;   /* Iron         — borders, dividers       */
+  --site-steel:    #535353;   /* Steel        — muted UI, second border */
+  --site-fog:      #73777c;   /* Fog          — inactive icons          */
+  --site-mist:     #b3b3b3;   /* Mist         — secondary text          */
+  --site-bone:     #c5c5c5;   /* Bone         — placeholders, captions  */
+  --site-signal:   #1ed760;   /* Spotify Green — play and active only   */
 
-  /* layout */
-  --page-max-width: 1200px;
-  --section-gap: 64px;
-  --card-padding: 16px;
-  --element-gap: 8px;
+  /* the one brand-coloured surface on the page */
+  --gradient-promo: linear-gradient(90deg, rgb(175, 40, 150), rgb(80, 155, 245));
+  --color-magenta-glow: #af2896;
+  --color-promo-blue: #509bf5;
 
-  /* elevation — inset hairline, no shadow stack */
+  /* type scale — the reference ramp, compact by design */
+  --text-caption: 11px;       --leading-caption: 1.2;
+  --text-body-sm: 13px;       --leading-body-sm: 1.33;
+  --text-body: 14px;          --leading-body: 1.33;
+  --text-subheading: 16px;    --leading-subheading: 1.2;
+  --text-heading-sm: 20px;    --leading-heading-sm: 1.2;
+  --text-heading: 24px;       --leading-heading: 1.2;
+  --text-display: 32px;       --leading-display: 1.1;
+
+  /* shape — 6px on content, pills on everything you can press */
+  --radius-cards: 6px;
+  --radius-badges: 9999px;
+  --radius-images: 6px;
+  --radius-inputs: 500px;
+  --radius-buttons: 9999px;
+
+  /* layout — fixed rail plus fluid column, not a centred measure */
+  --page-max-width: none;
+  --rail-w: 340px;
+  --topbar-h: 64px;
+  --floor-h: 90px;
+  --section-gap: 40px;
+  --card-padding: 12px;
+  --element-gap: 12px;
+
+  /* elevation — surface colour does the work; one shadow, for overlays only */
   --shadow-subtle: rgba(255, 255, 255, 0.08) 0 0 0 1px inset;
+  --shadow-lg: rgba(0, 0, 0, 0.5) 0 8px 24px 0;
 
   --color-bone: #f2f2f2;
 
@@ -361,6 +385,65 @@ body {
   --footer:      #242424;
 }
 
+/* ── the site is dark only now ────────────────────────────────
+   website.md is explicit about this: "Do not use light backgrounds or white
+   surfaces in the core interface — the dark canvas is signature." So the two
+   theme blocks above are no longer a choice the reader makes. They are kept
+   because the product mockups and the case study boards still resolve their
+   colours through the same token names, and because a later brief may want
+   the light band back; this block simply lands after both and pins every
+   role to the reference surface ladder.
+
+   The ladder, and what each level is for:
+     --page       #000000  canvas, top bar, the space around the shell
+     --surface    #121212  sidebar and main column
+     --surface-2  #1f1f1f  cards, inputs, elevated tiles
+     --surface-3  #292929  card hover, active nav
+
+   Contrast against the surface each one actually sits on:
+     --ink-muted (#b3b3b3) on #121212   9.0:1
+     --ink-muted (#b3b3b3) on #1f1f1f   8.1:1
+     --accent    (#1ed760) on #121212  10.3:1
+   All well clear of 4.5:1, which is why mist rather than fog carries body
+   copy; fog is for inactive icons only, where no text contrast is owed. */
+:root,
+[data-theme='light'],
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page:        #000000;
+  --surface:     #121212;
+  --surface-2:   #1f1f1f;
+  --surface-3:   #292929;
+  --line:        #333333;
+  --line-strong: #535353;
+  --ink:         #ffffff;
+  --ink-muted:   #b3b3b3;
+  --accent:      #1ed760;
+  --accent-ink:  #1ed760;
+  --on-accent:   #000000;
+  --danger-bg:   #3a0d12;
+  --danger-ink:  #ffb3bd;
+
+  /* Case study boards. Working artefacts rather than product UI, so they keep
+     their own ramp, but it has to be the dark one now that there is no light
+     page for them to sit on. */
+  --canvas:      #0f0f0f;
+  --note:        #181818;
+  --amber-bg:    #3a2a0d;  --amber-line: #7a5a20;  --amber-ink: #ffd68a;
+  --teal-bg:     #0d2f2a;  --teal-line:  #1f6b5e;  --teal-ink:  #8ae0d0;
+  --pink-bg:     #33111c;  --pink-line:  #7a2a45;  --pink-ink:  #f0a8bf;
+  --violet-bg:   #241436;  --violet-line:#5a3a86;  --violet-ink:#cbb0f0;
+  --green-bg:    #0d3a1e;  --green-line: #1a7a3e;  --green-ink: #1ed760;
+
+  --wire:        #333333;
+  --wire-strong: #3e3e3e;
+
+  /* The footer is the foot of the main column, not a separate plate, so it
+     shares the column's surface and is separated by a rule instead. */
+  --footer:      #121212;
+}
+
 /* Theme changes are a deliberate act, so they get a short crossfade rather
    than snapping. Anything already animating is left alone. */
 @media (prefers-reduced-motion: no-preference) {
@@ -401,17 +484,23 @@ body {
 }
 
 /* ── site ─────────────────────────────────────────────────── */
-.shell { max-width: var(--page-max-width); margin-inline: auto; padding-inline: 24px; }
-@media (max-width: 640px) { .shell { padding-inline: 16px; } }
+/* The measure used to be capped at 1200px and centred in the viewport. There
+   is no viewport to centre in any more: content lives inside the main column,
+   which is already the right width because the rail beside it takes the rest.
+   So .shell is now just the column's own gutter, and every section that used
+   it keeps working without being touched. */
+.shell { max-width: var(--page-max-width); margin-inline: 0; padding-inline: 24px; }
+@media (max-width: 1024px) { .shell { padding-inline: 20px; } }
+@media (max-width: 640px)  { .shell { padding-inline: 16px; } }
 
-/* The reference sets display type at weight 100 to make the hero whisper.
-   Figtree bottoms out at 300, so display uses 300 with tightened tracking to
-   hold the same editorial restraint. */
+/* The one place the page is allowed above 24px, and only inside the hero
+   banner. Weight 700 rather than the old 300: the reference's hierarchy is
+   carried by weight and colour, not by size and air. */
 .display {
-  font-size: clamp(38px, 5.6vw, var(--text-display));
-  font-weight: 300;
+  font-size: clamp(24px, 3.4vw, var(--text-display));
+  font-weight: 700;
   line-height: var(--leading-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 /* Layered for the same reason the buttons are. Each of these sets a default
    font-weight, and unlayered that default beat any weight utility written
@@ -421,9 +510,12 @@ body {
    class supplies the default and the utility overrides it, which is the whole
    point of having both. */
 @layer components {
-  .t-heading    { font-size: var(--text-heading);     line-height: var(--leading-heading);     font-weight: 300; letter-spacing: -0.02em; }
-  .t-heading-sm { font-size: var(--text-heading-sm);  line-height: var(--leading-heading-sm);  font-weight: 600; }
-  .t-sub        { font-size: var(--text-subheading);  line-height: var(--leading-subheading);  font-weight: 600; }
+  /* Section headings are bold and small. That combination is the reference's
+     signature: 24px weight 700 keeps a headline assertive without letting it
+     compete with the artwork underneath it. */
+  .t-heading    { font-size: var(--text-heading);     line-height: var(--leading-heading);     font-weight: 700; letter-spacing: -0.01em; }
+  .t-heading-sm { font-size: var(--text-heading-sm);  line-height: var(--leading-heading-sm);  font-weight: 700; letter-spacing: -0.01em; }
+  .t-sub        { font-size: var(--text-subheading);  line-height: var(--leading-subheading);  font-weight: 700; }
   .t-body       { font-size: var(--text-body);        line-height: var(--leading-body);        font-weight: 400; }
   .t-body-sm    { font-size: var(--text-body-sm);     line-height: var(--leading-body-sm);     font-weight: 400; }
   .t-caption    { font-size: var(--text-caption);     line-height: var(--leading-caption);     font-weight: 400; }
@@ -452,13 +544,21 @@ body {
      pressed should look like it has an edge. */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 40px; padding: 0 16px;
+    height: 36px; padding: 0 18px;
     border: 1px solid transparent;
     border-radius: var(--radius-buttons);
-    font-size: var(--text-body-sm); font-weight: 700;
+    font-size: var(--text-body); font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    /* The reference's one piece of button motion: press scales, hover grows a
+       hair. Colour alone is not enough feedback on a monochrome shell. */
+    transition: background-color .15s ease, color .15s ease,
+                border-color .15s ease, transform .1s ease;
+  }
+  .btn:hover  { transform: scale(1.04); }
+  .btn:active { transform: scale(0.98); }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover, .btn:active { transform: none; }
   }
 
   .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -498,25 +598,47 @@ body {
     font-weight: 700;
   }
 
-  .btn-ghost { color: var(--ink-muted); font-weight: 400; padding: 0 4px; }
+  /* Ghost text button, per the reference: no background, no border, bold, and
+     it lifts from mist to white on hover. Weight 700 rather than 400, because
+     on this shell a ghost button and a paragraph would otherwise be the same
+     thing at the same size. */
+  .btn-ghost { color: var(--ink-muted); font-weight: 700; padding: 0 12px; }
   .btn-ghost:hover { color: var(--ink); }
+  .btn-ghost:hover, .btn-ghost:active { transform: none; }
 
-  .btn-lg { height: 48px; padding: 0 24px; font-size: var(--text-body); }
+  .btn-lg { height: 48px; padding: 0 30px; font-size: var(--text-subheading); }
+  .btn-sm { height: 32px; padding: 0 14px; font-size: var(--text-body-sm); }
 
   .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn:disabled:hover { transform: none; }
+
+  /* The circular green play button. The only place the accent is allowed to
+     become a surface rather than a text or icon colour. */
+  .btn-play {
+    display: inline-grid; place-items: center;
+    height: 48px; width: 48px;
+    border-radius: var(--radius-buttons);
+    background: var(--accent); color: var(--on-accent);
+    box-shadow: var(--shadow-lg);
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn-play:hover { transform: scale(1.06); background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .btn-play:hover { transform: none; } }
 }
 
-/* Input (dark) — reference spec, Spotify surface */
+/* Input — the reference's search pill: graphite fill, 500px radius, bone
+   placeholder, and it lifts one surface level on focus rather than growing a
+   ring. Elevation here is surface colour, never shadow. */
 .field {
-  width: 100%; height: 48px;
-  background: var(--site-graphite);
+  width: 100%; height: 40px;
+  background: var(--surface-2);
   border-radius: var(--radius-inputs);
   box-shadow: var(--shadow-subtle);
-  padding: 0 44px 0 16px;
-  font-size: var(--text-body-sm); color: #fff;
+  padding: 0 16px 0 44px;
+  font-size: var(--text-body); color: var(--ink);
 }
-.field::placeholder { color: var(--site-fog); }
-.field:focus { outline: none; background: #333333; }
+.field::placeholder { color: var(--site-bone); }
+.field:focus { outline: none; background: var(--surface-3); }
 
 .link-signal { color: var(--site-signal); }
 .link-signal:hover { text-decoration: underline; text-underline-offset: 2px; }
@@ -525,12 +647,195 @@ body {
 .animate-pulse-ring { animation: pulse-ring 2.4s var(--ease-out-soft) infinite; }
 
 
-/* Hero headline. The reference sets its hero heavy and large, filling the left
-   half of the card, so this is weight 800 rather than the light display face
-   used for section headings elsewhere. */
+/* Hero headline. Points at the display scale rather than setting its own, so
+   the one exception to the 24px heading cap is declared in exactly one place
+   and cannot quietly grow a second time. */
 .hero-head {
-  font-size: clamp(40px, 5.2vw, 68px);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(24px, 3.4vw, var(--text-display));
+  font-weight: 700;
+  line-height: var(--leading-display);
+  letter-spacing: -0.02em;
 }
+
+/* ── app shell ────────────────────────────────────────────────
+   Fixed rail plus fluid column, per the reference layout. Two rounded carbon
+   plates floating on a black canvas with an 8px gutter between them, which is
+   what makes the canvas read as canvas rather than as a third panel. */
+.shell-grid {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  gap: 8px;
+  padding: 0 8px 8px;
+  align-items: start;
+}
+/* 1023.98, not 1024. Tailwind's lg: applies from 1024px up, so a media query
+   written at max-width: 1024px overlaps it by exactly one pixel: at 1024 the
+   grid had already collapsed to one column while the rail was still visible,
+   which dropped a 340px aside on top of the main column as a full width row.
+   One pixel wide, and it only showed on a window sized exactly to the
+   breakpoint, which is precisely the kind of seam nobody finds until a demo. */
+@media (max-width: 1023.98px) {
+  .shell-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.plate {
+  background: var(--surface);
+  border-radius: var(--radius-cards);
+  overflow: hidden;
+}
+
+/* The rail scrolls inside itself and sticks; the main column scrolls with the
+   page.
+
+   The reference gives both columns their own scroller. That is right for a
+   browse feed and wrong here: this page is document length, and putting it in
+   an inner scroller breaks window scroll for the reveal animations, for the
+   header's own scrolled state, and for the browser's find on page. So only the
+   rail gets the treatment, which is the half that actually benefits.
+
+   overscroll-behavior: contain stops a flick inside the rail from carrying on
+   into the page once it hits the end. */
+.rail {
+  position: sticky;
+  top: calc(var(--topbar-h) + 8px);
+  max-height: calc(100dvh - var(--topbar-h) - var(--floor-h) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Nothing is ever hidden behind the floor bar. */
+.main-column { padding-bottom: calc(var(--floor-h) + 8px); }
+
+/* Every jump target clears the sticky bar.
+ *
+ * The search, the rail and the footer all scroll by id, and the bar is 64px of
+ * sticky chrome sitting over the top of wherever they land. Without this the
+ * heading you asked for ends up underneath it and the section looks like it
+ * starts at its second paragraph. Set on [id] rather than on each section
+ * because the case study's ten subsections are not sections, they are divs
+ * inside one, and a rule that only covered <section> would silently miss them
+ * which is exactly the half the search is most used for. */
+[id] { scroll-margin-top: calc(var(--topbar-h) + 24px); }
+
+/* Card hover is a surface change, not a shadow. */
+.card-tile {
+  background: var(--surface-2);
+  border-radius: var(--radius-cards);
+  padding: var(--card-padding);
+  transition: background-color .2s ease;
+}
+.card-tile:hover { background: var(--surface-3); }
+
+/* The one brand-coloured surface: the floor banner. */
+.promo {
+  background: var(--gradient-promo);
+  color: #ffffff;
+}
+
+/* ── player sliders ───────────────────────────────────────────
+   One class for the scrubber and the volume, because they are the same
+   control at two widths and the design draws them identically: a 4px iron
+   track, a white fill up to the current value, and a thumb that only appears
+   under the pointer.
+
+   The fill is a gradient driven by a --fill custom property rather than a
+   second stacked element. A range input cannot hold a child, so the usual
+   alternative is an absolutely positioned div behind it, which then has to be
+   kept in sync with the input's own geometry and drifts by a thumb radius at
+   both ends. A gradient on the input's own background cannot drift.
+
+   The thumb hiding until hover is Spotify's behaviour and it is worth copying:
+   at rest the bar reads as a progress indicator, and it only offers itself as
+   something draggable when the pointer is near it. */
+.track-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-buttons);
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--ink) 0%,
+    var(--ink) var(--fill, 0%),
+    var(--surface-3) var(--fill, 0%),
+    var(--surface-3) 100%
+  );
+}
+.track-slider:hover {
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--fill, 0%),
+    var(--surface-3) var(--fill, 0%),
+    var(--surface-3) 100%
+  );
+}
+.track-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px; width: 12px;
+  border-radius: var(--radius-buttons);
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.track-slider::-moz-range-thumb {
+  height: 12px; width: 12px;
+  border: 0;
+  border-radius: var(--radius-buttons);
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.track-slider:hover::-webkit-slider-thumb,
+.track-slider:focus-visible::-webkit-slider-thumb { opacity: 1; }
+.track-slider:hover::-moz-range-thumb,
+.track-slider:focus-visible::-moz-range-thumb { opacity: 1; }
+
+/* ── equaliser bands ──────────────────────────────────────────
+   Five vertical sliders. A band is a column of gain, so it has to be drawn as
+   one; a horizontal row of five horizontal sliders is a picture of a mixer
+   lying on its side.
+
+   Both vertical mechanisms are declared. writing-mode is the standard one and
+   what current browsers use; -webkit-appearance: slider-vertical is the older
+   WebKit and Blink route, which is deprecated but still what Safari and any
+   Chrome before 121 will honour. A browser that understands neither gets a
+   horizontal slider that still works, which is the right failure. */
+.eq-slider {
+  -webkit-appearance: slider-vertical;
+  appearance: slider-vertical;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 20px;
+  height: 96px;
+  background: transparent;
+  cursor: pointer;
+}
+.eq-slider::-webkit-slider-runnable-track {
+  width: 4px;
+  border-radius: var(--radius-buttons);
+  background: var(--surface-3);
+}
+.eq-slider::-moz-range-track {
+  width: 4px;
+  border-radius: var(--radius-buttons);
+  background: var(--surface-3);
+}
+.eq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px; width: 12px;
+  margin-left: -4px;
+  border-radius: var(--radius-buttons);
+  background: var(--ink);
+}
+.eq-slider::-moz-range-thumb {
+  height: 12px; width: 12px;
+  border: 0;
+  border-radius: var(--radius-buttons);
+  background: var(--ink);
+}
+.eq-slider:hover::-webkit-slider-thumb { background: var(--accent); }
+.eq-slider:hover::-moz-range-thumb { background: var(--accent); }

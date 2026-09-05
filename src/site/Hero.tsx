@@ -20,13 +20,22 @@ const SLIDES = [
 ]
 
 /**
- * Contained hero card: a rounded panel inset from the page rather than a full
- * bleed band, with a photograph behind, drifting colour over it, the headline
- * stacked left and pagination centred at the foot.
+ * The banner card at the head of the main column.
  *
- * The navigation used to sit inside this panel. It now has its own band above,
- * so the top padding here is ordinary breathing room rather than clearance for
- * a floating bar.
+ * This was a 560px marketing hero with a 68px headline. website.md is firm
+ * that the hierarchy on this shell is compact, so the card is shorter, the
+ * headline sits on the display step at 32px, and the corner radius is the
+ * reference's 6px rather than the old 8px. It is the only element on the page
+ * allowed above the 24px heading cap, and .display is the single place that
+ * exception is declared.
+ *
+ * Everything that made the old hero work is still here: three photographs
+ * crossfading, drifting colour fields over them, pagination that can be paused,
+ * and a headline block that stays legible because the scrim is heaviest under
+ * the words rather than spread evenly across the picture.
+ *
+ * Scoped dark, and it has to be. This card is a photograph under a heavy
+ * scrim, so it is a dark surface whatever the page around it is doing.
  */
 export function Hero() {
   const [i, setI] = useState(0)
@@ -53,23 +62,12 @@ export function Hero() {
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <section id="top" className="pt-4 md:pt-6">
+    <section id="top" className="pt-4">
       <div className="shell">
-        {/*
-          Scoped dark, and it has to be.
-
-          This card is a photograph under a heavy dark scrim, so it is a dark
-          surface in both themes — the picture does not get lighter because the
-          page did. When the site was retokenised, the headline's text-white
-          became text-(--ink), which is right everywhere except here: in light
-          mode it resolved to near black and put black type on a black scrim.
-          Declaring the subtree dark makes --ink white inside it, which is what
-          everything sitting on this image needs to be.
-        */}
         <div
           data-theme="dark"
-          className="relative isolate overflow-hidden rounded-[8px]"
-          style={{ minHeight: 560 }}
+          className="relative isolate overflow-hidden rounded-[6px]"
+          style={{ minHeight: 360 }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}
@@ -91,29 +89,30 @@ export function Hero() {
 
           <div
             className="absolute inset-0"
-            style={{ backgroundImage: 'linear-gradient(96deg, rgba(10,10,12,0.92) 0%, rgba(10,10,12,0.78) 34%, rgba(10,10,12,0.34) 62%, rgba(10,10,12,0.12) 100%)' }}
+            style={{ backgroundImage: 'linear-gradient(96deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.82) 34%, rgba(0,0,0,0.38) 64%, rgba(0,0,0,0.14) 100%)' }}
           />
 
-          <div className="relative flex min-h-[560px] flex-col p-6 pt-10 md:p-9 md:pt-12">
+          <div className="relative flex min-h-[360px] flex-col p-5 sm:p-7">
+            <p className="t-caption font-bold uppercase tracking-[0.14em] text-(--ink)/70">
+              A Spotify concept
+            </p>
 
-            {/* headline block */}
-            <div className="mt-6 max-w-[640px] md:mt-10">
+            <div className="mt-4 max-w-[560px]">
               <h1 className="hero-head text-(--ink)">
                 {s.head[0]}<br />{s.head[1]}
               </h1>
-              <p className="t-body mt-6 max-w-[46ch] text-(--ink)/85">
+              <p className="t-body mt-4 max-w-[52ch] text-(--ink)/85">
                 {s.sub[0]}<br />{s.sub[1]}
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button onClick={() => go('try')} className="btn btn-invert btn-lg">Try it on a track</button>
-                <button onClick={() => go('walkthrough')} className="btn btn-ghost text-(--ink) hover:text-(--ink)/70">
+                <button onClick={() => go('walkthrough')} className="btn btn-ghost text-(--ink)">
                   Watch the four steps
                 </button>
               </div>
             </div>
 
-            {/* dots centred, credit right */}
-            <div className="mt-auto flex items-end justify-between pt-12">
+            <div className="mt-auto flex items-end justify-between pt-8">
               <div className="flex items-center gap-1">
                 {SLIDES.map((sl, k) => (
                   <button
