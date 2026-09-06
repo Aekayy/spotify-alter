@@ -11,6 +11,17 @@
       racing it.
     -->
     <meta name="theme-color" content="#000000" />
+    <!--
+      Icons, largest first. Browsers take the last one they understand, so the
+      .ico sits at the front as the fallback nobody has to opt into and the
+      PNGs override it wherever they are supported. The 512 is there for
+      install prompts and link unfurls, which crop from the largest they find.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>Spotify Alter · Make a song yours</title>
     <meta name="description" content="Change the pitch, speed and tone of any track in your browser. Eight cleared sample songs, or load your own files. The artist keeps the stream." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

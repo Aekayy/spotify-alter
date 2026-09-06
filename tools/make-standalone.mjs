@@ -51,6 +51,36 @@ if (existsSync(LOWBR)) {
   }
 }
 
+/*
+ * Icons, inlined rather than linked.
+ *
+ * A page opened from disk resolves a linked icon against the file's own
+ * directory, so `<link rel="icon" href="/favicon.ico">` asks for the root of
+ * the drive and quietly gets nothing. The tab falls back to a blank sheet,
+ * which is exactly the sort of thing that never shows up in a build log.
+ * Data URIs have no such problem, and at a few kilobytes against a file this
+ * size the cost does not register.
+ *
+ * 32 for the tab, 192 for bookmarks and install prompts. The 512 is left out
+ * on purpose: nothing that opens a local file will ever ask for it, and it is
+ * the largest of the set.
+ */
+const iconAt = (name) => {
+  for (const dir of [BUILD, 'public']) {
+    const p = join(dir, name)
+    if (existsSync(p)) return b64(p, 'image/png')
+  }
+  return null
+}
+const icon32 = iconAt('favicon-32.png')
+const icon192 = iconAt('favicon-192.png')
+const icons = [
+  icon32 && `<link rel="icon" type="image/png" sizes="32x32" href="${icon32}">`,
+  icon192 && `<link rel="icon" type="image/png" sizes="192x192" href="${icon192}">`,
+  icon192 && `<link rel="apple-touch-icon" href="${icon192}">`,
+].filter(Boolean).join('\n')
+if (!icon32) console.warn('  no favicon found; run tools/gen_favicon.py first')
+
 // A classic script, deliberately not type=module. A file:// page has an opaque
 // origin and Chrome will not execute module scripts there, which renders blank.
 const html = `<!doctype html>
@@ -59,6 +89,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spotify Alter</title>
+${icons}
 <!-- Holding styles for the moment before the bundle's stylesheet is attached.
      They have to agree with the theme, and there is only one now: website.md
      forbids light surfaces in the core interface, so the canvas is black and
